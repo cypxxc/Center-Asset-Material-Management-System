@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import React, { useState, useTransition } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Trash2 } from 'lucide-react'
@@ -54,7 +55,7 @@ function MetadataFooter({ page, totalPages, total, onPageChange }: {
 }) {
  return (
  <footer className="z-10 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-4 py-2.5 text-xs text-muted-foreground shadow-inner">
- <span className="shrink-0 rounded-md border border-border bg-muted px-2.5 py-1 text-card-foreground" aria-live="polite">
+ <span className="shrink-0 rounded border border-border bg-muted px-2.5 py-1 text-card-foreground" aria-live="polite">
  {total > 0
  ? `แสดง ${(page - 1) * METADATA_PAGE_SIZE + 1}–${Math.min(page * METADATA_PAGE_SIZE, total)} จาก ${total.toLocaleString()} รายการ`
  : 'แสดง 0 จาก 0 รายการ'}
@@ -66,7 +67,7 @@ function MetadataFooter({ page, totalPages, total, onPageChange }: {
  <span key={`ellipsis-${index}`} className="px-1.5" aria-hidden="true">…</span>
  ) : (
  <button key={item} type="button" onClick={() => onPageChange(item)} aria-current={item === page ? 'page' : undefined} aria-label={`หน้า ${item}`}
- className={cn('flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-ring', item === page ? 'border-primary/40 bg-primary/10 text-primary shadow-xs' : 'border-transparent hover:bg-muted hover:text-foreground')}>
+ className={cn('flex h-8 min-w-8 cursor-pointer items-center justify-center rounded border px-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-ring', item === page ? 'border-primary/40 bg-primary/10 text-primary shadow-xs' : 'border-transparent hover:bg-muted hover:text-foreground')}>
  {item}
  </button>
  ))}
@@ -99,7 +100,7 @@ function AutoSaveName({ form, name, label }: { form: string; name: string; label
  event.currentTarget.blur()
  }
  }}
- className="h-8 w-full rounded-md border border-input bg-card px-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+ className="h-8 w-full rounded border border-input bg-card px-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
  />
  )
 }
@@ -141,7 +142,7 @@ function TextInput({
  defaultValue={defaultValue ?? ''}
  required={required}
  dir="auto"
- className="h-9 w-full rounded-lg border border-input bg-card px-3 text-xs font-normal leading-5 text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-card focus:border-ring focus:ring-1 focus:ring-ring transition-all shadow-2xs"
+ className="h-9 w-full rounded border border-input bg-card px-3 text-xs font-normal leading-5 text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-card focus:border-ring focus:ring-1 focus:ring-ring transition-all shadow-2xs"
  />
  </label>
  )
@@ -205,8 +206,8 @@ export function CategorySection({ categories, itemType = 'asset', canDelete = tr
 
  return (
  <section aria-label="หมวดหมู่" className="flex min-h-0 flex-1 flex-col overflow-hidden text-card-foreground">
- <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 lg:grid-cols-2 xl:grid-cols-[max-content_minmax(8rem,0.6fr)_minmax(16rem,1fr)]">
- <div className="order-first min-w-0 lg:col-span-2 xl:col-span-1">{navigation}</div>
+ <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 md:grid-cols-[minmax(10rem,0.6fr)_minmax(0,1fr)]">
+ <div className="order-first min-w-0 md:col-span-2">{navigation}</div>
  <form action={createCategory} className="order-2 grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
  <input type="hidden" name="item_type" value={itemType} />
  <TextInput name="name" label="เพิ่มชื่อหมวดหมู่" required />
@@ -215,14 +216,15 @@ export function CategorySection({ categories, itemType = 'asset', canDelete = tr
  <div className="pb-2">
  <ActiveCheckbox defaultChecked />
  </div>
- <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded-lg px-4">เพิ่มหมวดหมู่</SubmitButton>
+ <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded px-4">เพิ่มหมวดหมู่</SubmitButton>
  </form>
 
  <MetadataSearch label="หมวดหมู่" value={query} onChange={setQuery} />
  </div>
- <DataTable wrapperClassName="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none" className="table-fixed min-w-[680px] text-card-foreground">
+ <div role="region" aria-label="ตารางหมวดหมู่" tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+ <DataTable responsive={false} wrapperClassName="overflow-visible rounded-none border-0" className="table-fixed min-w-[680px] text-card-foreground">
  <caption className="sr-only">รายการหมวดหมู่{itemType === 'material' ? 'วัสดุ' : 'ครุภัณฑ์'}</caption>
- <DataTableHeader className="bg-muted/75 backdrop-blur-xs border-b border-border/80 sticky top-0 z-10">
+ <DataTableHeader className="bg-muted border-b border-border/80 sticky top-0 z-10">
  <tr>
  <DataTableHead className="w-12 px-2 text-center">ลำดับ</DataTableHead>
  <DataTableHead className="px-2.5">ชื่อหมวดหมู่</DataTableHead>
@@ -265,6 +267,7 @@ export function CategorySection({ categories, itemType = 'asset', canDelete = tr
  })}
  </DataTableBody>
  </DataTable>
+ </div>
  <MetadataFooter {...pagination} total={filteredCategories.length} />
 
  <ConfirmDialog
@@ -301,19 +304,20 @@ export function LocationSection({ locations, canDelete = true, navigation }: { l
 
  return (
  <section aria-label="สถานที่" className="flex min-h-0 flex-1 flex-col overflow-hidden text-card-foreground">
- <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 lg:grid-cols-2 xl:grid-cols-[max-content_minmax(8rem,0.6fr)_minmax(16rem,1fr)]">
- <div className="order-first min-w-0 lg:col-span-2 xl:col-span-1">{navigation}</div>
+ <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 md:grid-cols-[minmax(10rem,0.6fr)_minmax(0,1fr)]">
+ <div className="order-first min-w-0 md:col-span-2">{navigation}</div>
  <form action={createLocation} className="order-2 grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
  <TextInput name="name" label="เพิ่มสถานที่" required />
  <input type="hidden" name="is_active" value="true" />
- <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded-lg px-4">เพิ่มสถานที่</SubmitButton>
+ <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded px-4">เพิ่มสถานที่</SubmitButton>
  </form>
 
  <MetadataSearch label="สถานที่" value={query} onChange={setQuery} />
  </div>
- <DataTable wrapperClassName="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none" className="table-fixed min-w-[520px] text-card-foreground">
+ <div role="region" aria-label="ตารางสถานที่" tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+ <DataTable responsive={false} wrapperClassName="overflow-visible rounded-none border-0" className="table-fixed min-w-[520px] text-card-foreground">
  <caption className="sr-only">รายการสถานที่</caption>
- <DataTableHeader className="bg-muted/75 backdrop-blur-xs border-b border-border/80 sticky top-0 z-10">
+ <DataTableHeader className="bg-muted border-b border-border/80 sticky top-0 z-10">
  <tr>
  <DataTableHead className="w-12 px-2 text-center">ลำดับ</DataTableHead>
  <DataTableHead className="px-2.5">สถานที่</DataTableHead>
@@ -339,17 +343,16 @@ export function LocationSection({ locations, canDelete = true, navigation }: { l
  <input type="hidden" name="description" value={location.description ?? ''} />
  <input type="hidden" name="is_active" value={String(location.is_active)} />
  {canDelete && (
- <Button
+ <Tooltip content="ลบสถานที่"><Button
  type="button"
  variant="destructive"
  size="icon"
  className="h-8 w-8 cursor-pointer"
  onClick={() => setConfirmDeleteId(location.id)}
- title="ลบสถานที่"
  aria-label={`ลบสถานที่ ${location.name}`}
  >
  <Trash2 className="h-4 w-4" />
- </Button>
+ </Button></Tooltip>
  )}
  </form>
  </DataTableCell>
@@ -357,6 +360,7 @@ export function LocationSection({ locations, canDelete = true, navigation }: { l
  ))}
  </DataTableBody>
  </DataTable>
+ </div>
  <MetadataFooter {...pagination} total={filteredLocations.length} />
 
  <ConfirmDialog
@@ -393,21 +397,22 @@ export function UnitSection({ units, canDelete = true, navigation }: { units: Un
 
  return (
  <section aria-label="หน่วยนับ" className="flex min-h-0 flex-1 flex-col overflow-hidden text-card-foreground">
- <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 lg:grid-cols-2 xl:grid-cols-[max-content_minmax(8rem,0.6fr)_minmax(16rem,1fr)]">
- <div className="order-first min-w-0 lg:col-span-2 xl:col-span-1">{navigation}</div>
+ <div className="grid shrink-0 grid-cols-1 items-end gap-4 border-b border-border bg-card p-4 sm:px-6 md:grid-cols-[minmax(10rem,0.6fr)_minmax(0,1fr)]">
+ <div className="order-first min-w-0 md:col-span-2">{navigation}</div>
  <form action={createUnit} className="order-2 grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
  <TextInput name="name" label="เพิ่มชื่อหน่วยนับ" required />
  <div className="pb-2">
  <ActiveCheckbox defaultChecked />
  </div>
- <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded-lg px-4">เพิ่มหน่วยนับ</SubmitButton>
+ <SubmitButton variant="outline-primary" className="h-9 text-xs leading-5 cursor-pointer rounded px-4">เพิ่มหน่วยนับ</SubmitButton>
  </form>
 
  <MetadataSearch label="หน่วยนับ" value={query} onChange={setQuery} />
  </div>
- <DataTable wrapperClassName="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none" className="table-fixed min-w-[680px] text-card-foreground">
+ <div role="region" aria-label="ตารางหน่วยนับ" tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+ <DataTable responsive={false} wrapperClassName="overflow-visible rounded-none border-0" className="table-fixed min-w-[680px] text-card-foreground">
  <caption className="sr-only">รายการหน่วยนับ</caption>
- <DataTableHeader className="bg-muted/75 backdrop-blur-xs border-b border-border/80 sticky top-0 z-10">
+ <DataTableHeader className="bg-muted border-b border-border/80 sticky top-0 z-10">
  <tr>
  <DataTableHead className="w-12 px-2 text-center">ลำดับ</DataTableHead>
  <DataTableHead className="px-2.5">ชื่อหน่วยนับ</DataTableHead>
@@ -433,17 +438,16 @@ export function UnitSection({ units, canDelete = true, navigation }: { units: Un
  <DataTableCell isActions className="pr-6! sm:pr-8!">
  <form id={`unit-${unit.id}`} action={updateUnit.bind(null, unit.id)} className="flex justify-end gap-2"><AutoSaveStatus />
  {canDelete && (
- <Button
+ <Tooltip content="ลบหน่วยนับ"><Button
  type="button"
  variant="destructive"
  size="icon"
  className="h-8 w-8 cursor-pointer"
  onClick={() => setConfirmDeleteId(unit.id)}
- title="ลบหน่วยนับ"
  aria-label={`ลบหน่วยนับ ${unit.name}`}
  >
  <Trash2 className="h-4 w-4" />
- </Button>
+ </Button></Tooltip>
  )}
  </form>
  </DataTableCell>
@@ -451,6 +455,7 @@ export function UnitSection({ units, canDelete = true, navigation }: { units: Un
  ))}
  </DataTableBody>
  </DataTable>
+ </div>
  <MetadataFooter {...pagination} total={filteredUnits.length} />
 
  <ConfirmDialog

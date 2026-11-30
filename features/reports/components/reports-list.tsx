@@ -313,13 +313,13 @@ export function ReportsList({
  <PageHeader
  title={
  <div className="flex items-center gap-3">
- <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-2xs">
+ <div className="w-9 h-9 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-2xs">
  <FileText className="w-4.5 h-4.5" />
  </div>
- <div className="flex items-center gap-2.5">
+ <div className="flex flex-wrap items-center gap-2.5">
  <span className="font-bold tracking-tight">รายงานทะเบียนครุภัณฑ์และวัสดุ</span>
- <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
- <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+ <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-medium border-success-border bg-success-surface text-success-ink border">
+ <span className="w-1.5 h-1.5 rounded-full bg-current" />
  ระบบเรียลไทม์
  </span>
  </div>
@@ -332,7 +332,7 @@ export function ReportsList({
  <Button aria-busy={isExportingExcel}
  onClick={exportToExcel}
  aria-label="ดาวน์โหลดรายงาน Excel"
- className="px-3.5 py-2 bg-background hover:bg-muted text-foreground text-xs rounded-lg border border-border/80 flex items-center gap-2 transition-all shadow-2xs h-9 cursor-pointer"
+ className="px-3.5 py-2 bg-background hover:bg-muted text-foreground text-xs rounded border border-border/80 flex items-center gap-2 transition-all shadow-2xs h-9 cursor-pointer"
  variant="outline"
  disabled={(renderTable ? items.length === 0 : totalCount === 0) || isExportingExcel}
  >
@@ -342,7 +342,7 @@ export function ReportsList({
  <Button aria-busy={isExportingPdf}
  onClick={exportToPdf}
  aria-label="ส่งออกรายงาน PDF"
- className="px-3.5 py-2 bg-background hover:bg-muted text-foreground text-xs rounded-lg border border-border/80 flex items-center gap-2 transition-all shadow-2xs h-9 cursor-pointer"
+ className="px-3.5 py-2 bg-background hover:bg-muted text-foreground text-xs rounded border border-border/80 flex items-center gap-2 transition-all shadow-2xs h-9 cursor-pointer"
  variant="outline"
  disabled={(renderTable ? items.length === 0 : totalCount === 0) || isExportingPdf}
  >
@@ -351,7 +351,7 @@ export function ReportsList({
  <Button
  onClick={handlePrint}
  aria-label="พิมพ์รายงาน"
- className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs rounded-lg flex items-center gap-2 transition-all shadow-xs h-9 cursor-pointer"
+ className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs rounded flex items-center gap-2 transition-all shadow-xs h-9 cursor-pointer"
  disabled={renderTable ? items.length === 0 : totalCount === 0}
  >
  <span>พิมพ์รายงาน (Print)</span>
@@ -376,13 +376,13 @@ export function ReportsList({
  <>
 
  {/* Command Filter Bar */}
- <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-2xs print:hidden space-y-3">
+ <div className="rounded border border-border/80 bg-card p-4 shadow-2xs print:hidden space-y-3">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
  <div className="flex items-center gap-2">
  <Filter className="w-3.5 h-3.5 text-muted-foreground" />
  <span className="text-xs font-semibold text-card-foreground">ตัวกรองและค้นหารายการวัสดุ</span>
  {hasActiveFilters && (
- <span className="text-[11px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+ <span className="text-xs font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
  มีตัวกรองที่เลือก
  </span>
  )}
@@ -396,7 +396,7 @@ export function ReportsList({
  setSearchVal('')
  handleFilterChange({ q: '', type: '', status: '', category_id: '', location_id: '', page: '1' })
  }}
- className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+ className="min-h-9 px-2 text-sm text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
  >
  <span>ล้างตัวกรองทั้งหมด</span>
  </Button>
@@ -408,9 +408,9 @@ export function ReportsList({
  e.preventDefault()
  handleFilterChange({ q: searchVal })
  }}
- className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-center"
+ className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3 items-center"
  >
- <div className="sm:col-span-2 lg:col-span-2">
+ <div className="sm:col-span-2">
  <SearchInput
  value={searchVal}
  onChange={(val) => {
@@ -470,17 +470,17 @@ export function ReportsList({
  </div>
 
  {/* Overdue Audits / Maintenance Alert */}
- <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-2xs print:hidden space-y-3">
+ <div className="rounded border border-border/80 bg-card p-5 shadow-2xs print:hidden space-y-3">
  <div className="flex items-start justify-between gap-3">
  <div className="flex items-center gap-3">
- <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 shrink-0">
+ <div className="w-8 h-8 rounded border border-warning-border bg-warning-surface flex items-center justify-center text-warning-ink shrink-0">
  <AlertTriangle className="w-4 h-4" />
  </div>
  <div>
  <h3 className="font-semibold text-card-foreground text-sm flex items-center gap-2">
  <span>รายการครุภัณฑ์ที่พบชำรุดหรือต้องการตรวจสอบสภาพ (Audit & Repair Alerts)</span>
  {overdueAuditItems.length > 0 && (
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-700 border border-amber-500/20">
+ <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-semibold border border-warning-border bg-warning-surface text-warning-ink">
  {overdueAuditItems.length} รายการ
  </span>
  )}
@@ -494,9 +494,9 @@ export function ReportsList({
 
  <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
  {overdueAuditItems.map((item) => (
- <div key={item.id} className="p-3 bg-muted/20 hover:bg-muted/40 border border-border/60 rounded-xl flex items-center justify-between text-xs transition-colors">
+ <div key={item.id} className="p-3 bg-muted/20 hover:bg-muted/40 border border-border/60 rounded flex items-center justify-between text-xs transition-colors">
  <div className="flex items-center gap-3 min-w-0">
- <div className="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+ <div className="w-7 h-7 rounded bg-warning-surface text-warning-ink flex items-center justify-center font-bold text-xs shrink-0">
  !
  </div>
  <div className="min-w-0">
@@ -505,13 +505,13 @@ export function ReportsList({
  as="p"
  className="font-semibold text-card-foreground truncate"
  />
- <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+ <p className="text-xs text-muted-foreground font-mono mt-0.5">
  S/N: {item.serial_no || '-'} <span className="text-border">|</span> สถานที่: {item.location?.name || '-'}
  </p>
  </div>
  </div>
  <div className="text-right shrink-0 ml-3">
- <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 border border-amber-500/20">
+ <span className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold border border-warning-border bg-warning-surface text-warning-ink">
  {ITEM_STATUS_LABELS[item.status as keyof typeof ITEM_STATUS_LABELS]}
  </span>
  </div>
@@ -520,28 +520,28 @@ export function ReportsList({
 
  {overdueAuditItems.length === 0 && (
  <div className="text-center py-6 text-muted-foreground">
- <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 mx-auto mb-2">
+ <div className="w-10 h-10 rounded-full border border-success-border bg-success-surface flex items-center justify-center text-success-ink mx-auto mb-2">
  <CheckCircle className="w-5 h-5" />
  </div>
  <p className="text-xs font-semibold text-foreground">ครุภัณฑ์ทุกชิ้นอยู่ในสภาพพร้อมใช้งานและไม่มีรายการชำรุดค้างระบบ</p>
- <p className="text-[11px] text-muted-foreground mt-0.5">ระบบตรวจสอบสถานะทะเบียนทรัพย์สินอัตโนมัติ</p>
+ <p className="text-xs text-muted-foreground mt-0.5">ระบบตรวจสอบสถานะทะเบียนทรัพย์สินอัตโนมัติ</p>
  </div>
  )}
  </div>
  </div>
 
  {/* Main Asset Ledger Table */}
- <div className="relative bg-card rounded-2xl border border-border/80 shadow-2xs overflow-hidden print:shadow-none print:border-none flex flex-col">
+ <div className="relative bg-card rounded border border-border/80 shadow-2xs overflow-hidden print:shadow-none print:border-none flex flex-col">
  {isPending && <LoadingOverlay />}
  <div className={`flex-1 min-h-0 flex flex-col transition-opacity duration-200 ${isPending ? 'opacity-50 pointer-events-none' : ''}`}>
  
  {/* Table Header Bar */}
  <div className="p-4 sm:p-5 border-b border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
- <div className="flex items-center gap-2.5">
+ <div className="flex flex-wrap items-center gap-2.5">
  <h3 className="font-semibold text-card-foreground text-sm">
  รายงานราคาและทรัพย์สินรายตัว (Asset Ledger Valuation)
  </h3>
- <span className="font-mono text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-md border border-border/40">
+ <span className="font-mono text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded border border-border/40">
  {totalCount.toLocaleString('th-TH')} รายการ
  </span>
  </div>
@@ -552,7 +552,7 @@ export function ReportsList({
  
  <DataTable>
  <DataTableHeader>
- <tr className="border-b border-border/80 bg-muted/30 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+ <tr className="border-b border-border/80 bg-muted/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
  <DataTableHead className="py-3 px-4">ชื่อครุภัณฑ์ / หมายเลข</DataTableHead>
  <DataTableHead className="py-3 px-4">หมวดหมู่</DataTableHead>
  <DataTableHead className="py-3 px-4 text-right">จำนวน</DataTableHead>
@@ -568,7 +568,7 @@ export function ReportsList({
  <DataTableRow key={item.id} className="h-13 hover:bg-muted/30 transition-colors border-b border-border/40 print:hover:bg-transparent">
  <DataTableCell className="py-3 px-4">
  <div className="font-semibold text-xs text-card-foreground print:text-black">{item.item_name}</div>
- <div className="text-[11px] text-muted-foreground font-mono mt-0.5 flex items-center gap-1.5">
+ <div className="text-xs text-muted-foreground font-mono mt-0.5 flex items-center gap-1.5">
  <span className="px-1.5 py-0.5 rounded bg-muted/50 border border-border/40">
  S/N: {item.serial_no || item.asset_no || '-'}
  </span>
@@ -631,7 +631,7 @@ export function ReportsList({
 
  {/* Pagination Controls */}
  {totalPages > 1 && (
- <div data-footer className="flex items-center justify-between border-t border-border/80 px-4 sm:px-6 py-3.5 bg-muted/10 print:hidden">
+ <div data-footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 px-4 sm:px-6 py-3.5 bg-muted/10 print:hidden">
  <div className="text-xs text-muted-foreground font-medium">
  แสดงหน้า {currentPage} จากทั้งหมด {totalPages} หน้า (ทั้งหมด {totalCount} รายการ)
  </div>
@@ -642,7 +642,7 @@ export function ReportsList({
  size="sm"
  disabled={currentPage <= 1}
  onClick={() => handleFilterChange({ page: String(currentPage - 1) })}
- className="h-8 px-3 rounded-lg text-xs border border-border/80 bg-background text-card-foreground hover:bg-muted cursor-pointer shadow-2xs transition-colors"
+ className="min-h-9 px-3 rounded text-sm border border-border/80 bg-background text-card-foreground hover:bg-muted cursor-pointer shadow-2xs transition-colors"
  >
  ก่อนหน้า
  </Button>
@@ -652,7 +652,7 @@ export function ReportsList({
  size="sm"
  disabled={currentPage >= totalPages}
  onClick={() => handleFilterChange({ page: String(currentPage + 1) })}
- className="h-8 px-3 rounded-lg text-xs border border-border/80 bg-background text-card-foreground hover:bg-muted cursor-pointer shadow-2xs transition-colors"
+ className="min-h-9 px-3 rounded text-sm border border-border/80 bg-background text-card-foreground hover:bg-muted cursor-pointer shadow-2xs transition-colors"
  >
  ถัดไป
  </Button>

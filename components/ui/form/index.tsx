@@ -1,3 +1,4 @@
+import { NativeSelect } from '@/components/ui/native-select'
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -18,11 +19,11 @@ export const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
  ({ className, required, children, ...props }, ref) => (
  <label
  ref={ref}
- className={cn("text-[11px] font-bold text-foreground/90 select-none flex items-center gap-0.5", className)}
+ className={cn("text-sm font-semibold text-foreground select-none flex items-center gap-0.5", className)}
  {...props}
  >
  {children}
- {required && <span className="text-destructive font-bold">*</span>}
+ {required && <span className="text-destructive font-semibold" aria-hidden="true">*</span>}
  </label>
  )
 )
@@ -36,7 +37,7 @@ export const FormError = React.forwardRef<HTMLParagraphElement, FormErrorProps>(
  ref={ref}
  role="alert"
  aria-live="polite"
- className={cn("text-[10px] font-semibold text-destructive leading-normal animate-in fade-in-50 duration-200", className)}
+ className={cn("text-sm font-medium text-destructive leading-normal animate-in fade-in-50 duration-200", className)}
  {...props}
  />
  )
@@ -53,8 +54,8 @@ export const FormSection = React.forwardRef<HTMLDivElement, FormSectionProps>(
  <div ref={ref} className={cn("space-y-4 border-b border-border pb-6 last:border-0 last:pb-0", className)} {...props}>
  {(title || description) && (
  <div className="space-y-0.5">
- {title && <h4 className="text-xs font-bold text-slate-800 ">{title}</h4>}
- {description && <p className="text-[10px] text-slate-400 ">{description}</p>}
+ {title && <h4 className="text-base font-semibold text-foreground">{title}</h4>}
+ {description && <p className="text-sm text-muted-foreground">{description}</p>}
  </div>
  )}
  <div className="space-y-4">{children}</div>
@@ -67,7 +68,7 @@ export type FormActionsProps = React.HTMLAttributes<HTMLDivElement>
 
 export const FormActions = React.forwardRef<HTMLDivElement, FormActionsProps>(
  ({ className, ...props }, ref) => (
- <div ref={ref} className={cn("flex items-center justify-end gap-2 border-t border-border pt-4 mt-6", className)} {...props} />
+ <div ref={ref} className={cn("flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4 mt-6", className)} {...props} />
  )
 )
 FormActions.displayName = "FormActions"
@@ -97,7 +98,7 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
  <input
  ref={ref}
  className={cn(
- "w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-300 focus:ring-1 focus:ring-slate-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed aria-invalid:border-rose-300 aria-invalid:ring-rose-200 ",
+ "w-full min-h-10 rounded border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive/30 ",
  className
  )}
  {...props}
@@ -112,7 +113,7 @@ export const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaPr
  <textarea
  ref={ref}
  className={cn(
- "w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-300 focus:ring-1 focus:ring-slate-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed aria-invalid:border-rose-300 aria-invalid:ring-rose-200 ",
+ "w-full min-h-24 rounded border border-input bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive/30 ",
  className
  )}
  {...props}
@@ -124,10 +125,10 @@ FormTextarea.displayName = "FormTextarea"
 export type FormSelectProps = React.SelectHTMLAttributes<HTMLSelectElement>
 export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
  ({ className, ...props }, ref) => (
- <select
+ <NativeSelect
  ref={ref}
  className={cn(
- "w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-300 focus:ring-1 focus:ring-slate-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer aria-invalid:border-rose-300 aria-invalid:ring-rose-200 ",
+ "w-full min-h-10 rounded border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer aria-invalid:border-destructive aria-invalid:ring-destructive/30 ",
  className
  )}
  {...props}

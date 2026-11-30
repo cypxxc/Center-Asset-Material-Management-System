@@ -1,5 +1,8 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
+import { PageContainer } from '@/components/ui/page-container'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -12,7 +15,6 @@ import {
  AlertCircle,
  FileText,
  Package,
- ChevronDown,
  Check,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page-header'
@@ -217,9 +219,8 @@ export function DisbursementDraftFormClient({
  const totalRequestedQty = selectedItems.reduce((acc, it) => acc + it.requested_qty, 0)
 
  return (
- <div className="space-y-5">
- {/* Page Header */}
- {!onCancel && <PageHeader
+ <PageContainer contentClassName="max-w-5xl mx-auto" header={!onCancel && (
+ <PageHeader
  title={
  <span className="flex items-center gap-2">
  <Button variant="outline" size="icon-sm" asChild className="mr-1">
@@ -231,15 +232,15 @@ export function DisbursementDraftFormClient({
  <span>{isEditing ? 'แก้ไขเอกสารฉบับร่าง' : userRole === 'user' ? 'ส่งคำขอเบิกวัสดุ' : 'สร้างเอกสารเบิก-จ่ายใหม่'}</span>
  </span>
  }
- subtitle={
- isEditing
- ? `แก้ไขข้อมูลเอกสาร ${initialDoc?.document_no || 'ฉบับร่าง'}`
- : undefined
- }
- />}
+ />
+ )}>
+ <div className="space-y-5">
+ {!onCancel && isEditing && (
+   <p className="text-sm text-muted-foreground">แก้ไขข้อมูลเอกสาร {initialDoc?.document_no || 'ฉบับร่าง'}</p>
+ )}
 
  {errorMsg && (
- <div role="alert" className="p-3 rounded-lg border border-destructive/20 bg-destructive/10 text-destructive text-xs flex items-center gap-2 mb-4">
+ <div role="alert" className="p-3 rounded border border-destructive/20 bg-destructive/10 text-destructive text-xs flex items-center gap-2 mb-4">
  <AlertCircle className="h-4 w-4 shrink-0" />
  <span>{errorMsg}</span>
  </div>
@@ -248,7 +249,7 @@ export function DisbursementDraftFormClient({
  {/* Main Form */}
  <form onSubmit={handleSubmit} className="space-y-5">
  {/* Document Metadata Card */}
- <div className="overflow-hidden p-4 pt-0 sm:p-5 sm:pt-0 rounded-xl border border-border bg-card space-y-4">
+ <div className="overflow-hidden p-4 pt-0 sm:p-5 sm:pt-0 rounded border border-border bg-card space-y-4">
  <div className="-mx-4 sm:-mx-5 flex items-center gap-2 border-b border-blue-200 bg-blue-50 px-4 py-3 text-blue-900 sm:px-5">
  <FileText className="size-4 shrink-0" aria-hidden="true" />
  <h2 className="text-sm font-semibold flex items-center gap-1.5">
@@ -287,13 +288,13 @@ export function DisbursementDraftFormClient({
  >
  <Select.Trigger
  aria-label="เลือกประเภทการทำรายการ"
- className="flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-xs font-normal text-foreground shadow-2xs outline-none transition-colors hover:bg-muted/50 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
+ className="flex h-9 w-full items-center justify-between gap-2 rounded border border-input bg-background px-3 text-xs font-normal text-foreground shadow-2xs outline-none transition-colors hover:bg-muted/50 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
  >
  <Select.Value />
- <Select.Icon><ChevronDown className="size-3.5 text-muted-foreground" /></Select.Icon>
+ <DropdownChevron className="size-3.5 text-muted-foreground" />
  </Select.Trigger>
  <Select.Portal>
- <Select.Content position="popper" sideOffset={6} className="z-[60] max-h-[var(--radix-select-content-available-height)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95">
+ <Select.Content position="popper" sideOffset={6} className="z-[60] max-h-[var(--radix-select-content-available-height)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded border border-border bg-popover p-1 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95">
  <Select.Viewport>
  {[
  { value: 'material_issue', label: 'เบิกวัสดุ' },
@@ -302,7 +303,7 @@ export function DisbursementDraftFormClient({
  { value: 'asset_borrow', label: 'ยืมของส่วนกลาง' },
  ] : []),
  ].map((option) => (
- <Select.Item key={option.value} value={option.value} className="relative flex cursor-pointer items-center rounded-lg py-2 pl-3 pr-8 text-xs outline-none transition-colors data-[highlighted]:bg-muted data-[state=checked]:bg-primary/10 data-[state=checked]:text-primary">
+ <Select.Item key={option.value} value={option.value} className="relative flex cursor-pointer items-center rounded py-2 pl-3 pr-8 text-xs outline-none transition-colors data-[highlighted]:bg-muted data-[state=checked]:bg-primary/10 data-[state=checked]:text-primary">
  <Select.ItemText>{option.label}</Select.ItemText>
  <Select.ItemIndicator className="absolute right-2.5"><Check className="size-3.5" /></Select.ItemIndicator>
  </Select.Item>
@@ -377,7 +378,7 @@ export function DisbursementDraftFormClient({
  </div>
 
  {/* Line Items Card */}
- <div className="overflow-hidden p-4 pt-0 sm:p-5 sm:pt-0 rounded-xl border border-border bg-card space-y-4">
+ <div className="overflow-hidden p-4 pt-0 sm:p-5 sm:pt-0 rounded border border-border bg-card space-y-4">
  <div className="-mx-4 sm:-mx-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-200 bg-violet-50 px-4 py-3 text-violet-900 sm:px-5">
  <div>
  <div className="flex items-center gap-2">
@@ -386,12 +387,12 @@ export function DisbursementDraftFormClient({
  รายการ
  </h2>
  {selectedItems.length > 0 && (
- <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary">
+ <span className="px-2 py-0.5 rounded text-xs font-semibold bg-primary/10 text-primary">
  {selectedItems.length} รายการ
  </span>
  )}
  </div>
- <p className="text-[11px] text-muted-foreground mt-0.5">
+ <p className="text-xs text-muted-foreground mt-0.5">
  {transactionType === 'material_issue' && 'เฉพาะวัสดุสิ้นเปลือง (สามารถเบิกตามยอดคงเหลือ)'}
  {transactionType === 'asset_handover' && 'เฉพาะครุภัณฑ์ (โอนเปลี่ยนผู้ถือครองถาวร)'}
  {transactionType === 'asset_borrow' && 'วัสดุยืมได้ตามยอดคงเหลือ ครุภัณฑ์ยืมครั้งละ 1 หน่วย'}
@@ -415,7 +416,7 @@ export function DisbursementDraftFormClient({
  </div>
 
  {selectedItems.length === 0 ? (
- <div className="p-8 text-center border border-dashed border-border rounded-xl text-xs space-y-3 bg-muted/10">
+ <div className="p-8 text-center border border-dashed border-border rounded text-xs space-y-3 bg-muted/10">
  <Package className="h-10 w-10 mx-auto text-muted-foreground/40" />
  <div className="space-y-1">
  <p className="font-semibold text-foreground">
@@ -423,7 +424,7 @@ export function DisbursementDraftFormClient({
  ? 'ยังไม่มีรายการวัสดุในเอกสารนี้'
  : 'ยังไม่มีรายการครุภัณฑ์ในเอกสารนี้'}
  </p>
- <p className="text-[11px] text-muted-foreground">
+ <p className="text-xs text-muted-foreground">
  กดปุ่ม &quot;{transactionType === 'material_issue' ? 'ค้นหาและเลือกวัสดุจากคลัง' : 'ค้นหาและเลือกครุภัณฑ์จากคลัง'}&quot; เพื่อเปิดตารางค้นหาและเลือกสิ่งของ
  </p>
  </div>
@@ -441,16 +442,16 @@ export function DisbursementDraftFormClient({
  </Button>
  </div>
  ) : (
- <div className="overflow-x-auto border border-border rounded-lg">
- <table className="table-data-uniform w-full text-left border-collapse text-xs">
- <thead className="bg-muted/50 border-b border-border text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <div role="region" tabIndex={0} aria-label="รายการวัสดุในร่างคำขอ" className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring overflow-x-auto border border-border rounded">
+ <table aria-label="รายการวัสดุในร่างคำขอ" className="table-data-uniform w-full min-w-[37rem] text-left border-collapse text-xs">
+ <thead className="bg-muted/50 border-b border-border text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  <tr>
- <th className="py-2.5 px-3 w-10 text-center">ลำดับ</th>
- <th className="py-2.5 px-3 w-32">รหัส / ทะเบียน</th>
- <th className="py-2.5 px-3">รายการวัสดุ</th>
- <th className="py-2.5 px-3 w-28 text-right">พร้อมจ่าย</th>
- <th className="py-2.5 px-3 w-36 text-center">จำนวนที่ขอเบิก</th>
- <th className="py-2.5 px-3 w-12 text-center">ลบ</th>
+ <th scope="col" className="py-2.5 px-3 w-10 text-center">ลำดับ</th>
+ <th scope="col" className="py-2.5 px-3 w-32">รหัส / ทะเบียน</th>
+ <th scope="col" className="py-2.5 px-3">รายการวัสดุ</th>
+ <th scope="col" className="py-2.5 px-3 w-28 text-right">พร้อมจ่าย</th>
+ <th scope="col" className="py-2.5 px-3 w-36 text-center">จำนวนที่ขอเบิก</th>
+ <th scope="col" className="py-2.5 px-3 w-12 text-center">ลบ</th>
  </tr>
  </thead>
  <tbody className="divide-y divide-border">
@@ -471,7 +472,7 @@ export function DisbursementDraftFormClient({
  </td>
 
  {/* Code */}
- <td className="py-2.5 px-3 font-mono text-[11px] text-muted-foreground">
+ <td className="py-2.5 px-3 font-mono text-xs text-muted-foreground">
  <TruncatedTextTooltip
  text={currentItem?.asset_no || currentItem?.serial_no || '-'}
  as="span"
@@ -489,12 +490,12 @@ export function DisbursementDraftFormClient({
  className="font-semibold text-foreground truncate max-w-[280px] block"
  />
  {(currentItem?.is_central || (currentItem?.note && currentItem.note.includes('ส่วนกลาง'))) && (
- <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300/40">
+ <span className="inline-flex items-center px-1.5 py-0.2 rounded text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-300/40">
  ส่วนกลาง
  </span>
  )}
  {isAssetBorrow && currentItem && currentItem.item_type !== 'material' && !currentItem.is_central && !currentItem.note?.includes('ส่วนกลาง') && (
- <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-destructive/10 text-destructive border border-destructive/20">
+ <span className="inline-flex items-center px-1.5 py-0.2 rounded text-xs font-medium bg-destructive/10 text-destructive border border-destructive/20">
  ไม่ใช่ของส่วนกลาง
  </span>
  )}
@@ -504,21 +505,21 @@ export function DisbursementDraftFormClient({
  <TruncatedTextTooltip
  text={currentItem.category.name}
  as="span"
- className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded truncate max-w-[120px] block"
+ className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded truncate max-w-[120px] block"
  />
  )}
  {currentItem?.serial_no && currentItem?.asset_no && (
  <TruncatedTextTooltip
  text={`S/N: ${currentItem.serial_no}`}
  as="span"
- className="text-[10px] text-muted-foreground font-mono truncate max-w-[120px] block"
+ className="text-xs text-muted-foreground font-mono truncate max-w-[120px] block"
  />
  )}
  {currentItem?.note && (
  <TruncatedTextTooltip
  text={`📝 ${currentItem.note}`}
  as="span"
- className="text-[10px] text-muted-foreground truncate max-w-[160px] block"
+ className="text-xs text-muted-foreground truncate max-w-[160px] block"
  />
  )}
  </div>
@@ -528,7 +529,7 @@ export function DisbursementDraftFormClient({
  {/* Stock Balance */}
  <td className="py-2.5 px-3 text-right">
  <span
- className={`inline-flex items-baseline justify-end gap-1 font-mono font-medium px-2 py-0.5 rounded text-[11px] ${
+ className={`inline-flex items-baseline justify-end gap-1 font-mono font-medium px-2 py-0.5 rounded text-xs ${
  (currentItem?.quantity ?? 0) <= 0
  ? 'bg-destructive/10 text-destructive'
  : 'bg-muted text-foreground'
@@ -538,7 +539,7 @@ export function DisbursementDraftFormClient({
  <TruncatedTextTooltip
  text={currentItem?.unit?.name || 'หน่วย'}
  as="span"
- className="font-normal text-[10px] text-muted-foreground truncate max-w-[36px]"
+ className="font-normal text-xs text-muted-foreground truncate max-w-[36px]"
  />
  </span>
  </td>
@@ -549,23 +550,22 @@ export function DisbursementDraftFormClient({
  {isAssetBorrow || isAssetHandover ? (
  <div className="flex items-center gap-1 text-center">
  <span className="font-mono font-bold text-foreground">1</span>
- <span className="text-[11px] text-muted-foreground">
+ <span className="text-xs text-muted-foreground">
  {currentItem?.unit?.name || 'หน่วย'}
  </span>
  </div>
  ) : (
  <div className="flex items-center gap-1">
- <Button
+ <Tooltip content="ลดจำนวน" disabledTrigger={selected.requested_qty <= 1}><Button
  type="button"
  variant="outline"
  size="icon-xs"
  onClick={() => handleQtyChange(idx, selected.requested_qty - 1)}
  disabled={selected.requested_qty <= 1}
- title="ลดจำนวน"
  aria-label={`ลดจำนวน ${currentItem?.item_name || 'รายการ'}`}
  >
  <Minus className="h-3 w-3" />
- </Button>
+ </Button></Tooltip>
  <input
  type="number"
  min="1"
@@ -573,9 +573,11 @@ export function DisbursementDraftFormClient({
  value={selected.requested_qty}
  onChange={(e) => handleQtyChange(idx, Number(e.target.value))}
  aria-label={`จำนวนขอเบิก ${currentItem?.item_name || 'รายการ'}`}
- className="w-16 h-6 px-1.5 rounded-md border border-input bg-background text-center text-xs font-mono font-semibold text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-16 h-6 px-1.5 rounded border border-input bg-background text-center text-xs font-mono font-semibold text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
- <Button
+ <Tooltip content="เพิ่มจำนวน" disabledTrigger={
+ Boolean(currentItem && selected.requested_qty >= currentItem.quantity && !(userRole === 'admin' && transactionType === 'material_issue'))
+ }><Button
  type="button"
  variant="outline"
  size="icon-xs"
@@ -583,19 +585,18 @@ export function DisbursementDraftFormClient({
  disabled={
  Boolean(currentItem && selected.requested_qty >= currentItem.quantity && !(userRole === 'admin' && transactionType === 'material_issue'))
  }
- title="เพิ่มจำนวน"
  aria-label={`เพิ่มจำนวน ${currentItem?.item_name || 'รายการ'}`}
  >
  <Plus className="h-3 w-3" />
- </Button>
- <span className="text-[11px] text-muted-foreground ml-1">
+ </Button></Tooltip>
+ <span className="text-xs text-muted-foreground ml-1">
  {currentItem?.unit?.name || 'หน่วย'}
  </span>
  </div>
  )}
 
  {isOverStock && (
- <span className="text-[10px] text-destructive font-medium">
+ <span className="text-xs text-destructive font-medium">
  เกินสต็อก (มี {currentItem?.quantity})
  </span>
  )}
@@ -638,7 +639,7 @@ export function DisbursementDraftFormClient({
  </div>
 
  {/* Action Buttons */}
- <div className="sticky bottom-0 z-10 -mx-4 sm:-mx-6 flex items-center justify-end gap-2 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-sm sm:px-6">
+ <div className="sticky bottom-0 z-10 -mx-4 sm:-mx-6 flex flex-wrap items-center justify-end gap-2 border-t border-border bg-card/95 px-4 py-3 sm:px-6">
  {onCancel ? (
  <Button type="button" variant="outline" size="sm" className="h-9 px-4" onClick={onCancel} disabled={isSubmitting}>ยกเลิก</Button>
  ) : <Button variant="outline" size="sm" asChild>
@@ -667,5 +668,6 @@ export function DisbursementDraftFormClient({
  alreadySelectedIds={selectedItems.map((it) => it.item_id)}
  />
  </div>
+ </PageContainer>
  )
 }

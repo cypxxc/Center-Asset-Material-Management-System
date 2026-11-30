@@ -13,11 +13,11 @@ export async function DashboardAcquisitionChart({ itemType = 'asset' }: { itemTy
 
 export function AcquisitionChartSkeleton({ title = 'ทะเบียนครุภัณฑ์' }: { title?: string }) {
   return (
-    <div role="status" aria-label={`กำลังโหลดกราฟ${title}`} className="w-full min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 sm:px-5">
-      <div className="h-5 w-56 max-w-full rounded bg-muted animate-pulse motion-safe:animate-pulse" />
-      <div className="h-7 w-40 rounded bg-muted animate-pulse motion-safe:animate-pulse" />
-      <div className="h-44 rounded-md bg-muted/50 animate-pulse motion-safe:animate-pulse" />
-      <div className="h-4 w-48 rounded bg-muted animate-pulse motion-safe:animate-pulse" />
+    <div role="status" aria-label={`กำลังโหลดกราฟ${title}`} className="w-full min-w-0 space-y-3 rounded border border-border bg-card p-4 sm:px-5">
+      <div className="h-5 w-56 max-w-full rounded bg-muted motion-safe:animate-pulse" />
+      <div className="h-7 w-40 rounded bg-muted motion-safe:animate-pulse" />
+      <div className="h-44 rounded bg-muted/50 motion-safe:animate-pulse" />
+      <div className="h-4 w-48 rounded bg-muted motion-safe:animate-pulse" />
     </div>
   )
 }

@@ -326,10 +326,9 @@ test('Responsive Layout: ItemsFilterBar wraps search, selects, and export button
   assert.ok(searchWrapper?.classList.contains('w-full'))
   assert.ok(searchWrapper?.classList.contains('sm:min-w-[160px]'))
 
-  // Select dropdowns have max-w truncate to avoid ballooning
-  const categorySelect = screen.getByLabelText('กรองตามหมวดหมู่')
-  assert.ok(categorySelect.classList.contains('max-w-[160px]'))
-  assert.ok(categorySelect.classList.contains('truncate'))
+  // Visible dropdown labels allow long names without expanding the toolbar.
+  const categoryTrigger = screen.getByRole('button', { name: /^กรองตามหมวดหมู่/ })
+  assert.ok(categoryTrigger.querySelector('.truncate'))
 
   // Export button is removed from filter bar
   assert.equal(screen.queryByRole('button', { name: /ดาวน์โหลด Excel/ }), null)
@@ -353,7 +352,7 @@ test('Responsive Layout: ItemsExplorerClient main area allows flex shrinking wit
     </ToastProvider>
   )
 
-  const main = container.querySelector('main')
+  const main = container.querySelector('section[aria-labelledby="items-explorer-title"]')
   assert.ok(main)
   assert.ok(main.classList.contains('min-w-0'), 'main content must have min-w-0 for flex children')
   assert.equal(main.classList.contains('w-full'), false, 'main must NOT set w-full when sharing flex row with inspector')

@@ -43,7 +43,8 @@ test('a selected year with no records in the new convention stays selected and d
 test('all-years mode stays selected and explains the convention without changing the total', () => {
   const view = render(<DashboardAcquisitionChartClient summary={summary} />)
   assert.ok(view.container.textContent?.includes('ปีปฏิทิน · ทุกปีที่มีข้อมูล (ม.ค.–ธ.ค.)'))
-  fireEvent.change(view.getByLabelText('เลือกประเภทปี'), { target: { value: 'fiscal' } })
+    assert.ok(view.container.querySelector('svg line[stroke-linecap=round]'), 'a narrow chart still connects its data points')
+fireEvent.change(view.getByLabelText('เลือกประเภทปี'), { target: { value: 'fiscal' } })
   assert.equal((view.getByLabelText('เลือกปี') as HTMLSelectElement).value, '')
   assert.ok(view.container.textContent?.includes('ปีงบประมาณ · ทุกปีที่มีข้อมูล (ต.ค.–ก.ย.)'))
   assert.ok(view.container.textContent?.includes('10 รายการ'))

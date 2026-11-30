@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { X, Tag, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react"
@@ -163,7 +164,7 @@ function SingleStickerItem({
         visibility.showCutLines
           ? "border border-dashed border-slate-400 cut-guide-dashed"
           : "border border-solid border-slate-900 cut-guide-solid"
-      } rounded-xs shadow-2xs flex flex-col justify-between overflow-hidden box-border page-break-inside-avoid break-inside-avoid min-w-0 max-w-full ${presetConfig.padding}`}
+      } rounded shadow-2xs flex flex-col justify-between overflow-hidden box-border page-break-inside-avoid break-inside-avoid min-w-0 max-w-full ${presetConfig.padding}`}
     >
       {/* Sticker Header: Modern Enterprise Header */}
       {visibility.showOrg && (
@@ -172,7 +173,7 @@ function SingleStickerItem({
             Portal — ระบบบริหารจัดการทรัพย์สิน
           </div>
           {assetCode && (
-            <div className="text-[6.5px] font-mono font-bold tracking-wider text-slate-500 bg-slate-100 px-1 py-0.2 rounded-[2px] border border-slate-200/60">
+            <div className="text-[6.5px] font-mono font-bold tracking-wider text-slate-500 bg-slate-100 px-1 py-0.2 rounded border border-slate-200/60">
               ASSET TAG
             </div>
           )}
@@ -185,7 +186,7 @@ function SingleStickerItem({
         <div className="flex-1 min-w-0 flex flex-col justify-center py-0.5">
           {/* Primary Asset Code Badge (rendered only if showCode is enabled and code exists) */}
           {visibility.showCode && assetCode ? (
-            <div className="inline-flex items-center gap-1 bg-slate-50/90 border border-slate-300/80 rounded-sm px-1.5 py-0.5 max-w-full self-start shadow-2xs">
+            <div className="inline-flex items-center gap-1 bg-slate-50/90 border border-slate-300/80 rounded px-1.5 py-0.5 max-w-full self-start shadow-2xs">
               <span className="text-[7px] font-bold text-slate-500 uppercase tracking-wide">รหัส:</span>
               <span className={`font-mono font-black text-slate-950 ${presetConfig.codeSize} tracking-wide select-all leading-none`}>
                 {assetCode}
@@ -195,22 +196,20 @@ function SingleStickerItem({
 
           {/* Primary Item Name (rendered only if showName is enabled and name exists) */}
           {visibility.showName && itemData.item_name ? (
-            <div className={`font-bold text-slate-950 line-clamp-2 break-words leading-snug mt-0.5 ${presetConfig.nameSize}`} title={itemData.item_name}>
+            <Tooltip content={itemData.item_name}><div className={`font-bold text-slate-950 line-clamp-2 break-words leading-snug mt-0.5 ${presetConfig.nameSize}`} tabIndex={0}>
               {itemData.item_name}
-            </div>
+            </div></Tooltip>
           ) : null}
 
           {/* Dynamic Metadata Fields: Zero space reserved if empty */}
           {dynamicFields.length > 0 && (
             <div className="space-y-0.5 mt-0.5 text-slate-700">
               {dynamicFields.map((field) => (
-                <div
-                  key={field.id}
-                  className={`truncate leading-tight ${presetConfig.metaSize}`}
-                  title={field.text}
+                <Tooltip content={field.text} key={field.id}><div
+                  className={`truncate leading-tight ${presetConfig.metaSize}`} tabIndex={0}
                 >
                   {field.text}
-                </div>
+                </div></Tooltip>
               ))}
             </div>
           )}
@@ -219,7 +218,7 @@ function SingleStickerItem({
         {/* Right Column: Direct Link QR Code with Scan Prompt */}
         {visibility.showQr && qrCodeData && (
           <div className="flex flex-col items-center justify-center shrink-0 border-l border-slate-200/80 pl-2.5 self-center">
-            <div className="p-0.5 bg-white border border-slate-200/90 rounded-sm shadow-2xs flex flex-col items-center justify-center shrink-0">
+            <div className="p-0.5 bg-white border border-slate-200/90 rounded shadow-2xs flex flex-col items-center justify-center shrink-0">
               <svg
                 viewBox={`0 0 ${qrCodeData.size} ${qrCodeData.size}`}
                 className={`${presetConfig.qrSize} shrink-0`}
@@ -272,7 +271,7 @@ function A4SheetPreview({
   return (
     <div
       data-testid="a4-sheet-preview"
-      className="bg-white shadow-md border border-slate-300 rounded-sm overflow-hidden box-border mx-auto select-none transition-all flex flex-col justify-center"
+      className="bg-white shadow-md border border-slate-300 rounded overflow-hidden box-border mx-auto select-none transition-all flex flex-col justify-center"
       style={{
         width: `${baseWidth}px`,
         height: `${baseHeight}px`,
@@ -297,14 +296,12 @@ function A4SheetPreview({
           const item = pageItems[slotIdx]
           if (item) {
             return (
-              <div
-                key={slotIdx}
+              <Tooltip content={`${item.item_name} (${item.asset_no || item.serial_no || ""})`} key={slotIdx}><div
                 className={`${
                   showCutLines
                     ? "border border-dashed border-slate-600"
                     : "border border-slate-800"
-                } bg-white rounded-[1px] p-0.5 flex flex-col justify-between overflow-hidden text-[5.5px] leading-tight box-border shadow-2xs min-w-0 min-h-0`}
-                title={`${item.item_name} (${item.asset_no || item.serial_no || ""})`}
+                } bg-white rounded p-0.5 flex flex-col justify-between overflow-hidden text-[5.5px] leading-tight box-border shadow-2xs min-w-0 min-h-0`} tabIndex={0}
               >
                 <div className="flex-1 min-h-0 overflow-hidden flex flex-col justify-start">
                   <div className="font-bold text-slate-900 truncate leading-tight">
@@ -316,14 +313,14 @@ function A4SheetPreview({
                     </div>
                   )}
                 </div>
-                <div className="h-1 w-full bg-slate-800/80 rounded-[0.5px] shrink-0 mt-0.5" />
-              </div>
+                <div className="h-1 w-full bg-slate-800/80 rounded shrink-0 mt-0.5" />
+              </div></Tooltip>
             )
           }
           return (
             <div
               key={slotIdx}
-              className="border border-dashed border-slate-300 bg-slate-50/50 rounded-[1px] flex items-center justify-center text-[5px] text-slate-300 font-mono select-none min-w-0 min-h-0"
+              className="border border-dashed border-slate-300 bg-slate-50/50 rounded flex items-center justify-center text-[5px] text-slate-300 font-mono select-none min-w-0 min-h-0"
             >
               ว่าง
             </div>
@@ -597,20 +594,20 @@ export function AssetTagModal({
 
       {/* Modal Dialog for Screen */}
       <div
-        className="asset-tag-modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+        className="asset-tag-modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200"
         onClick={onClose}
       >
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="asset-tag-modal-title"
-          className="relative w-full max-w-xl bg-card text-card-foreground rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-border animate-in zoom-in-95 duration-200 max-h-[92vh]"
+          className="relative w-full max-w-xl bg-card text-card-foreground rounded shadow-2xl overflow-hidden flex flex-col border border-border animate-in zoom-in-95 duration-200 max-h-[92vh]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/50">
             <div className="flex items-center gap-2 text-card-foreground font-semibold text-sm">
-              <div className="p-1.5 bg-primary text-primary-foreground rounded-lg">
+              <div className="p-1.5 bg-primary text-primary-foreground rounded">
                 <Tag className="h-4 w-4" />
               </div>
               <span id="asset-tag-modal-title">
@@ -620,7 +617,7 @@ export function AssetTagModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-card-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="p-1.5 rounded text-muted-foreground hover:text-card-foreground hover:bg-muted transition-colors cursor-pointer"
               aria-label="ปิดหน้าต่าง"
             >
               <X className="h-4 w-4" />
@@ -635,7 +632,7 @@ export function AssetTagModal({
                 <label className="text-xs font-semibold text-card-foreground">
                   รูปแบบและขนาดลาเบล (Label Preset)
                 </label>
-                <span className="text-[11px] text-muted-foreground font-medium">
+                <span className="text-xs text-muted-foreground font-medium">
                   กระดาษ A4 สติกเกอร์
                 </span>
               </div>
@@ -648,7 +645,7 @@ export function AssetTagModal({
                       key={key}
                       type="button"
                       onClick={() => setSelectedPreset(key)}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-medium transition-all text-left flex flex-col justify-center cursor-pointer ${
+                      className={`py-2.5 px-3 rounded border text-xs font-medium transition-all text-left flex flex-col justify-center cursor-pointer ${
                         isSelected
                           ? "border-primary bg-primary text-primary-foreground shadow-xs font-semibold"
                           : "border-border bg-card text-card-foreground hover:bg-muted"
@@ -668,13 +665,13 @@ export function AssetTagModal({
 
             {/* Custom Grid Interactive Configuration Controls */}
             {selectedPreset === "custom_grid" && (
-              <div className="p-3.5 bg-card rounded-xl border border-border shadow-2xs space-y-3 animate-in fade-in-50 duration-150">
+              <div className="p-3.5 bg-card rounded border border-border shadow-2xs space-y-3 animate-in fade-in-50 duration-150">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-2 border-b border-border">
                   <span className="text-xs font-bold text-card-foreground flex items-center gap-1.5">
                     <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
                     ตั้งค่าตาราง Grid (คอลัมน์ × แถว บน A4)
                   </span>
-                  <span className="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20 inline-block self-start sm:self-auto">
+                  <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20 inline-block self-start sm:self-auto">
                     ขนาดต่อดวง: ${(customDimensions.width / 10).toFixed(1)} × ${(customDimensions.height / 10).toFixed(1)} ซม. ({customDimensions.width.toFixed(1)} × {customDimensions.height.toFixed(1)} มม.) | รวม {customGrid.cols * customGrid.rows} ดวง/แผ่น
                   </span>
                 </div>
@@ -703,7 +700,7 @@ export function AssetTagModal({
                             cols: parseInt(e.target.value, 10) || 1,
                           }))
                         }
-                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded-lg"
+                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded"
                         aria-label="แถบเลื่อนจำนวนคอลัมน์ (1-3)"
                       />
                       <input
@@ -719,7 +716,7 @@ export function AssetTagModal({
                             cols: isNaN(val) ? 1 : Math.max(1, Math.min(3, val)),
                           }))
                         }}
-                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                         aria-label="ช่องกรอกจำนวนคอลัมน์"
                       />
                     </div>
@@ -747,7 +744,7 @@ export function AssetTagModal({
                             rows: parseInt(e.target.value, 10) || 2,
                           }))
                         }
-                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded-lg"
+                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded"
                         aria-label="แถบเลื่อนจำนวนแถว (2-10)"
                       />
                       <input
@@ -763,7 +760,7 @@ export function AssetTagModal({
                             rows: isNaN(val) ? 2 : Math.max(2, Math.min(10, val)),
                           }))
                         }}
-                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                         aria-label="ช่องกรอกจำนวนแถว"
                       />
                     </div>
@@ -794,7 +791,7 @@ export function AssetTagModal({
                             gap: parseFloat(e.target.value) || 0,
                           }))
                         }
-                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded-lg"
+                        className="flex-1 accent-primary cursor-pointer h-2 bg-muted rounded"
                         aria-label="แถบเลื่อนระยะห่างระหว่างป้าย (0-10 mm)"
                       />
                       <input
@@ -811,7 +808,7 @@ export function AssetTagModal({
                             gap: isNaN(val) ? 0 : Math.max(0, Math.min(10, val)),
                           }))
                         }}
-                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                        className="w-12 h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                         aria-label="ช่องกรอกระยะห่างระหว่างป้าย"
                       />
                     </div>
@@ -826,7 +823,7 @@ export function AssetTagModal({
                     </div>
                     <div className="grid grid-cols-4 gap-1.5">
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-muted-foreground font-medium">บน</span>
+                        <span className="text-xs text-muted-foreground font-medium">บน</span>
                         <input
                           type="number"
                           min="0"
@@ -840,12 +837,12 @@ export function AssetTagModal({
                               marginTop: isNaN(val) ? 0 : Math.max(0, Math.min(20, val)),
                             }))
                           }}
-                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                           aria-label="ระยะขอบบน (mm)"
                         />
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-muted-foreground font-medium">ล่าง</span>
+                        <span className="text-xs text-muted-foreground font-medium">ล่าง</span>
                         <input
                           type="number"
                           min="0"
@@ -859,12 +856,12 @@ export function AssetTagModal({
                               marginBottom: isNaN(val) ? 0 : Math.max(0, Math.min(20, val)),
                             }))
                           }}
-                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                           aria-label="ระยะขอบล่าง (mm)"
                         />
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-muted-foreground font-medium">ซ้าย</span>
+                        <span className="text-xs text-muted-foreground font-medium">ซ้าย</span>
                         <input
                           type="number"
                           min="0"
@@ -878,12 +875,12 @@ export function AssetTagModal({
                               marginLeft: isNaN(val) ? 0 : Math.max(0, Math.min(20, val)),
                             }))
                           }}
-                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                           aria-label="ระยะขอบซ้าย (mm)"
                         />
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-muted-foreground font-medium">ขวา</span>
+                        <span className="text-xs text-muted-foreground font-medium">ขวา</span>
                         <input
                           type="number"
                           min="0"
@@ -897,7 +894,7 @@ export function AssetTagModal({
                               marginRight: isNaN(val) ? 0 : Math.max(0, Math.min(20, val)),
                             }))
                           }}
-                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded-lg focus:outline-hidden focus:ring-1 focus:ring-ring"
+                          className="w-full h-7 text-center text-xs font-bold border border-input bg-background text-foreground rounded focus:outline-hidden focus:ring-1 focus:ring-ring"
                           aria-label="ระยะขอบขวา (mm)"
                         />
                       </div>
@@ -908,16 +905,16 @@ export function AssetTagModal({
             )}
 
             {/* Copy Multiplier */}
-            <div className="p-3 bg-card rounded-xl border border-border shadow-2xs flex items-center justify-between">
+            <div className="p-3 bg-card rounded border border-border shadow-2xs flex items-center justify-between">
               <div>
                 <div className="text-xs font-semibold text-card-foreground">จำนวนดวงต่อรายการ</div>
-                <div className="text-[11px] text-muted-foreground">สำเนาลาเบล (Copies)</div>
+                <div className="text-xs text-muted-foreground">สำเนาลาเบล (Copies)</div>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setCopyCount((prev) => Math.max(1, (prev || 1) - 1))}
-                  className="w-7 h-7 rounded-lg border border-border flex items-center justify-center font-bold text-card-foreground hover:bg-muted cursor-pointer disabled:opacity-40"
+                  className="w-7 h-7 rounded border border-border flex items-center justify-center font-bold text-card-foreground hover:bg-muted cursor-pointer disabled:opacity-40"
                   disabled={copyCount <= 1}
                   aria-label="ลดจำนวนสำเนา"
                 >
@@ -932,13 +929,13 @@ export function AssetTagModal({
                     const val = parseInt(e.target.value, 10)
                     setCopyCount(isNaN(val) ? 1 : Math.max(1, Math.min(50, val)))
                   }}
-                  className="w-12 h-7 rounded-lg border border-input bg-background text-foreground text-center font-bold text-xs focus:outline-hidden focus:ring-1 focus:ring-ring"
+                  className="w-12 h-7 rounded border border-input bg-background text-foreground text-center font-bold text-xs focus:outline-hidden focus:ring-1 focus:ring-ring"
                   aria-label="จำนวนสำเนาลาเบล"
                 />
                 <button
                   type="button"
                   onClick={() => setCopyCount((prev) => Math.min(50, (prev || 1) + 1))}
-                  className="w-7 h-7 rounded-lg border border-border flex items-center justify-center font-bold text-card-foreground hover:bg-muted cursor-pointer disabled:opacity-40"
+                  className="w-7 h-7 rounded border border-border flex items-center justify-center font-bold text-card-foreground hover:bg-muted cursor-pointer disabled:opacity-40"
                   disabled={copyCount >= 50}
                   aria-label="เพิ่มจำนวนสำเนา"
                 >
@@ -948,7 +945,7 @@ export function AssetTagModal({
             </div>
 
             {/* Dynamic Field Configuration Card */}
-            <div className="p-3.5 bg-card rounded-xl border border-border space-y-3 shadow-2xs">
+            <div className="p-3.5 bg-card rounded border border-border space-y-3 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1.5 border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
@@ -957,7 +954,7 @@ export function AssetTagModal({
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     * ติ๊กเพื่อเปิด/ปิดฟิลด์ — พรีวิวจะอัปเดตและหดขยายพื้นที่ทันที
                   </span>
                   <Button
@@ -965,7 +962,7 @@ export function AssetTagModal({
                     variant="outline"
                     size="sm"
                     onClick={() => setShowAdvancedToggles((prev) => !prev)}
-                    className="h-6 px-2 text-[11px] text-muted-foreground hover:text-card-foreground cursor-pointer"
+                    className="h-6 px-2 text-xs text-muted-foreground hover:text-card-foreground cursor-pointer"
                     aria-label="ปรับแต่งฟิลด์"
                   >
                     {showAdvancedToggles ? "ย่อส่วนนี้" : "ปรับแต่งฟิลด์"}
@@ -985,7 +982,7 @@ export function AssetTagModal({
                         return (
                           <label
                             key={def.key}
-                            className={`flex items-center gap-2 text-xs rounded-lg px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
+                            className={`flex items-center gap-2 text-xs rounded px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
                               isChecked
                                 ? "border-primary/40 bg-primary/5 text-card-foreground font-semibold"
                                 : "border-border/70 bg-card text-muted-foreground hover:bg-muted/50"
@@ -1010,7 +1007,7 @@ export function AssetTagModal({
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       <label
-                        className={`flex items-center gap-2 text-xs rounded-lg px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
+                        className={`flex items-center gap-2 text-xs rounded px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
                           fieldVisibility.showOrg
                             ? "border-primary/40 bg-primary/5 text-card-foreground font-semibold"
                             : "border-border/70 bg-card text-muted-foreground hover:bg-muted/50"
@@ -1026,7 +1023,7 @@ export function AssetTagModal({
                       </label>
 
                       <label
-                        className={`flex items-center gap-2 text-xs rounded-lg px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
+                        className={`flex items-center gap-2 text-xs rounded px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
                           fieldVisibility.showQr
                             ? "border-primary/40 bg-primary/5 text-card-foreground font-semibold"
                             : "border-border/70 bg-card text-muted-foreground hover:bg-muted/50"
@@ -1042,7 +1039,7 @@ export function AssetTagModal({
                       </label>
 
                       <label
-                        className={`flex items-center gap-2 text-xs rounded-lg px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
+                        className={`flex items-center gap-2 text-xs rounded px-2.5 py-1.5 border transition-all cursor-pointer select-none ${
                           fieldVisibility.showCutLines
                             ? "border-primary/40 bg-primary/5 text-card-foreground font-semibold"
                             : "border-border/70 bg-card text-muted-foreground hover:bg-muted/50"
@@ -1056,7 +1053,7 @@ export function AssetTagModal({
                         />
                         <span className="flex items-center gap-1">
                           <span className="truncate">เส้นประสำหรับตัด</span>
-                          <span className="text-[10px] text-muted-foreground font-normal">(Cut lines)</span>
+                          <span className="text-xs text-muted-foreground font-normal">(Cut lines)</span>
                         </span>
                       </label>
                     </div>
@@ -1074,11 +1071,11 @@ export function AssetTagModal({
 
                 <div className="flex items-center gap-2">
                   {activeConfig.isSheet && (
-                    <div className="flex items-center bg-muted p-0.5 rounded-lg border border-border text-xs">
+                    <div className="flex items-center bg-muted p-0.5 rounded border border-border text-xs">
                       <button
                         type="button"
                         onClick={() => setPreviewMode("single")}
-                        className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-all cursor-pointer flex items-center gap-1 ${
+                        className={`px-2 py-0.5 rounded text-xs font-medium transition-all cursor-pointer flex items-center gap-1 ${
                           previewMode === "single"
                             ? "bg-card text-card-foreground shadow-xs font-semibold"
                             : "text-muted-foreground hover:text-card-foreground"
@@ -1090,7 +1087,7 @@ export function AssetTagModal({
                       <button
                         type="button"
                         onClick={() => setPreviewMode("sheet")}
-                        className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-all cursor-pointer flex items-center gap-1 ${
+                        className={`px-2 py-0.5 rounded text-xs font-medium transition-all cursor-pointer flex items-center gap-1 ${
                           previewMode === "sheet"
                             ? "bg-card text-card-foreground shadow-xs font-semibold"
                             : "text-muted-foreground hover:text-card-foreground"
@@ -1102,12 +1099,12 @@ export function AssetTagModal({
                     </div>
                   )}
 
-                  <span className="text-[11px] text-muted-foreground font-medium hidden sm:inline">
+                  <span className="text-xs text-muted-foreground font-medium hidden sm:inline">
                     รวมพิมพ์ {expandedPrintList.length} ดวง
                   </span>
 
                   {previewMode === "single" && isMultiItem && (
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-card-foreground bg-card px-2 py-0.5 rounded-lg border border-border">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-card-foreground bg-card px-2 py-0.5 rounded border border-border">
                       <button
                         type="button"
                         disabled={currentIndex === 0}
@@ -1133,7 +1130,7 @@ export function AssetTagModal({
                   )}
 
                   {previewMode === "sheet" && activeConfig.isSheet && totalPages > 1 && (
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-card-foreground bg-card px-2 py-0.5 rounded-lg border border-border">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-card-foreground bg-card px-2 py-0.5 rounded border border-border">
                       <button
                         type="button"
                         disabled={safeSheetPageIndex === 0}
@@ -1160,7 +1157,7 @@ export function AssetTagModal({
                 </div>
               </div>
 
-              <div className="p-6 bg-muted/60 rounded-xl flex items-center justify-center border border-border shadow-inner overflow-x-auto">
+              <div className="p-6 bg-muted/60 rounded flex items-center justify-center border border-border shadow-inner overflow-x-auto">
                 {previewMode === "sheet" && activeConfig.isSheet ? (
                   <A4SheetPreview
                     items={expandedPrintList}

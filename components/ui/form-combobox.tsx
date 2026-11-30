@@ -1,8 +1,9 @@
 'use client'
 
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { Children, isValidElement, useCallback, useEffect, useId, useRef, useState, type SelectHTMLAttributes, type ReactNode } from 'react'
 import { Popover } from 'radix-ui'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type Props = Pick<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'name' | 'defaultValue' | 'required' | 'disabled' | 'className' | 'aria-invalid' | 'aria-label' | 'aria-describedby'> & { children: ReactNode }
@@ -83,23 +84,23 @@ export function FormCombobox({ children, defaultValue, required, disabled, class
             setActive(-1)
           } else if (event.key === 'Tab') setOpen(false)
         }}
-        className={cn('h-9 w-full rounded-lg border border-input bg-card pl-3 pr-9 text-xs text-foreground shadow-2xs outline-none transition-colors placeholder:text-muted-foreground hover:bg-muted/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive', className)}
+        className={cn('h-9 w-full rounded border border-input bg-card pl-3 pr-9 text-xs text-foreground shadow-2xs outline-none transition-colors placeholder:text-muted-foreground hover:bg-muted/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive', className)}
       />
-      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+      <DropdownChevron className="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
     </div></Popover.Anchor>
     <Popover.Portal container={portalContainer}><Popover.Content
       align="start" sideOffset={6} collisionPadding={8}
       onOpenAutoFocus={event => event.preventDefault()}
       onCloseAutoFocus={event => event.preventDefault()}
       onInteractOutside={event => { if (event.target instanceof Node && anchor.current?.contains(event.target)) event.preventDefault() }}
-      className="z-[70] w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none"
+      className="z-[70] w-[var(--radix-popover-trigger-width)] overflow-hidden rounded border border-border bg-popover text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none"
     >
       <ul id={listId} role="listbox" aria-label={inputProps['aria-label'] ?? 'ตัวเลือก'} className="max-h-[min(20rem,var(--radix-popover-content-available-height))] overflow-y-auto overscroll-contain p-1">
         {matches.map((option, index) => <li
           id={`${listId}-${index}`} key={option.value} role="option" aria-selected={option.value === value}
           onMouseDown={event => event.preventDefault()}
           onClick={() => choose(option.value)}
-          className={cn('flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors hover:bg-muted', index === active && 'bg-muted', option.value === value && 'bg-primary/10 font-bold text-primary')}
+          className={cn('flex cursor-pointer items-center justify-between gap-2 rounded px-2.5 py-2 text-xs font-medium transition-colors hover:bg-muted', index === active && 'bg-muted', option.value === value && 'bg-primary/10 font-bold text-primary')}
         ><span className="min-w-0 break-words">{option.label}</span>{option.value === value && <Check aria-hidden="true" className="size-3.5 shrink-0" />}</li>)}
       </ul>
       {!matches.length && <p role="status" className="px-3 py-4 text-center text-xs text-muted-foreground">ไม่พบตัวเลือกที่ค้นหา</p>}

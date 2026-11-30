@@ -5,20 +5,20 @@ import { cn } from "@/lib/utils"
 import { ITEM_STATUS_LABELS } from "@/features/items/types"
 
 const badgeVariants = cva(
- "inline-flex items-center rounded-md border text-[11px] font-medium select-none transition-colors max-w-full",
+ "inline-flex max-w-full items-center rounded border text-xs font-medium",
  {
  variants: {
  variant: {
- success: "border-emerald-200/80 bg-emerald-50 text-emerald-700 ",
- info: "border-sky-200/80 bg-sky-50 text-sky-700 ",
- warning: "border-amber-200/80 bg-amber-50 text-amber-700 ",
- destructive: "border-red-200/80 bg-red-50 text-red-700 ",
- danger: "border-rose-200/80 bg-rose-50 text-rose-700 ",
- muted: "border-slate-200/80 bg-slate-50 text-slate-700 ",
+ success: "border-success-border bg-success-surface text-success-ink",
+ info: "border-info-border bg-info-surface text-info-ink",
+ warning: "border-warning-border bg-warning-surface text-warning-ink",
+ destructive: "border-destructive/30 bg-destructive/10 text-destructive",
+ danger: "border-destructive/30 bg-destructive/10 text-destructive",
+ muted: "border-border bg-muted text-muted-foreground",
  },
  size: {
- sm: "px-2 py-0.5 text-[10.5px] leading-tight gap-1",
- default: "px-2.5 py-0.5 text-[11px] leading-tight gap-1.5",
+ sm: "px-2 py-0.5 leading-snug gap-1",
+ default: "px-2.5 py-0.5 leading-snug gap-1.5",
  lg: "px-3 py-1 text-xs leading-normal gap-1.5",
  }
  },

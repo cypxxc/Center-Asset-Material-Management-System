@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import { getReportStats } from '@/features/reports/queries'
 import { getItemReferences } from '@/features/items/queries'
 import type { StatusItemData } from '@/components/dashboard/status-donut-chart'
-import { TruncatedTextTooltip } from '@/components/ui/truncated-text-tooltip'
+import { Tooltip } from '@/components/ui/tooltip'
 
 const StatusDonutChart = dynamic(
  () => import('@/components/dashboard/status-donut-chart').then((mod) => mod.StatusDonutChart),
@@ -16,7 +16,7 @@ const StatusDonutChart = dynamic(
  </div>
  <div className="grid grid-cols-2 gap-2 mt-4">
  {[1, 2, 3, 4].map((i) => (
- <div key={i} className="h-8 bg-muted/60 rounded-lg" />
+ <div key={i} className="h-8 bg-muted/60 rounded" />
  ))}
  </div>
  </div>
@@ -56,17 +56,17 @@ export async function DashboardCategoryList() {
  return (
  <div className="flex flex-col gap-4 sm:gap-5 h-full">
  {/* Status Breakdown Section */}
- <div className="overflow-hidden rounded-xl border border-border bg-card p-4 sm:p-4.5 shadow-2xs hover:border-border/90 transition-colors flex flex-col justify-between">
+ <div className="overflow-hidden rounded border border-border bg-card p-4 sm:p-4.5 shadow-2xs hover:border-border/90 transition-colors flex flex-col justify-between">
  <div className="flex items-center justify-between pb-3 border-b border-border/50">
  <div>
- <h2 className="font-semibold text-foreground text-xs sm:text-sm tracking-tight">
+ <h2 className="font-semibold text-foreground text-sm sm:text-base">
  สัดส่วนตามสภาพการใช้งาน
  </h2>
- <p className="text-[11px] text-muted-foreground mt-0.5">
+ <p className="text-xs text-muted-foreground mt-0.5">
  ปริมาณวัสดุแบ่งตามสถานะการครอบครอง
  </p>
  </div>
- <span className="text-[11px] font-mono font-medium text-muted-foreground/90 bg-muted/80 px-2 py-0.5 rounded-md border border-border/50 shrink-0">
+ <span className="text-xs font-mono font-medium text-muted-foreground/90 bg-muted/80 px-2 py-0.5 rounded border border-border/50 shrink-0">
  {statusTotalQty.toLocaleString()} ชิ้น
  </span>
  </div>
@@ -77,17 +77,17 @@ export async function DashboardCategoryList() {
  </div>
 
  {/* Category Breakdown Progress List */}
- <div className="overflow-hidden rounded-xl border border-border bg-card p-4 sm:p-4.5 shadow-2xs hover:border-border/90 transition-colors flex flex-col justify-between flex-1">
+ <div className="overflow-hidden rounded border border-border bg-card p-4 sm:p-4.5 shadow-2xs hover:border-border/90 transition-colors flex flex-col justify-between flex-1">
  <div className="flex items-center justify-between pb-3 border-b border-border/50">
  <div>
- <h2 className="font-semibold text-foreground text-xs sm:text-sm tracking-tight">
+ <h2 className="font-semibold text-foreground text-sm sm:text-base">
  สถิติตามหมวดหมู่ครุภัณฑ์
  </h2>
- <p className="text-[11px] text-muted-foreground mt-0.5">
+ <p className="text-xs text-muted-foreground mt-0.5">
  จำแนกปริมาณวัสดุแยกตามหมวดหมู่ครุภัณฑ์หลัก
  </p>
  </div>
- <span className="text-[11px] font-mono font-medium text-muted-foreground/90 bg-muted/80 px-2 py-0.5 rounded-md border border-border/50 shrink-0">
+ <span className="text-xs font-mono font-medium text-muted-foreground/90 bg-muted/80 px-2 py-0.5 rounded border border-border/50 shrink-0">
  {categoryEntries.length} หมวดหมู่
  </span>
  </div>
@@ -104,11 +104,10 @@ export async function DashboardCategoryList() {
  const href = catId ? `/items?category_id=${catId}` : '/items'
 
  return (
+ <Tooltip key={cat} content={`ดูรายการวัสดุหมวดหมู่ ${cat}`}>
  <Link
- key={cat}
  href={href}
- title={`ดูรายการวัสดุหมวดหมู่ ${cat}`}
- className="group block space-y-1 p-1 -mx-1 rounded-md hover:bg-muted/40 transition-colors"
+ className="group block space-y-1 p-1 -mx-1 rounded hover:bg-muted/40 transition-colors"
  >
  <div className="flex justify-between items-center text-xs">
  <div className="flex items-center gap-1.5 min-w-0">
@@ -117,24 +116,21 @@ export async function DashboardCategoryList() {
  style={{ backgroundColor: catColor }}
  aria-hidden="true"
  />
- <TruncatedTextTooltip
- text={cat}
- as="span"
- className="text-xs font-medium text-card-foreground truncate group-hover:text-foreground transition-colors max-w-[170px]"
- />
- <ChevronRight className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0 -ml-0.5" />
+ <span className="text-xs font-medium text-card-foreground truncate group-hover:text-foreground transition-colors max-w-[170px]">{cat}</span>
+ <ChevronRight aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
  </div>
- <span className="text-muted-foreground font-mono text-[11px] tabular-nums shrink-0">
+ <span className="text-muted-foreground font-mono text-xs tabular-nums shrink-0">
  {count} รายการ ({qty.toLocaleString()} ชิ้น | {pct}%)
  </span>
  </div>
- <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden relative">
+ <div className="w-full h-1.5 bg-muted rounded overflow-hidden relative">
  <div
- className="h-full rounded-full transition-all duration-500 group-hover:opacity-90"
+ className="h-full rounded transition-all duration-500 group-hover:opacity-90"
  style={{ width: `${pct}%`, backgroundColor: catColor }}
  />
  </div>
  </Link>
+ </Tooltip>
  )
  })}
  {categoryEntries.length === 0 && (

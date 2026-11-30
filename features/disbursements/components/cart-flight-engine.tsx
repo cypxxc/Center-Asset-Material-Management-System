@@ -73,10 +73,10 @@ function ProjectileElement({ projectile, onFinish }: ProjectileElementProps) {
       className="select-none"
       aria-hidden="true"
     >
-      <div className="flex h-full w-full items-center justify-center rounded-xl border border-primary/20 bg-card text-primary shadow-md">
+      <div className="flex h-full w-full items-center justify-center rounded border border-primary/20 bg-card text-primary shadow-md">
         {projectile.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={projectile.imageUrl} alt="" className="h-full w-full rounded-xl object-cover" />
+          <img src={projectile.imageUrl} alt="" className="h-full w-full rounded object-cover" />
         ) : <Package className="h-7 w-7" />}
       </div>
     </div>

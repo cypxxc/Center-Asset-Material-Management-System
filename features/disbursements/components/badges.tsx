@@ -47,15 +47,15 @@ export function DisbursementStatusBadge({
  label?: string
 }) {
  const styles: Record<DisbursementStatus, string> = {
- draft: 'bg-slate-100 text-slate-700 border-slate-300 ',
- pending_approval: 'bg-amber-100 text-amber-800 border-amber-300 font-semibold',
- confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
- active_borrow: 'bg-amber-50 text-amber-700 border-amber-200 ',
- partially_returned: 'bg-blue-50 text-blue-700 border-blue-200 ',
- returned: 'bg-teal-50 text-teal-700 border-teal-200 ',
- reversed: 'bg-rose-50 text-rose-700 border-rose-200 ',
- cancelled: 'bg-zinc-100 text-zinc-500 border-zinc-200 ',
- rejected: 'bg-rose-100 text-rose-800 border-rose-300 ',
+ draft: 'bg-muted text-foreground border-border ',
+ pending_approval: 'bg-amber-500/10 text-amber-800 border-amber-500/25 font-semibold',
+ confirmed: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/25 ',
+ active_borrow: 'bg-amber-500/10 text-amber-800 border-amber-500/25 ',
+ partially_returned: 'bg-primary/10 text-primary border-primary/25 ',
+ returned: 'bg-teal-500/10 text-teal-800 border-teal-500/25 ',
+ reversed: 'bg-rose-500/10 text-rose-800 border-rose-500/25 ',
+ cancelled: 'bg-muted text-muted-foreground border-border ',
+ rejected: 'bg-rose-500/10 text-rose-800 border-rose-500/25 ',
  }
 
  const IconComponent = statusIcons[status] || FileEdit
@@ -63,7 +63,7 @@ export function DisbursementStatusBadge({
  return (
  <span
  className={cn(
- 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-medium border select-none transition-colors shrink-0',
+ 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-medium border leading-normal select-none transition-colors shrink-0',
  styles[status] || styles.draft,
  className
  )}
@@ -84,9 +84,9 @@ export function DisbursementTypeBadge({
  label?: string
 }) {
  const styles: Record<DisbursementTransactionType, string> = {
- material_issue: 'bg-sky-50 text-sky-700 border-sky-200 ',
- asset_handover: 'bg-indigo-50 text-indigo-700 border-indigo-200 ',
- asset_borrow: 'bg-orange-50 text-orange-700 border-orange-200 ',
+ material_issue: 'bg-sky-500/10 text-sky-800 border-sky-500/25 ',
+ asset_handover: 'bg-indigo-500/10 text-indigo-800 border-indigo-500/25 ',
+ asset_borrow: 'bg-orange-500/10 text-orange-800 border-orange-500/25 ',
  }
 
  const IconComponent = typeIcons[type] || PackageMinus
@@ -94,8 +94,8 @@ export function DisbursementTypeBadge({
  return (
  <span
  className={cn(
- 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-medium border select-none transition-colors shrink-0',
- styles[type] || 'bg-slate-50 text-slate-700 border-slate-200',
+ 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-medium border leading-normal select-none transition-colors shrink-0',
+ styles[type] || 'bg-muted text-foreground border-border',
  className
  )}
  >

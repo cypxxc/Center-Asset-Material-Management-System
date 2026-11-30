@@ -159,7 +159,7 @@ export function IdleSessionTimeout({ timeoutSeconds = 8 * 60 * 60, warningSecond
   if (!isWarningOpen && !isExpired) return null
 
   return createPortal(
-        <dialog ref={dialogRef} role="alertdialog" aria-modal="true" aria-labelledby="idle-timeout-title" aria-describedby="idle-timeout-description" tabIndex={-1} onCancel={(event) => event.preventDefault()} style={{ pointerEvents: 'auto' }} className="fixed inset-0 z-[99999] m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md space-y-5 overflow-y-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs focus:outline-none">
+        <dialog ref={dialogRef} role="alertdialog" aria-modal="true" aria-labelledby="idle-timeout-title" aria-describedby="idle-timeout-description" tabIndex={-1} onCancel={(event) => event.preventDefault()} style={{ pointerEvents: 'auto' }} className="fixed inset-0 z-[99999] m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md space-y-5 overflow-y-auto rounded border border-border bg-card p-6 text-card-foreground shadow-2xl backdrop:bg-black/60 focus:outline-none">
           <div className="flex items-center gap-3">
             <ShieldAlert className="size-8 shrink-0 text-amber-600" aria-hidden="true" />
             <h2 id="idle-timeout-title" className="text-base font-semibold">
@@ -173,7 +173,7 @@ export function IdleSessionTimeout({ timeoutSeconds = 8 * 60 * 60, warningSecond
             <p role="status" className="text-center text-sm text-muted-foreground">กำลังไปหน้าเข้าสู่ระบบ...</p>
           ) : (
             <>
-              <div role="timer" className="flex items-center justify-center gap-2 rounded-lg border border-border bg-muted/60 p-3 font-mono text-xl font-semibold">
+              <div role="timer" className="flex items-center justify-center gap-2 rounded border border-border bg-muted/60 p-3 font-mono text-xl font-semibold">
                 <Clock className="size-5 text-amber-600" aria-hidden="true" />
                 <span>{secondsRemaining} วินาที</span>
               </div>

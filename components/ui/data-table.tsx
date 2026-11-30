@@ -12,15 +12,18 @@ export const DataTable = React.forwardRef<HTMLTableElement, DataTableProps>(
     return (
       <div
         style={wrapperStyle}
+        tabIndex={responsive ? 0 : undefined}
+        role={responsive ? "region" : undefined}
+        aria-label={responsive ? props["aria-label"] ?? "ตารางข้อมูลที่เลื่อนได้" : undefined}
         className={cn(
-          "w-full border border-border rounded-xl bg-card overflow-hidden",
+          "w-full rounded border border-border bg-card shadow-2xs overflow-hidden focus-visible:outline-offset-[-2px]",
           responsive && "overflow-x-auto",
           wrapperClassName
         )}
       >
         <table
           ref={ref}
-          className={cn("table-data-uniform w-full border-collapse text-left text-[13px] text-foreground", className)}
+          className={cn("table-data-uniform w-full border-collapse text-left text-sm text-foreground", className)}
           {...props}
         >
           {children}
@@ -37,7 +40,7 @@ export const DataTableHeader = React.forwardRef<HTMLTableSectionElement, React.H
       <thead
         ref={ref}
         className={cn(
-          "bg-muted border-b border-border text-xs font-medium text-muted-foreground select-none sticky top-0 z-10",
+          "sticky top-0 z-10 select-none border-b border-border bg-muted text-[0.8125rem] font-medium text-muted-foreground",
           className
         )}
         {...props}
@@ -96,7 +99,7 @@ export const DataTableRow = React.forwardRef<HTMLTableRowElement, DataTableRowPr
       ref={ref}
       className={cn(
         "transition-colors",
-        hoverable && "hover:bg-muted/60",
+        hoverable && "hover:bg-muted/60 focus-within:bg-muted/60",
         className
       )}
       {...props}

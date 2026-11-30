@@ -1,3 +1,5 @@
+import { PageContainer } from '@/components/ui/page-container'
+import { PageHeader } from '@/components/ui/page-header'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
@@ -32,17 +34,14 @@ export default async function EditItemPage({ params }: EditItemPageProps) {
   const action = updateItem.bind(null, item.id)
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 md:p-8">
-      <div className="mx-auto max-w-[800px] space-y-6">
-        <div className="flex items-center gap-3">
-          <Button asChild variant="outline" size="icon" className="size-10 shrink-0">
-            <Link href="/items" aria-label="กลับไปทะเบียนสิ่งของ"><ArrowLeft className="h-4 w-4" /></Link>
-          </Button>
-          <div className="min-w-0">
-            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">แก้ไขข้อมูลสิ่งของ</h1>
-            <p className="break-words text-sm text-muted-foreground">{item.item_name}</p>
-          </div>
-        </div>
+    <PageContainer contentClassName="mx-auto max-w-[800px]" header={
+      <PageHeader title="แก้ไขข้อมูลสิ่งของ" actions={
+        <Button asChild variant="outline" size="icon">
+          <Link href="/items" aria-label="กลับไปทะเบียนสิ่งของ"><ArrowLeft className="h-4 w-4" /></Link>
+        </Button>
+      } />
+    }>
+        <p className="break-words text-sm text-muted-foreground">{item.item_name}</p>
 
         <ItemForm
           action={action}
@@ -52,7 +51,6 @@ export default async function EditItemPage({ params }: EditItemPageProps) {
           units={references.units}
           responsibleUsers={references.responsibleUsers}
         />
-      </div>
-    </div>
+    </PageContainer>
   )
 }

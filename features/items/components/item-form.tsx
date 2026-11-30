@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { FormCombobox } from '@/components/ui/form-combobox'
 
 import { normalizeItemStatus } from '../status'
@@ -120,12 +121,12 @@ function ItemFormFields({
  const data = new FormData(event.currentTarget, submitter)
  startTransition(() => formAction(data))
  }}
- className="flex flex-col gap-8 rounded-xl border border-border bg-card px-4 py-5 text-foreground sm:p-8 [&_label]:text-sm [&_label]:font-medium [&_input:not([type=checkbox])]:h-11 [&_input:not([type=checkbox])]:border-input [&_input:not([type=checkbox])]:bg-card [&_input:not([type=checkbox])]:text-sm [&_input:not([type=checkbox])]:text-foreground [&_input::placeholder]:text-muted-foreground [&_textarea]:border-input [&_textarea]:bg-card [&_textarea]:text-sm [&_textarea]:text-foreground [&_textarea::placeholder]:text-muted-foreground"
+ className="flex flex-col gap-8 rounded border border-border bg-card px-4 py-5 text-foreground sm:p-8 [&_label]:text-sm [&_label]:font-medium [&_input:not([type=checkbox])]:h-11 [&_input:not([type=checkbox])]:border-input [&_input:not([type=checkbox])]:bg-card [&_input:not([type=checkbox])]:text-sm [&_input:not([type=checkbox])]:text-foreground [&_input::placeholder]:text-muted-foreground [&_textarea]:border-input [&_textarea]:bg-card [&_textarea]:text-sm [&_textarea]:text-foreground [&_textarea::placeholder]:text-muted-foreground"
  >
  {inline && <input type="hidden" name="inline" value="true" />}
  {itemType === 'material' && item && <input type="hidden" name="metadata_version" value={Number(item.metadata_version ?? 0)} />}
  {showMessage && (
- <div role={state.success ? 'status' : 'alert'} className={cn('rounded-lg border p-4 text-sm', state.success ? 'border-emerald-600/30 bg-emerald-500/10 text-emerald-800' : 'border-destructive/30 bg-destructive/10 text-destructive')}>
+ <div role={state.success ? 'status' : 'alert'} className={cn('rounded border p-4 text-sm', state.success ? 'border-success-border bg-success-surface text-success-ink' : 'border-destructive/30 bg-destructive/10 text-destructive')}>
  <div className="flex items-center justify-between gap-3">
  <p>{state.message}</p>
  <button
@@ -235,7 +236,7 @@ function ItemFormFields({
 
  {/* Live Total Value Card */}
  <div className="flex flex-col justify-end">
- <div className="rounded-lg bg-muted/50 px-4 py-3 flex items-center justify-between">
+ <div className="rounded bg-muted/50 px-4 py-3 flex items-center justify-between">
  <div>
  <span className="text-sm font-medium text-muted-foreground block">มูลค่ารวม</span>
  <span className="text-xs text-muted-foreground">
@@ -366,7 +367,7 @@ function ItemFormFields({
 
  {itemType === 'material' ? <input type="hidden" name="is_central" value="true" /> : <>
  {/* Checkbox: ทรัพย์สินส่วนกลาง (เปิดให้ยืมใช้งานได้) */}
- <div className="sm:col-span-2 rounded-lg bg-muted/40 p-4">
+ <div className="sm:col-span-2 rounded bg-muted/40 p-4">
  <label className="flex items-start gap-3 cursor-pointer select-none">
  <input
  type="checkbox"
@@ -378,14 +379,14 @@ function ItemFormFields({
  setIsCentral(checked)
  setNote(previous => syncCentralNote(previous, checked))
  }}
- className="mt-0.5 h-4 w-4 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+ className="mt-0.5 h-4 w-4 rounded border-input accent-primary focus:ring-ring cursor-pointer"
  />
  <div className="space-y-0.5">
  <div className="flex items-center gap-2">
  <span className="text-xs font-semibold text-foreground">
  {itemType === 'asset' ? 'ครุภัณฑ์ส่วนกลาง' : 'วัสดุส่วนกลาง'} (เปิดให้ยืมใช้งานได้)
  </span>
- <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-800 border border-emerald-600/30">
+ <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-success-surface text-success-ink border border-success-border">
  กองกลาง
  </span>
  </div>
@@ -468,9 +469,9 @@ function ItemFormFields({
 }
 
 const sectionTones = {
- blue: 'text-blue-700',
- violet: 'text-violet-700',
- emerald: 'text-emerald-700',
+ blue: 'text-primary',
+ violet: 'text-info-ink',
+ emerald: 'text-success-ink',
  slate: 'text-muted-foreground',
 }
 
@@ -487,7 +488,7 @@ function FormSection({ title, description, tone, icon, children }: {
  <span aria-hidden="true" className={sectionTones[tone]}>{icon}</span>
  <div>
  <h3 className="text-base font-semibold text-foreground">{title}</h3>
- {description && <p className="mt-0.5 text-xs opacity-80">{description}</p>}
+ {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
  </div>
  </div>
  <div className="space-y-5">{children}</div>
@@ -635,35 +636,33 @@ function ImageUploadInput({ defaultValue }: { defaultValue?: string | null }) {
  <div className="space-y-2 sm:col-span-2">
  <FormLabel>รูปภาพสิ่งของ</FormLabel>
 
- <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-slate-300 p-4 bg-slate-50 ">
+ <div className="flex flex-col items-center justify-center gap-3 rounded border border-dashed border-border p-4 bg-muted/30 ">
  {preview ? (
  previewFailed ? (
- <div className="relative group rounded-lg overflow-hidden border border-border max-w-[240px] w-[240px] h-[180px] bg-slate-100 flex flex-col items-center justify-center p-4">
- <ImageIcon className="h-8 w-8 text-slate-400 mb-1" />
- <span className="text-xs text-slate-400 font-medium text-center">ไม่สามารถโหลดรูปภาพได้</span>
- <div className="absolute inset-0 bg-black/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity flex items-center justify-center gap-2">
- <button
+ <div className="relative group rounded overflow-hidden border border-border max-w-[240px] w-full h-[180px] bg-muted flex flex-col items-center justify-center p-4">
+ <ImageIcon className="h-8 w-8 text-muted-foreground mb-1" />
+ <span className="text-xs text-muted-foreground font-medium text-center">ไม่สามารถโหลดรูปภาพได้</span>
+ <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-2 bg-black/40 p-2">
+ <Tooltip content="เปลี่ยนรูปภาพ"><button
  type="button"
  onClick={() => fileInputRef.current?.click()}
- className="p-2 bg-white/90 hover:bg-white rounded-full text-foreground shadow-sm transition-all cursor-pointer"
- title="เปลี่ยนรูปภาพ"
+ className="p-2 bg-card hover:bg-muted rounded-full text-card-foreground shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
  aria-label="เปลี่ยนรูปภาพ"
  >
  <Upload className="h-4 w-4" />
- </button>
- <button
+ </button></Tooltip>
+ <Tooltip content="ลบรูปภาพ"><button
  type="button"
  onClick={handleRemove}
- className="p-2 bg-rose-50 hover:bg-rose-100 rounded-full text-destructive shadow-sm transition-all cursor-pointer"
- title="ลบรูปภาพ"
+ className="p-2 bg-card hover:bg-muted rounded-full text-destructive shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
  aria-label="ลบรูปภาพ"
  >
  <Trash2 className="h-4 w-4" />
- </button>
+ </button></Tooltip>
  </div>
  </div>
  ) : (
- <div className="relative group rounded-lg overflow-hidden border border-border max-w-[240px] max-h-[180px]">
+ <div className="relative group rounded overflow-hidden border border-border max-w-[240px] max-h-[180px]">
  {/* eslint-disable-next-line @next/next/no-img-element */}
  <img
  src={previewSrc || ''}
@@ -671,27 +670,25 @@ function ImageUploadInput({ defaultValue }: { defaultValue?: string | null }) {
  loading="lazy"
  decoding="async"
  onError={handlePreviewError}
- className="object-cover w-full h-full max-w-[240px] max-h-[180px] rounded-lg"
+ className="object-cover w-full h-full max-w-[240px] max-h-[180px] rounded"
  />
- <div className="absolute inset-0 bg-black/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity flex items-center justify-center gap-2">
- <button
+ <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-2 bg-black/40 p-2">
+ <Tooltip content="เปลี่ยนรูปภาพ"><button
  type="button"
  onClick={() => fileInputRef.current?.click()}
- className="p-2 bg-white/90 hover:bg-white rounded-full text-foreground shadow-sm transition-all cursor-pointer"
- title="เปลี่ยนรูปภาพ"
+ className="p-2 bg-card hover:bg-muted rounded-full text-card-foreground shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
  aria-label="เปลี่ยนรูปภาพ"
  >
  <Upload className="h-4 w-4" />
- </button>
- <button
+ </button></Tooltip>
+ <Tooltip content="ลบรูปภาพ"><button
  type="button"
  onClick={handleRemove}
- className="p-2 bg-rose-50 hover:bg-rose-100 rounded-full text-destructive shadow-sm transition-all cursor-pointer"
- title="ลบรูปภาพ"
+ className="p-2 bg-card hover:bg-muted rounded-full text-destructive shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
  aria-label="ลบรูปภาพ"
  >
  <Trash2 className="h-4 w-4" />
- </button>
+ </button></Tooltip>
  </div>
  </div>
  )

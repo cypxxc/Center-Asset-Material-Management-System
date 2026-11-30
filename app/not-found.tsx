@@ -3,7 +3,7 @@ import { FileQuestion } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
+    <div className="min-h-dvh flex items-center justify-center bg-background px-4 py-12">
       <div className="max-w-md w-full text-center space-y-6">
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 text-primary border border-primary/20">
           <FileQuestion className="w-10 h-10" />
@@ -24,13 +24,13 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm border border-border bg-background text-foreground hover:bg-muted"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded text-sm font-medium transition-colors shadow-sm border border-border bg-background text-foreground hover:bg-muted"
           >
             <span>กลับสู่หน้าหลัก</span>
           </Link>
           <Link
             href="/items"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border transition-colors"
           >
             <span>ทะเบียนวัสดุ</span>
           </Link>

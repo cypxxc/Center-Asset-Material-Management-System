@@ -6,10 +6,10 @@ export default function UsersLoading() {
  {/* Page Header Skeleton */}
  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-pulse">
  <div className="space-y-1.5">
- <div className="h-7 w-64 rounded-md bg-muted/60" />
- <div className="h-4 w-96 max-w-full rounded-md bg-muted/40" />
+ <div className="h-7 w-64 rounded bg-muted/60" />
+ <div className="h-4 w-96 max-w-full rounded bg-muted/40" />
  </div>
- <div className="h-9 w-36 rounded-lg bg-muted/60 self-start sm:self-auto" />
+ <div className="h-9 w-36 rounded bg-muted/60 self-start sm:self-auto" />
  </div>
 
  {/* KPI Cards Skeleton (5 cards) */}
@@ -17,7 +17,7 @@ export default function UsersLoading() {
  {Array.from({ length: 5 }).map((_, i) => (
  <div
  key={i}
- className="rounded-xl border border-border bg-card p-3 shadow-2xs space-y-1.5"
+ className="rounded border border-border bg-card p-3 shadow-2xs space-y-1.5"
  >
  <div className="h-3 w-20 rounded bg-muted/40" />
  <div className="h-7 w-12 rounded bg-muted/60" />
@@ -26,17 +26,17 @@ export default function UsersLoading() {
  </div>
 
  {/* Filter and Search Bar Skeleton */}
- <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between mb-4 animate-pulse">
- <div className="h-9 flex-1 rounded-lg bg-muted/30" />
+ <div className="flex flex-col gap-3 rounded border border-border bg-card p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between mb-4 animate-pulse">
+ <div className="h-9 flex-1 rounded bg-muted/30" />
  <div className="flex flex-wrap sm:flex-nowrap gap-2">
- <div className="h-9 w-36 rounded-lg bg-muted/30" />
- <div className="h-9 w-32 rounded-lg bg-muted/30" />
- <div className="h-9 w-16 rounded-lg bg-muted/60" />
+ <div className="h-9 w-36 rounded bg-muted/30" />
+ <div className="h-9 w-32 rounded bg-muted/30" />
+ <div className="h-9 w-16 rounded bg-muted/60" />
  </div>
  </div>
 
  {/* Users Table Skeleton */}
- <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs animate-pulse">
+ <div className="overflow-hidden rounded border border-border bg-card shadow-2xs animate-pulse">
  {/* Table Header */}
  <div className="border-b border-border bg-muted/40 px-4 py-3 grid grid-cols-12 gap-4 items-center">
  <div className="col-span-3 h-4 rounded bg-muted/60" />
@@ -67,12 +67,12 @@ export default function UsersLoading() {
 
  {/* Role */}
  <div className="col-span-2">
- <div className="h-6 w-28 rounded-md bg-muted/40" />
+ <div className="h-6 w-28 rounded bg-muted/40" />
  </div>
 
  {/* Status */}
  <div className="col-span-2 flex justify-center">
- <div className="h-6 w-20 rounded-md bg-muted/40" />
+ <div className="h-6 w-20 rounded bg-muted/40" />
  </div>
 
  {/* Date */}
@@ -93,8 +93,8 @@ export default function UsersLoading() {
  <div className="flex items-center justify-between px-4 py-3 bg-muted/20 border-t border-border">
  <div className="h-4 w-36 rounded bg-muted/40" />
  <div className="flex items-center gap-2">
- <div className="h-8 w-20 rounded-lg bg-muted/30" />
- <div className="h-8 w-20 rounded-lg bg-muted/30" />
+ <div className="h-8 w-20 rounded bg-muted/30" />
+ <div className="h-8 w-20 rounded bg-muted/30" />
  </div>
  </div>
  </div>

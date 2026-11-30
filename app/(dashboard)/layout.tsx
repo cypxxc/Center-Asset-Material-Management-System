@@ -56,11 +56,11 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
       <IdleSessionTimeout sessionExpiresAt={profile.session_expires_at} />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
       >
         ข้ามไปเนื้อหาหลัก
       </a>
-      <div className="relative flex h-screen w-screen overflow-hidden bg-background text-foreground flex-col">
+      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground">
         <OfflineBanner />
         <div className="flex flex-1 min-h-0 w-full overflow-hidden">
           <NewItemDialogProvider
@@ -72,7 +72,7 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
             <Sidebar profile={profile} sidebarData={sidebarData} />
             <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
               <Header profile={profile} />
-              <main id="main-content" className="relative flex-1 min-w-0 overflow-hidden">
+              <main id="main-content" tabIndex={-1} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
                 {children}
               </main>
             </div>

@@ -35,6 +35,6 @@ export function DueBorrowReturnAction({ disbursementId }: { disbursementId: stri
     <Button aria-busy={pending} type="button" size="sm" variant="outline" disabled={pending} onClick={handleReturn}>
       {pending ? 'กำลังคืน...' : 'คืน'}
     </Button>
-    {error && <span role="alert" className="max-w-40 whitespace-normal text-center text-[11px] text-destructive">{error}</span>}
+    {error && <span role="alert" className="max-w-40 whitespace-normal text-center text-xs text-destructive">{error}</span>}
   </div>
 }

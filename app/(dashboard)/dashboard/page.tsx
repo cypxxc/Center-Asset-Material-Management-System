@@ -20,7 +20,7 @@ export default async function DashboardPage() {
     <PageContainer
       maxWidth="full"
       className="p-4 sm:p-5 lg:px-6 lg:py-6"
-      contentClassName="space-y-5 sm:space-y-6"
+      contentClassName="space-y-6"
     >
       <DashboardRealtimeBoundary tables={profile.role === 'admin' ? ['items', 'audit_logs'] : ['items']} />
 

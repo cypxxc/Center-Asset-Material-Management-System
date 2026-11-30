@@ -205,11 +205,11 @@ export function NewItemSheet({
  {/* Header */}
  <div className="new-item-sheet-header bg-card text-card-foreground border-border">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+ <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-primary text-primary-foreground shadow-sm">
  <Plus className="h-5 w-5" />
  </div>
  <div>
- <h2 id={`${formId}-title`} className="text-lg font-bold tracking-tight text-slate-900 ">
+ <h2 id={`${formId}-title`} className="text-lg font-bold tracking-tight text-card-foreground ">
  {isMaterial ? item ? 'แก้ไขรายการวัสดุ' : 'ขึ้นทะเบียนวัสดุใหม่' : item ? 'แก้ไขรายการครุภัณฑ์' : 'ขึ้นทะเบียนครุภัณฑ์ใหม่'}
  </h2>
  </div>
@@ -217,7 +217,7 @@ export function NewItemSheet({
  <button
  type="button"
  onClick={handleCloseAttempt}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
  aria-label="ปิด"
  >
  <X className="h-4 w-4" />
@@ -314,7 +314,7 @@ export function NewItemSheet({
  flex-direction: column;
  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
  border: 1px solid var(--border);
- border-radius: 20px;
+ border-radius: var(--ui-radius);
  overflow: hidden;
  }
 

@@ -6,14 +6,14 @@ export default function ItemNewLoading() {
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-full bg-muted/60 shrink-0" />
           <div className="space-y-1.5">
-            <div className="h-7 w-48 rounded-md bg-muted/60" />
-            <div className="h-4 w-32 rounded-md bg-muted/40" />
+            <div className="h-7 w-48 rounded bg-muted/60" />
+            <div className="h-4 w-32 rounded bg-muted/40" />
           </div>
         </div>
 
         {/* Form Sections Skeleton */}
         <div className="space-y-6">
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-hidden rounded border border-border bg-card">
             <div className="flex items-center gap-3 border-b border-border bg-muted/30 px-4 py-3">
               <div className="h-4 w-4 rounded bg-muted/60" />
               <div className="h-4 w-28 rounded bg-muted/60" />
@@ -22,13 +22,13 @@ export default function ItemNewLoading() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="space-y-2">
                   <div className="h-3.5 w-20 rounded bg-muted/50" />
-                  <div className="h-10 w-full rounded-lg border border-border bg-muted/20" />
+                  <div className="h-10 w-full rounded border border-border bg-muted/20" />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-hidden rounded border border-border bg-card">
             <div className="flex items-center gap-3 border-b border-border bg-muted/30 px-4 py-3">
               <div className="h-4 w-4 rounded bg-muted/60" />
               <div className="h-4 w-32 rounded bg-muted/60" />
@@ -37,7 +37,7 @@ export default function ItemNewLoading() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="space-y-2">
                   <div className="h-3.5 w-24 rounded bg-muted/50" />
-                  <div className="h-10 w-full rounded-lg border border-border bg-muted/20" />
+                  <div className="h-10 w-full rounded border border-border bg-muted/20" />
                 </div>
               ))}
             </div>
@@ -45,8 +45,8 @@ export default function ItemNewLoading() {
 
           {/* Form Actions */}
           <div className="flex items-center justify-end gap-3 pt-2">
-            <div className="h-10 w-24 rounded-lg bg-muted/40" />
-            <div className="h-10 w-32 rounded-lg bg-muted/60" />
+            <div className="h-10 w-24 rounded bg-muted/40" />
+            <div className="h-10 w-32 rounded bg-muted/60" />
           </div>
         </div>
       </div>

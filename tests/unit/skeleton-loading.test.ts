@@ -6,10 +6,10 @@ import { render } from '@testing-library/react';
 import DashboardLoading from '../../app/(dashboard)/dashboard/loading';
 import ItemsLoading from '../../app/(dashboard)/items/loading';
 
-test('DashboardLoading exists and renders a skeleton layout with pulse animations', () => {
+test('DashboardLoading renders a skeleton that respects reduced motion', () => {
   const { container } = render(React.createElement(DashboardLoading));
-  const pulseElements = container.querySelectorAll('.animate-pulse');
-  assert.ok(pulseElements.length > 0, 'DashboardLoading should render elements with animate-pulse');
+  assert.ok(container.getElementsByClassName('motion-safe:animate-pulse').length > 0);
+  assert.equal(container.getElementsByClassName('animate-pulse').length, 0);
 });
 
 test('ItemsLoading exists and renders a skeleton table layout with pulse animations', () => {

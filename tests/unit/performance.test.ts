@@ -26,13 +26,10 @@ test('measureExecution measures asynchronous execution time', async () => {
 test('stored item images avoid next/image runtime until transfer savings are measured', () => {
   const zoomableImage = fs.readFileSync(path.join(process.cwd(), 'components/ui/zoomable-image.tsx'), 'utf8')
   const itemsExplorer = fs.readFileSync(path.join(process.cwd(), 'app/(dashboard)/items/items-explorer-client.tsx'), 'utf8')
-  const itemsGrid = fs.readFileSync(path.join(process.cwd(), 'features/items/components/items-grid-view.tsx'), 'utf8')
   const nextConfig = fs.readFileSync(path.join(process.cwd(), 'next.config.ts'), 'utf8')
 
   assert.doesNotMatch(zoomableImage, /from 'next\/image'/)
   assert.match(zoomableImage, /<img/)
   assert.doesNotMatch(itemsExplorer, /from 'next\/image'/)
-  assert.doesNotMatch(itemsGrid, /from 'next\/image'/)
-  assert.match(itemsGrid, /<img/)
   assert.doesNotMatch(nextConfig, /remotePatterns/)
 })

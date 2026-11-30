@@ -12,13 +12,13 @@ export function LoadingOverlay({
   label?: string
 }) {
   return (
-    <div className={cn("absolute inset-0 bg-white/60 backdrop-blur-[1px] z-30 flex items-center justify-center animate-in fade-in duration-200", className)}>
+    <div role={variant === 'spinner' ? 'status' : undefined} className={cn("absolute inset-0 z-30 flex items-center justify-center bg-background/85", className)}>
       {variant === '3d' ? (
         <Preloader3D size={100} label={label} />
       ) : (
-        <div className="flex flex-col items-center gap-2">
-          <LoadingSpinner className="size-6 text-slate-600" />
-          <span className="text-[10px] font-bold text-slate-500">{label}</span>
+        <div className="flex items-center gap-3 rounded border bg-card px-4 py-3 shadow-sm">
+          <LoadingSpinner />
+          <span className="text-sm font-medium text-foreground">{label}</span>
         </div>
       )}
     </div>

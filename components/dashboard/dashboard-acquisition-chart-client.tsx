@@ -1,8 +1,11 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
+import { NativeSelect } from '@/components/ui/native-select'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { lazy, Suspense, useId, useState } from 'react'
-import { ChartNoAxesCombined, ChevronDown, Info } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { ChartNoAxesCombined, Info } from 'lucide-react'
+import { DashboardKpi } from './dashboard-kpi'
 import { buildAcquisitionSeries, type AcquisitionMetric, type AcquisitionPeriod, type AcquisitionSummary, type YearConvention } from '@/features/reports/acquisition-series'
 import { forecastAcquisitions, getPeriodChange } from '@/features/reports/acquisition-trend'
 import { acquisitionValueLabel, DashboardAcquisitionPlot } from './dashboard-acquisition-plot'
@@ -17,17 +20,16 @@ export function ChartSelect({ ariaLabel, name, value, options, onChange, allLabe
 }) {
   const fallback = (
     <span className="relative inline-flex min-w-0 items-center">
-      <select
+      <NativeSelect
         aria-label={ariaLabel}
         name={name}
         value={value}
         onChange={event => onChange(event.target.value)}
-        className="h-8 max-w-44 cursor-pointer appearance-none rounded-md border border-border/80 bg-background/50 py-1 pl-2.5 pr-7 text-xs font-medium text-foreground shadow-2xs outline-none transition-colors hover:bg-muted/60 hover:border-border focus-visible:ring-1 focus-visible:ring-ring"
+        className="h-8 max-w-44 cursor-pointer rounded border border-border/80 bg-background/50 py-1 pl-2.5 pr-7 text-xs font-medium text-foreground shadow-2xs outline-none transition-colors hover:bg-muted/60 hover:border-border focus-visible:ring-1 focus-visible:ring-ring"
       >
         <option value="">{allLabel}</option>
         {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 size-3.5 text-muted-foreground" />
+      </NativeSelect>
     </span>
   )
   return (
@@ -93,12 +95,12 @@ export function DashboardAcquisitionChartClient({
   const displayDate = summary.asOf.split('-').reverse().map((part, index) => index === 2 ? String(Number(part) + 543) : part).join('/')
 
   return (
-    <section aria-labelledby={`${id}-title`} className="w-full min-w-0 rounded-xl border border-border bg-card text-card-foreground shadow-2xs overflow-hidden">
+    <section aria-labelledby={`${id}-title`} className="w-full min-w-0 rounded border border-border bg-card text-card-foreground shadow-2xs overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:px-5 border-b border-border/60 bg-card">
         <div>
           <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <ChartNoAxesCombined
-              className={cn("size-4", itemType === 'material' ? "text-violet-600" : "text-blue-600")}
+              className="size-4 text-primary"
               aria-hidden="true"
             />
             {title}
@@ -136,13 +138,12 @@ export function DashboardAcquisitionChartClient({
             )}
           </div>
           <div className="flex items-center gap-1.5 text-muted-foreground">
-            <span
-              title={`ข้อมูล ณ วันที่ ${displayDate} (${series.rangeLabel})`}
-              className="inline-flex items-center gap-1 text-[11px] tabular-nums cursor-help hover:text-foreground"
+            <Tooltip content={`ข้อมูล ณ วันที่ ${displayDate} (${series.rangeLabel})`}><span tabIndex={0}
+              className="inline-flex items-center gap-1 text-xs tabular-nums cursor-help hover:text-foreground"
             >
               <span>{displayDate}</span>
               <Info className="size-3.5 text-muted-foreground/80" aria-hidden="true" />
-            </span>
+            </span></Tooltip>
             <span className="sr-only" aria-live="polite">{series.rangeLabel}</span>
           </div>
         </div>
@@ -150,23 +151,14 @@ export function DashboardAcquisitionChartClient({
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-xs text-muted-foreground">{series.rangeLabel}</p>
-              <div className="flex items-baseline gap-1.5 pt-0.5">
-                <span className="text-xl font-bold font-mono tracking-tight text-foreground">
-                  {metric === 'count' ? (
-                    <>
-                      {number.format(series.totals.recordCount)}{' '}
-                      <span className="text-sm font-normal font-sans text-muted-foreground">รายการ</span>
-                    </>
-                  ) : series.totals.recordCount > 0 && series.totals.missingPriceCount === series.totals.recordCount ? (
-                    'ยังไม่มีข้อมูลราคา'
-                  ) : (
-                    <>
-                      {number.format(series.totals.knownValue)}{' '}
-                      <span className="text-sm font-normal font-sans text-muted-foreground">บาท</span>
-                    </>
-                  )}
-                </span>
+              {metric === 'count' ? (
+                <DashboardKpi label={series.rangeLabel} value={number.format(series.totals.recordCount)} unit="รายการ" />
+              ) : series.totals.recordCount > 0 && series.totals.missingPriceCount === series.totals.recordCount ? (
+                <DashboardKpi label={series.rangeLabel} value="ยังไม่มีข้อมูลราคา" />
+              ) : (
+                <DashboardKpi label={series.rangeLabel} value={number.format(series.totals.knownValue)} unit="บาท" />
+              )}
+              <div className="flex flex-wrap items-baseline gap-1.5">
                 {metric === 'count' && series.totals.knownValue > 0 && (
                   <span className="text-xs text-muted-foreground">
                     ({number.format(series.totals.knownValue)} บาท)
@@ -189,15 +181,14 @@ export function DashboardAcquisitionChartClient({
           </div>
 
           {prediction && itemType !== 'material' && forecast && (
-            <p className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+            <p className="text-xs text-muted-foreground flex items-center gap-1.5">
               <span>คาดการณ์ปี {forecast.year + 543}:</span>
               <span className="font-semibold text-foreground font-mono">~{number.format(forecast.value)} บาท</span>
-              <span
-                title={`คำนวณจากแนวโน้มเชิงเส้น ${forecast.yearsUsed} ปีย้อนหลัง (${forecast.trainingStartYear + 543}–${forecast.baselineYear + 543})`}
+              <Tooltip content={`คำนวณจากแนวโน้มเชิงเส้น ${forecast.yearsUsed} ปีย้อนหลัง (${forecast.trainingStartYear + 543}–${forecast.baselineYear + 543})`}><span tabIndex={0}
                 className="inline-flex items-center cursor-help text-muted-foreground hover:text-foreground"
               >
                 <Info className="size-3" aria-hidden="true" />
-              </span>
+              </span></Tooltip>
             </p>
           )}
 
@@ -222,7 +213,7 @@ export function DashboardAcquisitionChartClient({
           {series.periods.length > 0 && (
             <details className="pt-0.5">
               <summary className="w-fit cursor-pointer rounded text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring">
-                ดูตารางข้อมูล
+                ดูตารางข้อมูล <DropdownChevron className="size-3.5" />
               </summary>
               <div className="mt-2.5 overflow-x-auto">
                 <table className="w-full text-left text-xs leading-5">

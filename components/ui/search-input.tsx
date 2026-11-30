@@ -1,5 +1,6 @@
 "use client"
 
+import { Tooltip } from '@/components/ui/tooltip'
 import * as React from "react"
 import { Search, X, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -86,6 +87,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     }
 
     const handleClear = () => {
+      inputRef.current?.focus()
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
       setLocalValue("")
       startTransition(() => {
@@ -97,20 +99,21 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const showLoading = isLoading || isPending
 
     return (
-      <div className="relative flex-1 max-w-sm group">
+      <div className="relative min-w-0 flex-1 max-w-sm group">
         <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-foreground transition-colors">
           <Search className="h-3.5 w-3.5" />
         </div>
         <input
           ref={inputRef}
           type="text"
+          aria-label={props["aria-label"] ?? (props["aria-labelledby"] ? undefined : placeholder)}
           value={localValue}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={disabled}
           className={cn(
-            "w-full h-8 pl-9 pr-8 bg-muted/50 border border-input text-foreground rounded-lg text-[11px] placeholder:text-muted-foreground focus:outline-none focus:bg-background focus:border-ring focus:ring-1 focus:ring-ring transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+            "h-10 w-full rounded border border-input bg-card pl-9 pr-11 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed",
             className
           )}
           {...props}
@@ -120,16 +123,15 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
           )}
           {!showLoading && localValue && (
-            <button
+            <Tooltip content="ล้างคำค้นหา" disabledTrigger={disabled}><button
               type="button"
               onClick={handleClear}
               disabled={disabled}
               aria-label="ล้างคำค้นหา"
-              title="ล้างคำค้นหา"
-              className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="grid size-8 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
             >
-              <X className="h-3 w-3" />
-            </button>
+              <X className="size-4" aria-hidden="true" />
+            </button></Tooltip>
           )}
         </div>
       </div>

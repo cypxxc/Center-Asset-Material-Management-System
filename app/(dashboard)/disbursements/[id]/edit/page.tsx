@@ -3,7 +3,6 @@ import { getCurrentProfile } from '@/features/auth/queries'
 import { canCreateDisbursement } from '@/lib/permissions'
 import { getDisbursementById, getDisbursementSelectableItems } from '@/features/disbursements/queries'
 import { DisbursementDraftFormClient } from '@/features/disbursements/components/disbursement-draft-form-client'
-import { PageContainer } from '@/components/ui/page-container'
 
 export const instant = false
 
@@ -32,9 +31,7 @@ export default async function EditDisbursementPage({ params }: EditPageProps) {
   const availableItems = await getDisbursementSelectableItems()
 
   return (
-    <PageContainer maxWidth="7xl" contentClassName="max-w-5xl mx-auto">
       <DisbursementDraftFormClient initialDoc={doc} availableItems={availableItems} userRole={profile.role} />
-    </PageContainer>
   )
 }
 

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Thai, Geist_Mono } from "next/font/google";
+import { Charm, Noto_Serif_Thai } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-const ibmPlexSansThai = IBM_Plex_Sans_Thai({
-  weight: ["400", "500", "600", "700"],
+const charm = Charm({
+  weight: ["400", "700"],
   subsets: ["thai", "latin"],
-  variable: "--font-ibm-plex-sans-thai",
+  variable: "--font-charm",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const notoSerifThai = Noto_Serif_Thai({
+  subsets: ["thai", "latin"],
+  variable: "--font-noto-serif-thai",
   display: "swap",
 });
 
@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${ibmPlexSansThai.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${charm.variable} ${notoSerifThai.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

@@ -1,9 +1,10 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { ITEM_STATUSES } from '../status'
 
 import { useMemo } from 'react'
-import { Activity, Tag, X, Layers, SlidersHorizontal } from 'lucide-react'
+import { Activity, Tag, X, Layers, MapPin, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SearchInput } from '@/components/ui/search-input'
 import { FilterDropdown, type FilterOption } from '@/components/ui/filter-dropdown'
@@ -165,6 +166,11 @@ export function ItemsFilterBar({
  [categories]
  )
 
+ const locationOptions: FilterOption[] = useMemo(
+ () => locations.map((location) => ({ value: location.id, label: location.name })),
+ [locations]
+ )
+
  const statusOptions: FilterOption[] = useMemo(
  () =>
  ITEM_STATUSES.map((value) => ({
@@ -197,6 +203,7 @@ export function ItemsFilterBar({
  <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[160px] sm:max-w-xs min-w-0">
  <SearchInput
  ref={searchInputRef}
+ aria-label={materialOnly ? 'ค้นหาวัสดุ' : 'ค้นหารายการทะเบียน'}
  value={searchVal}
  debounceMs={300}
  isLoading={isLoading}
@@ -217,12 +224,12 @@ export function ItemsFilterBar({
  onFilterChange({ q: '' })
  }}
  placeholder={materialOnly ? 'ค้นหาชื่อวัสดุ ขนาด หรือรหัส...' : 'ค้นหาชื่อ, เลขครุภัณฑ์, Serial...'}
- className="w-full h-9 text-xs"
+ className="w-full min-h-10 text-base sm:text-sm"
  />
  </div>
 
  {/* Classification Filters */}
- <div className="flex flex-wrap items-center gap-2" data-testid="classification-filters">
+ <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2" data-testid="classification-filters">
  {!assetOnly && !materialOnly && <FilterDropdown
  label="ประเภท"
  ariaLabel="ประเภท"
@@ -247,7 +254,7 @@ export function ItemsFilterBar({
  </div>
 
  {/* Dropdown Filters */}
- <div className="flex flex-wrap items-center gap-2 min-w-0">
+ <div className="contents sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:gap-2">
  {/* Category Filter */}
  <FilterDropdown
  label="หมวดหมู่"
@@ -270,18 +277,27 @@ export function ItemsFilterBar({
  icon={<Activity className="h-3.5 w-3.5" />}
  />
 
+ {(locationOptions.length > 0 || params.location_id) && <FilterDropdown
+ label="สถานที่"
+ ariaLabel="กรองตามสถานที่"
+ name="location_id"
+ value={params.location_id ?? ''}
+ options={locationOptions}
+ onChange={(val) => onFilterChange({ location_id: val })}
+ icon={<MapPin className="h-3.5 w-3.5" />}
+ />}
+
  {/* Batch Print by Location Button */}
- {params.location_id && localItemsCount > 0 && onBatchPrintLocation && (
- <Button
+ {!materialOnly && params.location_id && localItemsCount > 0 && onBatchPrintLocation && (
+ <Tooltip content="พิมพ์ป้ายครุภัณฑ์ทั้งหมดในสถานที่นี้"><Button
  type="button"
  variant="outline"
  size="sm"
  onClick={onBatchPrintLocation}
- className="h-9 px-3 flex items-center gap-1.5 text-xs border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer shadow-2xs shrink-0"
- title="พิมพ์ป้ายครุภัณฑ์ทั้งหมดในสถานที่นี้"
+ className="h-9 px-3 flex items-center gap-1.5 text-xs border-border bg-card text-card-foreground hover:bg-muted cursor-pointer max-w-full"
  >
  <span className="truncate">พิมพ์ป้ายทั้งสถานที่ ({localItemsCount} ชิ้น)</span>
- </Button>
+ </Button></Tooltip>
  )}
  </div>
  </form>
@@ -309,14 +325,14 @@ export function ItemsFilterBar({
  <span
  key={chip.id}
  data-testid={`active-chip-${chip.id}`}
- className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground max-w-full"
+ className="inline-flex items-center gap-1 rounded border border-border bg-muted px-2 py-0.5 text-xs font-medium text-foreground max-w-full"
  >
- <span className="text-muted-foreground text-[11px] font-semibold shrink-0">{chip.label}:</span>
- <span className="font-bold truncate max-w-[200px]">{chip.value}</span>
+ <span className="text-muted-foreground text-xs font-semibold shrink-0">{chip.label}:</span>
+ <span className="min-w-0 max-w-[200px] truncate font-bold">{chip.value}</span>
  <button
  type="button"
  onClick={chip.onRemove}
- className="rounded p-0.5 text-muted-foreground hover:bg-card hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="inline-flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-card hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  aria-label={`ลบตัวกรอง ${chip.label}`}
  >
  <X className="h-3 w-3" />
@@ -328,7 +344,7 @@ export function ItemsFilterBar({
  type="button"
  onClick={onResetFilters}
  data-testid="clear-all-filters-button"
- className="inline-flex items-center gap-1 text-xs font-medium text-destructive hover:text-destructive/80 hover:bg-destructive/10 px-2 py-1 rounded-md transition-colors cursor-pointer ml-1 select-none"
+ className="inline-flex min-h-8 items-center gap-1 rounded px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
  >
  <span>ล้างตัวกรองทั้งหมด</span>
  </button>

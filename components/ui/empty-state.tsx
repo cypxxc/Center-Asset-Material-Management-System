@@ -13,24 +13,24 @@ export function EmptyState({
   className,
   title,
   description,
-  icon = <Folder className="h-10 w-10 text-muted-foreground/50" />,
+  icon = <Folder className="size-6" />,
   action,
   ...props
 }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center text-center p-12 bg-card rounded-2xl border border-dashed border-border min-h-[250px] shadow-xs select-none",
+        "flex min-h-48 flex-col items-center justify-center rounded border border-dashed bg-card px-5 py-8 text-center sm:px-10",
         className
       )}
       {...props}
     >
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted/60 text-muted-foreground mb-4 border border-border/60">
+      <div className="mb-3 grid size-12 place-items-center rounded bg-muted text-muted-foreground" aria-hidden="true">
         {icon}
       </div>
-      <h4 className="text-sm font-bold text-foreground leading-tight">{title}</h4>
+      <h4 className="text-base font-semibold leading-snug text-foreground">{title}</h4>
       {description && (
-        <p className="text-xs text-muted-foreground max-w-sm mt-1 leading-relaxed">
+        <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}

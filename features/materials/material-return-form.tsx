@@ -1,10 +1,11 @@
 'use client'
 
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { acceptMaterialReturn } from './stock-actions'
 
-const field = 'mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+const field = 'mt-1 block w-full rounded border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
 export function MaterialReturnForm({ lineId, remaining, unit, onSuccess }: { lineId: string; remaining: number; unit?: string | null; onSuccess?: () => void }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
@@ -29,8 +30,8 @@ export function MaterialReturnForm({ lineId, remaining, unit, onSuccess }: { lin
       }
     })
   }
-  return <div className="space-y-3"><button type="button" onClick={() => setOpen(value => !value)} disabled={busy || uncertain} aria-expanded={open} className="rounded-lg border border-border bg-background px-3 py-2 text-foreground hover:bg-muted text-xs font-medium">{open ? 'ปิดแบบฟอร์มรับคืน' : 'รับคืนวัสดุใช้ไม่หมด'}</button>
-    {open && <form onSubmit={event => { event.preventDefault(); submit(new FormData(event.currentTarget)) }} onChange={() => { if (!uncertain) pendingCommand.current = null }} className="space-y-3 rounded-lg border border-border bg-card p-4">
+  return <div className="space-y-3"><button type="button" onClick={() => setOpen(value => !value)} disabled={busy || uncertain} aria-expanded={open} className="inline-flex items-center gap-2 rounded border border-border bg-background px-3 py-2 text-foreground hover:bg-muted text-xs font-medium">{open ? 'ปิดแบบฟอร์มรับคืน' : 'รับคืนวัสดุใช้ไม่หมด'}<DropdownChevron /></button>
+    {open && <form onSubmit={event => { event.preventDefault(); submit(new FormData(event.currentTarget)) }} onChange={() => { if (!uncertain) pendingCommand.current = null }} className="space-y-3 rounded border border-border bg-card p-4">
       <p className="text-xs text-muted-foreground">รับคืนได้อีก {remaining} {unit || 'หน่วย'} เพิ่มยอดพร้อมเบิกเฉพาะจำนวนที่ตรวจรับพร้อมใช้งาน จำนวนที่ไม่ผ่านตรวจยังคงมีหลักฐานรับคืน</p>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <fieldset disabled={busy || uncertain} className="grid gap-3 sm:grid-cols-2">
@@ -39,7 +40,7 @@ export function MaterialReturnForm({ lineId, remaining, unit, onSuccess }: { lin
         <label className="text-sm">เหตุผล / ผลการตรวจ<input className={field} name="reason" required maxLength={500} /></label>
         <label className="text-sm">เอกสารรับคืนอ้างอิง<input className={field} name="reference" required maxLength={500} /></label>
       </fieldset>
-      <button aria-busy={busy} disabled={busy} className="w-full rounded-lg bg-primary hover:bg-primary/80 px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">{busy ? 'กำลังบันทึก…' : uncertain ? 'ลองยืนยันรายการเดิมอีกครั้ง' : 'ยืนยันตรวจรับคืน'}</button>
+      <button aria-busy={busy} disabled={busy} className="w-full rounded bg-primary hover:bg-primary/80 px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">{busy ? 'กำลังบันทึก…' : uncertain ? 'ลองยืนยันรายการเดิมอีกครั้ง' : 'ยืนยันตรวจรับคืน'}</button>
     </form>}
   </div>
 }

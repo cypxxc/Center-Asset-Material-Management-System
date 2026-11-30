@@ -62,7 +62,7 @@ export function DepreciationFields({ item, fieldErrors }: { item?: ItemDetail; f
             {error('depreciation_start_date')}
           </FormField>
         </FormGrid>
-        {result && <div className="mt-4 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm"><Calculator className="h-4 w-4 text-primary" /><span>ค่าเสื่อมต่อปี <strong>{result.annualDepreciation.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong>, มูลค่าคงเหลือ 1.00 บาท</span></div>}
+        {result && <div className="mt-4 flex items-center gap-3 rounded border border-primary/20 bg-primary/5 p-3 text-sm"><Calculator className="h-4 w-4 text-primary" /><span>ค่าเสื่อมต่อปี <strong>{result.annualDepreciation.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong>, มูลค่าคงเหลือ 1.00 บาท</span></div>}
       </>}
     </section>
   )

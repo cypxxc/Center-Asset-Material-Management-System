@@ -1,10 +1,10 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import React, { useState } from 'react'
 import {
  History,
- ChevronDown,
- ChevronUp,
  Copy,
  Check,
  Table as TableIcon,
@@ -67,31 +67,31 @@ function getCustodyStatusBadge(status?: string | null) {
     case 'can_return':
       return {
         label: 'สั่งจ่าย',
-        className: 'bg-blue-50 text-blue-700 border-blue-200',
+        className: 'bg-primary/10 text-primary border-primary/25',
         dotClass: 'bg-blue-500',
       }
     case 'returned':
       return {
         label: 'รับคืนแล้ว',
-        className: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        className: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/25',
         dotClass: 'bg-emerald-500',
       }
     case 'transferred':
       return {
         label: 'สิ้นสุดการถือครอง',
-        className: 'bg-amber-50 text-amber-700 border-amber-200',
+        className: 'bg-amber-500/10 text-amber-800 border-amber-500/25',
         dotClass: 'bg-amber-500',
       }
     case 'cancelled':
       return {
         label: 'ยกเลิก',
-        className: 'bg-rose-50 text-rose-700 border-rose-200',
+        className: 'bg-rose-500/10 text-rose-800 border-rose-500/25',
         dotClass: 'bg-rose-500',
       }
     default:
       return {
         label: 'สิ้นสุดรายการ',
-        className: 'bg-slate-50 text-slate-700 border-slate-200',
+        className: 'bg-muted text-foreground border-border',
         dotClass: 'bg-slate-500',
       }
   }
@@ -104,7 +104,7 @@ function getActionBadge(action: string) {
  if (upper === 'ASSIGN_CUSTODY') {
   return {
    label: 'สั่งจ่ายครุภัณฑ์',
-   className: 'bg-sky-50 text-sky-700 border-sky-200',
+   className: 'bg-sky-500/10 text-sky-800 border-sky-500/25',
    dotClass: 'bg-sky-500',
   }
  }
@@ -112,7 +112,7 @@ function getActionBadge(action: string) {
  if (upper === 'RETURN_CUSTODY') {
   return {
    label: 'รับคืนครุภัณฑ์',
-   className: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+   className: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/25',
    dotClass: 'bg-emerald-500',
   }
  }
@@ -120,7 +120,7 @@ function getActionBadge(action: string) {
  if (['CONFIRM_DISBURSEMENT', 'REJECT_BORROW_REQUEST', 'CANCEL_DISBURSEMENT_DRAFT', 'WITHDRAW_DISBURSEMENT_REQUEST', 'REVERSE_DISBURSEMENT', 'RETURN_DISBURSEMENT_ITEM'].includes(upper)) {
  return {
  label: getAuditActionLabel(action),
- className: 'bg-violet-500/10 text-violet-700 border-violet-500/20',
+ className: 'bg-violet-500/10 text-violet-800 border-violet-500/20',
  dotClass: 'bg-violet-500',
  }
  }
@@ -135,7 +135,7 @@ function getActionBadge(action: string) {
  ) {
  return {
  label: getAuditActionLabel(action),
- className: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
+ className: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/25 ',
  dotClass: 'bg-emerald-500',
  }
  }
@@ -150,7 +150,7 @@ function getActionBadge(action: string) {
  ) {
  return {
  label: getAuditActionLabel(action),
- className: 'bg-blue-50 text-blue-700 border-blue-200 ',
+ className: 'bg-primary/10 text-primary border-primary/25 ',
  dotClass: 'bg-blue-500',
  }
  }
@@ -165,7 +165,7 @@ function getActionBadge(action: string) {
  ) {
  return {
  label: getAuditActionLabel(action),
- className: 'bg-rose-50 text-rose-700 border-rose-200 ',
+ className: 'bg-rose-500/10 text-rose-800 border-rose-500/25 ',
  dotClass: 'bg-rose-500',
  }
  }
@@ -176,14 +176,14 @@ function getActionBadge(action: string) {
  ) {
  return {
  label: getAuditActionLabel(action),
- className: 'bg-amber-50 text-amber-700 border-amber-200 ',
+ className: 'bg-amber-500/10 text-amber-800 border-amber-500/25 ',
  dotClass: 'bg-amber-500',
  }
  }
 
  return {
  label: getAuditActionLabel(action),
- className: 'bg-purple-50 text-purple-700 border-purple-200 ',
+ className: 'bg-purple-500/10 text-purple-800 border-purple-500/25 ',
  dotClass: 'bg-purple-500',
  }
 }
@@ -237,17 +237,13 @@ export default function AuditLogsClient({
 
  return (
  <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background text-foreground">
- <div className="flex h-14 shrink-0 items-center border-b border-border px-4 sm:px-6">
- <PageHeader
- title="Logs"
- />
- </div>
+ <PageHeader title="ประวัติการทำรายการ" className="shrink-0" />
  <div className="max-h-[60%] shrink-0 space-y-4 overflow-y-auto border-b border-border p-4 sm:px-6">
 
  {/* Filter and Search Bar */}
  <div className="space-y-3">
  <div className="flex flex-col md:flex-row gap-3">
- <div className="flex flex-1 [&>div]:max-w-none">
+ <div className="flex min-w-0 flex-1 [&>div]:max-w-none">
  <SearchInput
  aria-label="ค้นหาประวัติการทำรายการ"
  placeholder={isCustodyView ? 'ค้นหาตามชื่อสิ่งของ, เลขครุภัณฑ์, ผู้ถือครอง, หรือผู้ดำเนินการ...' : 'ค้นหาตาม Target ID, ชื่อตาราง, หรือประเภทรายการ...'}
@@ -262,7 +258,7 @@ export default function AuditLogsClient({
  />
  </div>
 
- <div className="flex flex-wrap sm:flex-nowrap gap-2">
+ <div className="flex flex-wrap gap-2">
  <AuditActionFilter value={selectedAction} onChange={(val) => {
  const next = val || 'all'
  setSelectedAction(next)
@@ -291,9 +287,10 @@ export default function AuditLogsClient({
  </div>
  {/* Main Table */}
  <section aria-label="รายการบันทึกประวัติ" className="flex min-h-0 flex-1 flex-col overflow-hidden bg-card">
+ <div role="region" aria-label="ตารางประวัติการทำรายการ" tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
  <DataTable
- responsive={true}
- wrapperClassName="min-h-0 flex-1 overflow-auto rounded-none border-0 bg-muted/10 shadow-none"
+ responsive={false}
+ wrapperClassName="overflow-visible rounded-none border-0"
  className={cn('table-fixed text-card-foreground', isCustodyView ? 'min-w-[1000px]' : 'min-w-[1420px]')}
  >
  <caption className="sr-only">ประวัติการทำรายการในระบบ</caption>
@@ -320,7 +317,7 @@ export default function AuditLogsClient({
    <col style={{ width: 112 }} />
   </colgroup>
  )}
- <DataTableHeader className="bg-muted/75 backdrop-blur-xs border-b border-border/80 sticky top-0 z-10 [&_th]:px-2.5 [&_th]:text-xs">
+ <DataTableHeader className="bg-muted border-b border-border/80 sticky top-0 z-10 [&_th]:px-2.5 [&_th]:text-xs">
  {isCustodyView ? (
   <tr>
    <DataTableHead className="w-12 text-center">ลำดับ</DataTableHead>
@@ -379,7 +376,7 @@ export default function AuditLogsClient({
  >
  {isCustodyView ? (
   <>
-   <DataTableCell className="text-center font-mono text-[11px] text-muted-foreground">
+   <DataTableCell className="text-center font-mono text-xs text-muted-foreground">
     {startItem + index}
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
@@ -389,13 +386,13 @@ export default function AuditLogsClient({
     </div>
    </DataTableCell>
    <DataTableCell className="min-w-0">
-    <div className="font-semibold text-foreground truncate" title={(log.new_data?.item_name as string) || (log.old_data?.item_name as string) || '-'}>
+    <Tooltip content={(log.new_data?.item_name as string) || (log.old_data?.item_name as string) || '-'}><div className="font-semibold text-foreground truncate" tabIndex={0}>
      {(log.new_data?.item_name as string) || (log.old_data?.item_name as string) || '-'}
-    </div>
+    </div></Tooltip>
     {Boolean((log.new_data?.asset_no as string) || (log.old_data?.asset_no as string)) && (
-     <div className="text-[10px] font-mono text-muted-foreground truncate" title={(log.new_data?.asset_no as string) || (log.old_data?.asset_no as string)}>
+     <Tooltip content={(log.new_data?.asset_no as string) || (log.old_data?.asset_no as string)}><div className="text-xs font-mono text-muted-foreground truncate" tabIndex={0}>
       {(log.new_data?.asset_no as string) || (log.old_data?.asset_no as string)}
-     </div>
+     </div></Tooltip>
     )}
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
@@ -413,7 +410,7 @@ export default function AuditLogsClient({
      return (
       <span
        className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-semibold border',
+        'inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-0.5 rounded text-xs font-semibold border',
         custodyBadge.className
        )}
       >
@@ -428,24 +425,25 @@ export default function AuditLogsClient({
      type="button"
      aria-label={isExpanded ? 'ซ่อนรายละเอียดรายการ' : 'ดูรายละเอียดรายการ'}
      aria-expanded={isExpanded}
+     aria-controls={isExpanded ? `audit-details-${log.id}` : undefined}
      onClick={(e) => {
       e.stopPropagation()
       toggleRow(log.id)
      }}
      className={cn(
-      'p-1.5 rounded-lg border transition-all inline-flex items-center justify-center cursor-pointer',
+      'size-8 rounded border transition-colors inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-ring',
       isExpanded
        ? 'bg-primary text-primary-foreground border-primary shadow-xs'
        : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
      )}
     >
-     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+     <DropdownChevron />
     </button>
    </DataTableCell>
   </>
  ) : (
   <>
-   <DataTableCell className="text-center font-mono text-[11px] text-muted-foreground">
+   <DataTableCell className="text-center font-mono text-xs text-muted-foreground">
     {startItem + index}
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
@@ -457,7 +455,7 @@ export default function AuditLogsClient({
    <DataTableCell className="min-w-0">
     <span
      className={cn(
-      'inline-flex max-w-full items-start gap-1.5 whitespace-normal break-words px-2 py-0.5 rounded-md text-[11px] font-semibold border',
+      'inline-flex max-w-full items-start gap-1.5 whitespace-normal break-words px-2 py-0.5 rounded text-xs font-semibold border',
       badge.className
      )}
     >
@@ -469,32 +467,31 @@ export default function AuditLogsClient({
     <div className="font-semibold text-foreground">
      {tableLabel}
     </div>
-    <div className="text-[10px] font-mono text-muted-foreground">{log.target_table}</div>
+    <div className="text-xs font-mono text-muted-foreground">{log.target_table}</div>
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
     {log.target_id ? (
      <div className="flex items-center gap-1">
-      <span className="font-mono text-[11px] text-muted-foreground break-all whitespace-normal">
+      <span className="font-mono text-xs text-muted-foreground break-all whitespace-normal">
        {log.target_id}
       </span>
-      <button
+      <Tooltip content="คัดลอกรหัส"><button
        type="button"
        onClick={(e) => {
         e.stopPropagation()
         handleCopy(log.target_id!, `target-${log.id}`)
        }}
        className="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground cursor-pointer"
-       title="คัดลอกรหัส"
       >
        {copiedId === `target-${log.id}` ? (
-        <Check className="w-3 h-3 text-emerald-600" />
+        <Check className="w-3 h-3 text-emerald-800" />
        ) : (
         <Copy className="w-3 h-3" />
        )}
-      </button>
+      </button></Tooltip>
      </div>
     ) : (
-     <span className="text-muted-foreground text-[11px]">-</span>
+     <span className="text-muted-foreground text-xs">-</span>
     )}
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
@@ -504,11 +501,11 @@ export default function AuditLogsClient({
    </DataTableCell>
    <DataTableCell className="whitespace-nowrap">
     {diff.length > 0 ? (
-     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-muted text-foreground">
+     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold bg-muted text-foreground">
       {diff.length} ฟิลด์เปลี่ยนแปลง
      </span>
     ) : (
-     <span className="text-[11px] text-muted-foreground">
+     <span className="text-xs text-muted-foreground">
       {log.new_data ? 'ข้อมูล JSON' : 'ไม่มีรายละเอียด'}
      </span>
     )}
@@ -518,18 +515,19 @@ export default function AuditLogsClient({
      type="button"
      aria-label={isExpanded ? 'ซ่อนรายละเอียดรายการ' : 'ดูรายละเอียดรายการ'}
      aria-expanded={isExpanded}
+     aria-controls={isExpanded ? `audit-details-${log.id}` : undefined}
      onClick={(e) => {
       e.stopPropagation()
       toggleRow(log.id)
      }}
      className={cn(
-      'p-1.5 rounded-lg border transition-all inline-flex items-center justify-center cursor-pointer',
+      'size-8 rounded border transition-colors inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-ring',
       isExpanded
        ? 'bg-primary text-primary-foreground border-primary shadow-xs'
        : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
      )}
     >
-     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+     <DropdownChevron />
     </button>
    </DataTableCell>
   </>
@@ -538,7 +536,7 @@ export default function AuditLogsClient({
 
  {/* Expanded Row Content */}
  {isExpanded && (
- <tr className="bg-muted/30">
+ <tr id={`audit-details-${log.id}`} className="bg-muted/30">
  <td colSpan={8} className="p-4 sm:p-6 border-y border-border">
  <div className="space-y-4 max-w-5xl">
  {/* Summary Header */}
@@ -549,7 +547,7 @@ export default function AuditLogsClient({
  การเปลี่ยนแปลงข้อมูล (Diff Inspector)
  </h4>
  </div>
- <div className="flex items-center gap-2 text-[11px] text-muted-foreground font-mono">
+ <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
  <span>Log ID: {log.id}</span>
  <button
  type="button"
@@ -557,7 +555,7 @@ export default function AuditLogsClient({
  className="p-1 hover:bg-muted rounded cursor-pointer"
  >
  {copiedId === `logid-${log.id}` ? (
- <Check className="w-3 h-3 text-emerald-600" />
+ <Check className="w-3 h-3 text-emerald-800" />
  ) : (
  <Copy className="w-3 h-3" />
  )}
@@ -567,8 +565,8 @@ export default function AuditLogsClient({
 
  {/* Visual Field Diff Grid */}
  {diff.length > 0 ? (
- <div className="rounded-lg border border-border bg-card overflow-hidden">
- <div className="bg-muted/70 px-4 py-2 text-[11px] font-bold text-foreground border-b border-border">
+ <div className="rounded border border-border bg-card overflow-hidden">
+ <div className="bg-muted/70 px-4 py-2 text-xs font-bold text-foreground border-b border-border">
  รายการฟิลด์ที่ตรวจพบการเปลี่ยนแปลง ({diff.length} ฟิลด์)
  </div>
  <div className="divide-y divide-border">
@@ -579,20 +577,20 @@ export default function AuditLogsClient({
  >
  <div>
  <div className="font-bold text-foreground">{entry.label}</div>
- <div className="font-mono text-[10px] text-muted-foreground">{entry.key}</div>
+ <div className="font-mono text-xs text-muted-foreground">{entry.key}</div>
  </div>
- <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-2.5">
- <div className="text-[10px] font-bold text-destructive mb-1">ค่าเดิม (Old)</div>
- <div className="text-foreground font-mono text-[11px] break-words">
+ <div className="bg-destructive/10 border border-destructive/20 rounded p-2.5">
+ <div className="text-xs font-bold text-destructive mb-1">ค่าเดิม (Old)</div>
+ <div className="text-foreground font-mono text-xs break-words">
  {entry.oldValue || 'ไม่มีข้อมูล'}
  </div>
  </div>
  <div className="hidden md:flex justify-center text-muted-foreground">
  <ArrowRight className="w-4 h-4" />
  </div>
- <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-2.5">
- <div className="text-[10px] font-bold text-emerald-600 mb-1">ค่าใหม่ (New)</div>
- <div className="text-foreground font-mono text-[11px] break-words">
+ <div className="bg-emerald-500/10 border border-emerald-500/20 rounded p-2.5">
+ <div className="text-xs font-bold text-emerald-800 mb-1">ค่าใหม่ (New)</div>
+ <div className="text-foreground font-mono text-xs break-words">
  {entry.newValue || 'ไม่มีข้อมูล'}
  </div>
  </div>
@@ -601,7 +599,7 @@ export default function AuditLogsClient({
  </div>
  </div>
  ) : (
- <div className="rounded-lg border border-border bg-card p-4 text-xs text-muted-foreground">
+ <div className="rounded border border-border bg-card p-4 text-xs text-muted-foreground">
  {log.old_data || log.new_data
  ? 'ไม่พบฟิลด์ที่มีการเปลี่ยนแปลงโดยตรง (ข้อมูลเหตุการณ์แบบก้อนเดียว หรือไม่มีค่าเดิม)'
  : 'ไม่มีข้อมูลรายละเอียด JSON สำหรับรายการนี้'}
@@ -609,43 +607,44 @@ export default function AuditLogsClient({
  )}
 
  {/* Raw JSON Accordion */}
- <details className="rounded-lg border border-border bg-card">
+ <details className="rounded border border-border bg-card">
  <summary className="cursor-pointer px-4 py-2.5 text-xs font-bold text-foreground hover:bg-muted/50 flex items-center justify-between select-none">
  <span>ดูโครงสร้างข้อมูลดิบ (Raw JSON Payloads)</span>
- <span className="text-[11px] font-normal text-muted-foreground">คลิกเพื่อดู</span>
+ <span className="ml-auto text-xs font-normal text-muted-foreground">คลิกเพื่อดู</span>
+ <DropdownChevron className="text-muted-foreground" />
  </summary>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 border-t border-border bg-muted/20">
  <div>
  <div className="flex items-center justify-between mb-1.5">
- <span className="text-[11px] font-bold text-muted-foreground">old_data</span>
+ <span className="text-xs font-bold text-muted-foreground">old_data</span>
  {log.old_data && (
  <button
  type="button"
  onClick={() => handleCopy(formatJsonForDisplay(log.old_data), `raw-old-${log.id}`)}
- className="text-[10px] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+ className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
  >
  {copiedId === `raw-old-${log.id}` ? 'คัดลอกแล้ว' : 'คัดลอก JSON'}
  </button>
  )}
  </div>
- <pre className="p-3 bg-slate-950 text-slate-200 rounded-lg text-[11px] font-mono max-h-64 overflow-auto border border-slate-800">
+ <pre className="p-3 bg-muted text-foreground rounded text-xs font-mono max-h-64 overflow-auto border border-border">
  {formatJsonForDisplay(log.old_data)}
  </pre>
  </div>
  <div>
  <div className="flex items-center justify-between mb-1.5">
- <span className="text-[11px] font-bold text-muted-foreground">new_data</span>
+ <span className="text-xs font-bold text-muted-foreground">new_data</span>
  {log.new_data && (
  <button
  type="button"
  onClick={() => handleCopy(formatJsonForDisplay(log.new_data), `raw-new-${log.id}`)}
- className="text-[10px] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+ className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
  >
  {copiedId === `raw-new-${log.id}` ? 'คัดลอกแล้ว' : 'คัดลอก JSON'}
  </button>
  )}
  </div>
- <pre className="p-3 bg-slate-950 text-slate-200 rounded-lg text-[11px] font-mono max-h-64 overflow-auto border border-slate-800">
+ <pre className="p-3 bg-muted text-foreground rounded text-xs font-mono max-h-64 overflow-auto border border-border">
  {formatJsonForDisplay(log.new_data)}
  </pre>
  </div>
@@ -661,10 +660,11 @@ export default function AuditLogsClient({
  )}
  </DataTableBody>
  </DataTable>
+ </div>
 
  {/* Pagination Footer */}
  <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
- <span className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0" aria-live="polite">
+ <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0" aria-live="polite">
  {initialTotalCount > 0
  ? `แสดง ${startItem}–${endItem} จาก ${initialTotalCount.toLocaleString()} รายการ`
  : 'แสดง 0 จาก 0 รายการ'}
@@ -694,7 +694,7 @@ export default function AuditLogsClient({
  aria-current={page === currentPage ? 'page' : undefined}
  aria-label={`หน้า ${page}`}
  className={cn(
- 'flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
+ 'flex h-8 min-w-8 items-center justify-center rounded border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
  page === currentPage
  ? 'border-primary/40 bg-primary/10 text-primary shadow-xs font-bold'
  : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'

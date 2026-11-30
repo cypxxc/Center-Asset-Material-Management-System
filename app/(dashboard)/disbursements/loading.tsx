@@ -7,20 +7,20 @@ export default function DisbursementsLoading() {
           <div className="shrink-0 border-b border-border bg-card px-4 sm:px-6 h-14 flex items-center">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-pulse">
               <div className="flex items-center gap-3">
-                <div className="h-6 w-56 rounded-md bg-muted/60" />
-                <div className="h-5 w-20 rounded-full bg-muted/40" />
+                <div className="h-6 w-56 rounded bg-muted/60" />
+                <div className="h-5 w-20 rounded bg-muted/40" />
               </div>
-              <div className="h-8 w-36 rounded-lg bg-muted/40" />
+              <div className="h-8 w-36 rounded bg-muted/40" />
             </div>
           </div>
 
           {/* Filter Bar Skeleton */}
           <div className="shrink-0 border-b border-border bg-card/60 px-4 py-2.5 sm:px-6">
             <div className="flex flex-col sm:flex-row items-center gap-2.5 animate-pulse">
-              <div className="h-9 w-full sm:w-80 rounded-lg bg-muted/40" />
+              <div className="h-9 w-full sm:w-80 rounded bg-muted/40" />
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <div className="h-9 w-32 rounded-lg bg-muted/40" />
-                <div className="h-9 w-32 rounded-lg bg-muted/40" />
+                <div className="h-9 w-32 rounded bg-muted/40" />
+                <div className="h-9 w-32 rounded bg-muted/40" />
               </div>
             </div>
           </div>
