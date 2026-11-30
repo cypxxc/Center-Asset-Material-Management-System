@@ -6,8 +6,9 @@ import { useSearchParams } from 'next/navigation'
 import { login } from '@/features/auth/actions'
 import { Button } from '@/components/ui/button'
 import { Clock } from 'lucide-react'
+import styles from './login.module.css'
 
-const fieldClassName = 'h-12 w-full rounded border border-muted-foreground bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+const fieldClassName = 'h-12 w-full rounded border border-muted-foreground bg-card px-3 text-base text-foreground focus:border-ring focus:outline-2 focus:-outline-offset-2 focus:outline-ring'
 
 function LoginForm() {
   const searchParams = useSearchParams()
@@ -28,7 +29,7 @@ function LoginForm() {
   }, [isIdleTimeout])
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-8 text-foreground sm:py-12">
+    <main className="flex min-h-dvh items-center justify-center bg-card px-4 py-8 text-foreground sm:py-12">
       <a
         href="#login-form"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
@@ -43,15 +44,15 @@ function LoginForm() {
             width={240}
             height={88}
             priority
-            className="mx-auto h-14 w-auto rounded bg-white p-1 object-contain"
+            className="mx-auto h-14 w-auto p-1 object-contain"
           />
           <div className="space-y-2">
             <h1 className="text-xl font-semibold">Portal</h1>
             <p className="text-sm leading-relaxed text-muted-foreground">สำนักงานเขตสุขภาพที่ 7</p>
           </div>
         </header>
-        <form id="login-form" tabIndex={-1} aria-labelledby="login-title" action={formAction} className="space-y-5 rounded border border-border bg-card p-5 text-card-foreground shadow-sm focus:outline-2 focus:outline-offset-2 focus:outline-ring sm:p-8">
-          <div className="space-y-1">
+        <form id="login-form" tabIndex={-1} aria-labelledby="login-title" action={formAction} className="mx-auto w-full max-w-sm space-y-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <div className="space-y-1 text-center">
             <h2 id="login-title" className="font-heading text-2xl font-semibold">เข้าสู่ระบบ</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">ระบบบริหารจัดการครุภัณฑ์และวัสดุ</p>
           </div>
@@ -72,8 +73,7 @@ function LoginForm() {
             </p>
           )}
 
-          <div className="space-y-2">
-            <label htmlFor="identifier" className="block text-sm font-medium">ชื่อผู้ใช้</label>
+          <div className={styles.field}>
             <input
               id="identifier"
               name="id"
@@ -81,22 +81,23 @@ function LoginForm() {
               autoComplete="username"
               autoCapitalize="none"
               spellCheck="false"
-              placeholder="ชื่อผู้ใช้"
+              placeholder=" "
               required
               className={fieldClassName}
             />
+            <label htmlFor="identifier">ชื่อผู้ใช้</label>
           </div>
-          <div className="space-y-2">
-            <label htmlFor="password" className="block text-sm font-medium">รหัสผ่าน</label>
+          <div className={styles.field}>
             <input
               id="password"
               name="password"
               type="password"
               autoComplete="current-password"
-              placeholder="รหัสผ่าน"
+              placeholder=" "
               required
               className={fieldClassName}
             />
+            <label htmlFor="password">รหัสผ่าน</label>
           </div>
           <Button aria-busy={isPending} type="submit" disabled={isPending} className="h-12 w-full text-sm font-semibold hover:bg-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             {isPending ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}

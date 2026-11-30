@@ -95,7 +95,7 @@ export function DashboardAcquisitionChartClient({
   const displayDate = summary.asOf.split('-').reverse().map((part, index) => index === 2 ? String(Number(part) + 543) : part).join('/')
 
   return (
-    <section aria-labelledby={`${id}-title`} className="w-full min-w-0 rounded border border-border bg-card text-card-foreground shadow-2xs overflow-hidden">
+    <section aria-labelledby={`${id}-title`} className="flex h-full w-full min-w-0 flex-col rounded border border-border bg-card text-card-foreground shadow-2xs lg:row-span-8 lg:grid lg:grid-rows-subgrid">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:px-5 border-b border-border/60 bg-card">
         <div>
           <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -107,7 +107,7 @@ export function DashboardAcquisitionChartClient({
           </h2>
         </div>
       </div>
-      <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 px-4 pb-4 pt-3 sm:px-5 lg:row-span-7 lg:grid lg:grid-rows-subgrid">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <ChartSelect
@@ -192,67 +192,68 @@ export function DashboardAcquisitionChartClient({
             </p>
           )}
 
-          {series.totals.recordCount === 0 ? (
-            <div className="flex min-h-40 flex-col items-center justify-center gap-2 px-4 text-center">
-              <ChartNoAxesCombined className="size-7 text-muted-foreground" aria-hidden="true" />
-              <p className="text-sm font-medium">ยังไม่มีรายการที่ระบุ{dateBasis}ในช่วงนี้</p>
-            </div>
-          ) : (
-            <DashboardAcquisitionPlot
-              periods={displayPeriods}
-              metric={metric}
-              forecast={forecast}
-              title={title}
-              dateBasis={dateBasis}
-              showLegend={itemType !== 'material'}
-              chartType={itemType === 'material' ? 'bar' : 'line'}
-              itemType={itemType}
-            />
-          )}
-
-          {series.periods.length > 0 && (
-            <details className="pt-0.5">
-              <summary className="w-fit cursor-pointer rounded text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring">
-                ดูตารางข้อมูล <DropdownChevron className="size-3.5" />
-              </summary>
-              <div className="mt-2.5 overflow-x-auto">
-                <table className="w-full text-left text-xs leading-5">
-                  <caption className="sr-only">{title} {series.rangeLabel}</caption>
-                  <thead>
-                    <tr className="border-b border-border text-muted-foreground">
-                      <th scope="col" className="py-2 pr-4 font-medium">ช่วงเวลา</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">จำนวนรายการ</th>
-                      <th scope="col" className="py-2 pl-3 text-right font-medium">มูลค่าตามทะเบียน</th>
-                      <th scope="col" className="py-2 pl-3 text-right font-medium">เปลี่ยนแปลง ({metric === 'count' ? 'จำนวน' : 'มูลค่า'})</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {displayPeriods.map((period, index) => (
-                      <tr key={period.key} className="border-b border-border/60 last:border-0">
-                        <th scope="row" className="whitespace-nowrap py-2 pr-4 font-normal">
-                          {period.fullLabel}{period.partial ? ' (ยังไม่ครบช่วง)' : ''}
-                        </th>
-                        <td className="px-3 py-2 text-right tabular-nums">{acquisitionValueLabel(period, 'count')}</td>
-                        <td className="py-2 pl-3 text-right tabular-nums">{acquisitionValueLabel(period, 'value')}</td>
-                        <td className="whitespace-nowrap py-2 pl-3 text-right tabular-nums">
-                          {getPeriodChange(displayPeriods[index - 1], period, metric)?.label ?? '—'}
-                        </td>
-                      </tr>
-                    ))}
-                    {forecast && (
-                      <tr className="border-t border-dashed border-border">
-                        <th scope="row" className="whitespace-nowrap py-2 pr-4 font-normal">ปี {forecast.year + 543} (คาดการณ์)</th>
-                        <td className="px-3 py-2 text-right tabular-nums">—</td>
-                        <td className="py-2 pl-3 text-right tabular-nums">ประมาณ {number.format(forecast.value)} บาท</td>
-                        <td className="py-2 pl-3 text-right text-muted-foreground">ค่าประมาณ</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          )}
         </div>
+
+        {series.totals.recordCount === 0 ? (
+          <div className="flex min-h-40 flex-1 flex-col lg:row-span-4 items-center justify-center gap-2 px-4 text-center">
+            <ChartNoAxesCombined className="size-7 text-muted-foreground" aria-hidden="true" />
+            <p className="text-sm font-medium">ยังไม่มีรายการที่ระบุ{dateBasis}ในช่วงนี้</p>
+          </div>
+        ) : (
+          <DashboardAcquisitionPlot
+            periods={displayPeriods}
+            metric={metric}
+            forecast={forecast}
+            title={title}
+            dateBasis={dateBasis}
+            showLegend={itemType !== 'material'}
+            chartType={itemType === 'material' ? 'bar' : 'line'}
+            itemType={itemType}
+          />
+        )}
+
+        {series.periods.length > 0 && (
+          <details className="mt-auto min-w-0 self-stretch pt-0.5 lg:self-start lg:mt-0">
+            <summary className="w-fit cursor-pointer rounded text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring">
+              ดูตารางข้อมูล <DropdownChevron className="size-3.5" />
+            </summary>
+            <div className="mt-2.5 overflow-x-auto">
+              <table className="w-full text-left text-xs leading-5">
+                <caption className="sr-only">{title} {series.rangeLabel}</caption>
+                <thead>
+                  <tr className="border-b border-border text-muted-foreground">
+                    <th scope="col" className="py-2 pr-4 font-medium">ช่วงเวลา</th>
+                    <th scope="col" className="px-3 py-2 text-right font-medium">จำนวนรายการ</th>
+                    <th scope="col" className="py-2 pl-3 text-right font-medium">มูลค่าตามทะเบียน</th>
+                    <th scope="col" className="py-2 pl-3 text-right font-medium">เปลี่ยนแปลง ({metric === 'count' ? 'จำนวน' : 'มูลค่า'})</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {displayPeriods.map((period, index) => (
+                    <tr key={period.key} className="border-b border-border/60 last:border-0">
+                      <th scope="row" className="whitespace-nowrap py-2 pr-4 font-normal">
+                        {period.fullLabel}{period.partial ? ' (ยังไม่ครบช่วง)' : ''}
+                      </th>
+                      <td className="px-3 py-2 text-right tabular-nums">{acquisitionValueLabel(period, 'count')}</td>
+                      <td className="py-2 pl-3 text-right tabular-nums">{acquisitionValueLabel(period, 'value')}</td>
+                      <td className="whitespace-nowrap py-2 pl-3 text-right tabular-nums">
+                        {getPeriodChange(displayPeriods[index - 1], period, metric)?.label ?? '—'}
+                      </td>
+                    </tr>
+                  ))}
+                  {forecast && (
+                    <tr className="border-t border-dashed border-border">
+                      <th scope="row" className="whitespace-nowrap py-2 pr-4 font-normal">ปี {forecast.year + 543} (คาดการณ์)</th>
+                      <td className="px-3 py-2 text-right tabular-nums">—</td>
+                      <td className="py-2 pl-3 text-right tabular-nums">ประมาณ {number.format(forecast.value)} บาท</td>
+                      <td className="py-2 pl-3 text-right text-muted-foreground">ค่าประมาณ</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
       </div>
     </section>
   )

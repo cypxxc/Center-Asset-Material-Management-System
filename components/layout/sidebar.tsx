@@ -95,7 +95,7 @@ export function Sidebar({ profile }: SidebarProps) {
     <aside aria-label="แถบเมนู" className={cn('hidden min-h-0 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex', collapsed ? 'w-[4.5rem]' : 'w-64')}>
       <div className={cn('flex shrink-0 items-center border-b border-sidebar-border px-3', collapsed ? 'flex-col gap-1 py-2' : 'h-14 justify-between gap-2')}>
         <Link href="/dashboard" aria-label="Portal สำนักงานเขตสุขภาพที่ 7" className="flex min-w-0 items-center gap-2.5 rounded">
-          <Image src="/images/moph-r7-emblem.webp" alt="" width={34} height={34} className="size-[34px] shrink-0 rounded bg-white p-0.5" />
+          <Image src="/images/moph-r7-emblem.webp" alt="" width={34} height={34} className="size-[34px] shrink-0 p-0.5" />
           {!collapsed && (
             <span className="min-w-0">
               <span className="block text-base font-semibold leading-tight text-foreground">Portal</span>

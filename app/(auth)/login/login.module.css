@@ -1,0 +1,29 @@
+.field {
+  position: relative;
+}
+
+.field > input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 100vmax var(--card);
+  -webkit-text-fill-color: var(--foreground);
+}
+
+.field > label {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: 50%;
+  padding-inline: 0.25rem;
+  background-color: var(--card);
+  color: var(--muted-foreground);
+  cursor: text;
+  transform: translateY(-50%) scale(1);
+  transform-origin: left center;
+  transition: transform 200ms ease-in-out;
+}
+
+.field > input:is(:focus, :not(:placeholder-shown), :autofill, :-webkit-autofill) + label {
+  transform: translateY(calc(-50% - 1.5rem)) scale(0.875);
+}
+
+.field > input:focus + label {
+  color: var(--foreground);
+}

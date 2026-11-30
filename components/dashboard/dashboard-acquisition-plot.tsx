@@ -222,7 +222,7 @@ export function DashboardAcquisitionPlot({
   }
 
   return (
-    <div>
+    <div className="flex min-w-0 flex-1 flex-col lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
       <div className="mb-1 flex flex-wrap justify-between gap-x-3 text-xs text-muted-foreground">
         <span>{metric === 'count' ? 'จำนวนรายการทะเบียน' : 'มูลค่าตามทะเบียน (บาท)'}</span>
         {width > containerWidth && <span>เลื่อนด้านข้างเพื่อดูทุกช่วง</span>}
@@ -420,7 +420,7 @@ export function DashboardAcquisitionPlot({
       </p>
 
       {/* Legend แสดงความหมายสีแยกตามกราฟ */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
+      <div className="mt-auto flex flex-wrap items-start justify-between gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-medium text-foreground text-[10.5px]">ระดับมูลค่า:</span>
           <div className="flex items-center gap-1.5">
