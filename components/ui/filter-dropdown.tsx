@@ -66,7 +66,7 @@ export function FilterDropdown({
             type="button"
             aria-label={`${ariaLabel}: ${selectedOption?.label ?? label}`}
             className={cn(
-              'inline-flex h-10 min-w-0 items-center gap-2 rounded border px-3 text-sm font-medium transition-colors',
+              'inline-flex h-10 min-w-0 items-center gap-2 lg:h-8 lg:gap-1.5 lg:px-2 rounded border px-3 text-sm font-medium transition-colors',
               isActive
                 ? 'bg-primary/10 border-primary/40 text-primary font-bold hover:bg-primary/15'
                 : 'bg-card hover:bg-muted/70 text-foreground/80 hover:text-foreground border-input'

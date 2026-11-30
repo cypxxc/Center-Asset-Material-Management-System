@@ -1,5 +1,6 @@
 'use client'
 
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { Tooltip } from '@/components/ui/tooltip'
 import React, { useState, useTransition } from 'react'
 import { useFormStatus } from 'react-dom'
@@ -54,7 +55,7 @@ function MetadataFooter({ page, totalPages, total, onPageChange }: {
  onPageChange: (page: number) => void
 }) {
  return (
- <footer className="z-10 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-4 py-2.5 text-xs text-muted-foreground shadow-inner">
+ <WorkspaceFooter className="z-10 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-4 py-2.5 text-xs text-muted-foreground shadow-inner">
  <span className="shrink-0 rounded border border-border bg-muted px-2.5 py-1 text-card-foreground" aria-live="polite">
  {total > 0
  ? `แสดง ${(page - 1) * METADATA_PAGE_SIZE + 1}–${Math.min(page * METADATA_PAGE_SIZE, total)} จาก ${total.toLocaleString()} รายการ`
@@ -74,7 +75,7 @@ function MetadataFooter({ page, totalPages, total, onPageChange }: {
  </div>
  <Button variant="outline" size="sm" className="h-8 px-2.5 text-xs" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} aria-label="หน้าถัดไป">ถัดไป</Button>
  </nav>
- </footer>
+ </WorkspaceFooter>
  )
 }
 

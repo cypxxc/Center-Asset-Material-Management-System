@@ -62,7 +62,7 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
       </a>
       <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground">
         <OfflineBanner />
-        <div className="flex flex-1 min-h-0 w-full overflow-hidden">
+        <div data-workspace-shell className="flex flex-1 min-h-0 w-full overflow-hidden">
           <NewItemDialogProvider
             categories={references.categories}
             locations={references.locations}

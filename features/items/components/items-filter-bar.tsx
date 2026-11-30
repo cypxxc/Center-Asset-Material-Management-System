@@ -200,7 +200,7 @@ export function ItemsFilterBar({
  className="flex flex-wrap items-center gap-2 w-full min-w-0"
  >
  {/* Search Input */}
- <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[160px] sm:max-w-xs min-w-0">
+ <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[160px] sm:max-w-xs lg:max-w-64 min-w-0">
  <SearchInput
  ref={searchInputRef}
  aria-label={materialOnly ? 'ค้นหาวัสดุ' : 'ค้นหารายการทะเบียน'}

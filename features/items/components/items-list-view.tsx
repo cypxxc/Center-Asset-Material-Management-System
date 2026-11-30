@@ -172,7 +172,7 @@ export function ItemsList({
  <colgroup>
  {userCanWrite && <col style={{ width: '40px' }} />}
  <col style={{ width: '48px' }} />
- <col style={{ width: '300px' }} />
+ <col className="w-[300px] lg:w-auto" />
  <col style={{ width: '112px' }} />
  <col style={{ width: '224px' }} />
  <col style={{ width: '96px' }} />
@@ -200,7 +200,7 @@ export function ItemsList({
  </DataTableHead>
 )}
  <DataTableHead className="w-12 px-2 text-center align-middle font-bold text-muted-foreground">ลำดับ</DataTableHead>
- <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3 align-middle font-bold text-muted-foreground" aria-sort={getSortAria('item_name')}>
+ <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3 lg:w-auto lg:min-w-0 lg:max-w-none lg:text-left align-middle font-bold text-muted-foreground" aria-sort={getSortAria('item_name')}>
  {renderSortHeader('item_name', 'รายการครุภัณฑ์')}
  </DataTableHead>
  <DataTableHead className="w-28 px-2 text-center align-middle font-bold text-muted-foreground" aria-sort={getSortAria('acquired_date')}>
@@ -236,7 +236,7 @@ export function ItemsList({
  </DataTableHead>
 )}
  <DataTableHead className="w-11 px-1" />
- <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3" aria-sort={getSortAria('item_name')}>{renderSortHeader('item_name', 'ชื่อสิ่งของ')}</DataTableHead>
+ <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3 lg:w-auto lg:min-w-0 lg:max-w-none lg:text-left" aria-sort={getSortAria('item_name')}>{renderSortHeader('item_name', 'ชื่อสิ่งของ')}</DataTableHead>
  <DataTableHead className={cn("hidden w-36 px-2.5", isInspectorOpen ? "2xl:table-cell" : "md:table-cell")} aria-sort={getSortAria('category')}>{renderSortHeader('category', 'หมวดหมู่')}</DataTableHead>
  <DataTableHead className="w-20 sm:w-24 px-2 sm:px-2.5 text-right" aria-sort={getSortAria('quantity')}>{renderSortHeader('quantity', 'จำนวน', 'right')}</DataTableHead>
  <DataTableHead className={cn("w-28 xl:w-32 px-2.5", isInspectorOpen ? "hidden xl:table-cell" : "hidden sm:table-cell")}>สถานที่</DataTableHead>
@@ -373,7 +373,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  </DataTableCell>
 
  {/* รายการครุภัณฑ์ (Asset Name) */}
- <DataTableCell className="w-[300px] min-w-[280px] max-w-[320px] px-3 overflow-hidden">
+ <DataTableCell className="w-[300px] min-w-[280px] max-w-[320px] px-3 lg:w-auto lg:min-w-0 lg:max-w-none lg:text-left overflow-hidden">
  <div className="flex items-center gap-2.5 min-w-0 w-full">
  <ItemThumbnail
  imageUrl={item.image_url}
@@ -520,7 +520,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  </DataTableCell>
 
  {/* Primary Item Name & Details Column */}
- <DataTableCell className="w-[300px] min-w-[280px] max-w-[320px] px-3 overflow-hidden">
+ <DataTableCell className="w-[300px] min-w-[280px] max-w-[320px] px-3 lg:w-auto lg:min-w-0 lg:max-w-none lg:text-left overflow-hidden">
  {isCompact ? (
  <div className="flex flex-col justify-center min-w-0 flex-1 w-full overflow-hidden pr-2">
  {/* 1. Item name MUST occupy its own full-width row */}

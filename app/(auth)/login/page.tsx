@@ -1,5 +1,6 @@
 'use client'
 
+import { PageLoading } from '@/components/ui/page-loading'
 import { Suspense, useActionState, useEffect } from 'react'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
@@ -110,7 +111,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading />}>
       <LoginForm />
     </Suspense>
   )

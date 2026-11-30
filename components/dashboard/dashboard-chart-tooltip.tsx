@@ -31,7 +31,7 @@ export function DashboardChartTooltip({
   note,
 }: DashboardChartTooltipProps) {
   return (
-    <div className="flex min-w-40 flex-col gap-1">
+    <div className="dashboard-tooltip-values flex min-w-40 flex-col gap-1">
       {/* Header: Period / Year & Badge */}
       <div className="flex items-center justify-between gap-1.5 border-b border-border/50 pb-1 text-xs font-medium text-muted-foreground">
         <span className="truncate">{title}</span>

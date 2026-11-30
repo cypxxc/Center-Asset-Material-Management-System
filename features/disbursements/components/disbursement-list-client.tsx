@@ -1,11 +1,13 @@
 'use client'
 
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { Tooltip } from '@/components/ui/tooltip'
 import { useState, useTransition, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import {
  Activity,
+ Monitor,
  Boxes,
  Clock,
  FileEdit,
@@ -218,7 +220,7 @@ export function DisbursementListClient({
  </div>
  {activeTab === 'catalog' && (
  <div className="order-2 flex min-w-0 flex-wrap items-center gap-2 sm:ml-auto">
- <div className="inline-flex rounded bg-muted p-0.5" role="group" aria-label="ประเภทสิ่งของ">
+ <div className="inline-flex flex-wrap gap-2" role="group" aria-label="ประเภทสิ่งของ">
  <button
  type="button"
  onClick={() => {
@@ -229,12 +231,13 @@ export function DisbursementListClient({
  }}
  aria-pressed={catalogType === 'asset'}
  className={cn(
-   'inline-flex min-h-9 items-center justify-center rounded px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+   'inline-flex min-h-9 items-center justify-center gap-1.5 rounded border px-3.5 py-1.5 lg:min-h-8 lg:px-2 lg:py-1 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
    catalogType === 'asset'
-     ? 'bg-background text-primary shadow-xs'
-     : 'text-muted-foreground hover:bg-background/50 hover:text-foreground'
+     ? 'border-primary/20 bg-primary/10 text-primary'
+     : 'border-input bg-card text-card-foreground hover:bg-muted'
  )}
  >
+ <Monitor className="size-4 shrink-0" aria-hidden="true" />
  ครุภัณฑ์
  </button>
  <button
@@ -247,12 +250,13 @@ export function DisbursementListClient({
  }}
  aria-pressed={catalogType === 'material'}
  className={cn(
-   'inline-flex min-h-9 items-center justify-center rounded px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+   'inline-flex min-h-9 items-center justify-center gap-1.5 rounded border px-3.5 py-1.5 lg:min-h-8 lg:px-2 lg:py-1 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
    catalogType === 'material'
-     ? 'bg-background text-primary shadow-xs'
-     : 'text-muted-foreground hover:bg-background/50 hover:text-foreground'
+     ? 'border-primary/20 bg-primary/10 text-primary'
+     : 'border-input bg-card text-card-foreground hover:bg-muted'
  )}
  >
+ <Boxes className="size-4 shrink-0" aria-hidden="true" />
  วัสดุ
  </button>
  </div>
@@ -354,7 +358,7 @@ export function DisbursementListClient({
  </div>
 
  {/* ZONE 4: Sticky Footer with Server-Side Pagination Controls */}
- <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
+ <WorkspaceFooter className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
  <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
  <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
  {total > 0
@@ -445,7 +449,7 @@ export function DisbursementListClient({
  ถัดไป
  </Button>
  </nav>
- </footer>
+ </WorkspaceFooter>
  </>
  )}
  {isCreateModalOpen && canCreate && userRole === 'admin' && (

@@ -1,3 +1,4 @@
+import { PageLoading } from '@/components/ui/page-loading'
 import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { getCurrentProfile } from '@/features/auth/queries'
@@ -11,7 +12,7 @@ export const metadata = { title: 'ทะเบียนวัสดุ' }
 type MaterialsPageProps = { searchParams: Promise<ItemListSearchParams> }
 
 export default function MaterialsPage({ searchParams }: MaterialsPageProps) {
-  return <Suspense fallback={<div className="p-4 sm:p-6" role="status" aria-busy="true">กำลังโหลดข้อมูลวัสดุ…</div>}>
+  return <Suspense fallback={<PageLoading />}>
     <MaterialsContent searchParams={searchParams} />
   </Suspense>
 }

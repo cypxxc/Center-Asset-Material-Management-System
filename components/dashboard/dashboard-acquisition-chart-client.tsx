@@ -96,7 +96,7 @@ export function DashboardAcquisitionChartClient({
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex h-full w-full min-w-0 flex-col rounded border border-border bg-card text-card-foreground shadow-2xs lg:row-span-8 lg:grid lg:grid-rows-subgrid">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:px-5 border-b border-border/60 bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:px-5 lg:py-2.5 border-b border-border/60 bg-card">
         <div>
           <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <ChartNoAxesCombined
@@ -107,8 +107,8 @@ export function DashboardAcquisitionChartClient({
           </h2>
         </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-3 px-4 pb-4 pt-3 sm:px-5 lg:row-span-7 lg:grid lg:grid-rows-subgrid">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 px-4 pb-4 pt-3 sm:px-5 lg:gap-2 lg:py-3 lg:row-span-7 lg:grid lg:grid-rows-subgrid">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 lg:pb-2">
           <div className="flex flex-wrap items-center gap-2">
             <ChartSelect
               ariaLabel="เลือกประเภทปี"
@@ -160,12 +160,12 @@ export function DashboardAcquisitionChartClient({
               )}
               <div className="flex flex-wrap items-baseline gap-1.5">
                 {metric === 'count' && series.totals.knownValue > 0 && (
-                  <span className="text-xs text-muted-foreground">
+                  <span className="chart-number text-xs text-muted-foreground">
                     ({number.format(series.totals.knownValue)} บาท)
                   </span>
                 )}
                 {metric === 'value' && series.totals.recordCount > 0 && (
-                  <span className="text-xs text-muted-foreground">
+                  <span className="chart-number text-xs text-muted-foreground">
                     ({number.format(series.totals.recordCount)} รายการ)
                   </span>
                 )}

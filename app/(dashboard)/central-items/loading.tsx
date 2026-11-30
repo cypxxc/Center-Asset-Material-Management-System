@@ -1,1 +1,1 @@
-export { default } from '../items/loading'
+export { PageLoading as default } from '@/components/ui/page-loading'

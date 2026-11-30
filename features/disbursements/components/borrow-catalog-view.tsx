@@ -1,5 +1,6 @@
 'use client'
 
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { Tooltip } from '@/components/ui/tooltip'
 import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { useState, useMemo, useTransition, useRef, useEffect } from 'react'
@@ -667,13 +668,13 @@ export function BorrowCatalogView({
           buttonRef={cartButtonRef}
           count={selectedItemsList.length}
           onClick={() => { setSubmitError(null); setIsModalOpen(true) }}
-          className="h-9 shrink-0"
+          className="h-auto min-h-9 shrink-0 px-3.5 py-1.5 text-xs font-semibold lg:min-h-8 lg:px-2 lg:py-1"
         />,
         cartContainer
       )}
 
       {/* Pagination Footer */}
-      <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
+      <WorkspaceFooter className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <span
             aria-live="polite"
@@ -741,7 +742,7 @@ export function BorrowCatalogView({
             ถัดไป
           </Button>
         </nav>
-      </footer>
+      </WorkspaceFooter>
 
       {/* Both panels share one focus and dismissal scope. */}
       <Dialog.Root open={isModalOpen} onOpenChange={(open) => { if (!isPending) setIsModalOpen(open) }}>

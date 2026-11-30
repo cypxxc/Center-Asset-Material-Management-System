@@ -1,5 +1,6 @@
 'use client'
 
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { Tooltip } from '@/components/ui/tooltip'
 import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import React, { useState } from 'react'
@@ -663,7 +664,7 @@ export default function AuditLogsClient({
  </div>
 
  {/* Pagination Footer */}
- <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
+ <WorkspaceFooter className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
  <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0" aria-live="polite">
  {initialTotalCount > 0
  ? `แสดง ${startItem}–${endItem} จาก ${initialTotalCount.toLocaleString()} รายการ`
@@ -716,7 +717,7 @@ export default function AuditLogsClient({
  ถัดไป
  </Button>
  </nav>
- </footer>
+ </WorkspaceFooter>
  </section>
  </div>
  )

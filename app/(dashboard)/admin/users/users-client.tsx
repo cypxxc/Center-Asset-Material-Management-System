@@ -379,7 +379,7 @@ export default function UsersClient({
  {/* Filter and Search Bar */}
  <div className="flex flex-col gap-3 rounded border border-border bg-card p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between ">
  <form onSubmit={handleSearchSubmit} role="search" className="flex min-w-0 flex-1 items-center gap-2">
- <div className="relative min-w-0 flex-1">
+ <div className="relative min-w-0 flex-1 lg:max-w-64">
  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
  <input
  type="text"
@@ -387,7 +387,7 @@ export default function UsersClient({
  placeholder="ค้นหาชื่อ-นามสกุล หรือ อีเมล..."
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="h-9 w-full rounded border border-border bg-muted pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
+ className="h-9 w-full rounded border border-border bg-muted pl-9 lg:h-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
  />
  </div>
  <Button

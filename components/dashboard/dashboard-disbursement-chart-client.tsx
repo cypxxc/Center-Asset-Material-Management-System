@@ -20,7 +20,7 @@ export function DashboardDisbursementChartClient({ summary }: { summary: Complet
   const series = buildCompletedDisbursementSeries(summary, convention, year)
   const annual = year === null
   return <section aria-labelledby={`${id}-title`} className="w-full min-w-0 rounded border border-border bg-card text-card-foreground shadow-2xs overflow-hidden">
-    <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-3 sm:px-5 border-b border-border/60 bg-card">
+    <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-3 sm:px-5 lg:py-2.5 border-b border-border/60 bg-card">
       <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <ChartNoAxesCombined className="size-4 text-primary" aria-hidden="true" />{disbursementChartTitle}
       </h2>
@@ -30,7 +30,7 @@ export function DashboardDisbursementChartClient({ summary }: { summary: Complet
         <Info className="size-3.5 text-muted-foreground/80" aria-hidden="true" />
       </span></Tooltip>
     </div>
-    <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5">
+    <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5 lg:space-y-2 lg:py-3">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <ChartSelect ariaLabel="เลือกประเภทปีของการยืมและเบิก" name={`${id}-convention`}

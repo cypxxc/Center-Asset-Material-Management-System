@@ -1,5 +1,7 @@
 'use client'
 
+import { LoadingOverlay } from '@/components/ui/loading-overlay'
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { Tooltip } from '@/components/ui/tooltip'
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
@@ -709,14 +711,7 @@ function ItemsExplorerSession({
           </div>
 
           <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
-            {isPending && (
-              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/40 transition-all duration-200">
-                <div className="flex flex-col items-center gap-2 p-4 rounded bg-card shadow-xl border border-border animate-in zoom-in-95 duration-200">
-                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary" />
-                  <span className="text-xs font-bold text-muted-foreground">กำลังดึงข้อมูล...</span>
-                </div>
-              </div>
-            )}
+            {isPending && <LoadingOverlay />}
             {currentItems.length > 0 && currentItems.every(item => selectedItemIds.includes(item.id)) && currentTotal > currentItems.length && (
               <div
                 data-testid="cross-page-selection-banner"
@@ -792,7 +787,7 @@ function ItemsExplorerSession({
             onClearSelection={() => setSelectedItemIds([])}
           />
 
-          <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground z-10 min-w-0">
+          <WorkspaceFooter className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground z-10 min-w-0">
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 min-w-0">
               <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
                 {currentTotal > 0
@@ -891,7 +886,7 @@ function ItemsExplorerSession({
                 </Button>
               </div>
             </div>
-          </footer>
+          </WorkspaceFooter>
         </section>
 
         {/* Adaptive Detail Inspector: Docked split-pane on desktop, slide-over drawer on mobile */}

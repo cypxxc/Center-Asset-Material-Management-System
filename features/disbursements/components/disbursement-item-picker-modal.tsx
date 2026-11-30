@@ -234,7 +234,7 @@ function DisbursementItemPickerModalContent({
  <div className="p-3 sm:p-4 border-b border-border bg-background/50 space-y-2.5">
  <div className="flex flex-col sm:flex-row gap-2">
  {/* Search Input */}
- <div className="relative flex-1">
+ <div className="relative flex-1 lg:max-w-64">
  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
  <input
  ref={searchInputRef}
@@ -243,7 +243,7 @@ function DisbursementItemPickerModalContent({
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder="ค้นหาชื่อวัสดุ, รหัสครุภัณฑ์, Serial Number หรือหมวดหมู่..."
  aria-label="ค้นหาวัสดุหรือครุภัณฑ์"
- className="min-h-10 w-full pl-8 pr-8 rounded border border-input bg-background text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="min-h-10 w-full pl-8 pr-8 lg:h-8 lg:min-h-8 rounded border border-input bg-background text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  {searchTerm && (
  <Button

@@ -99,7 +99,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const showLoading = isLoading || isPending
 
     return (
-      <div className="relative min-w-0 flex-1 max-w-sm group">
+      <div className="relative min-w-0 flex-1 max-w-sm lg:max-w-64 group">
         <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-foreground transition-colors">
           <Search className="h-3.5 w-3.5" />
         </div>
@@ -113,7 +113,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           placeholder={placeholder}
           disabled={disabled}
           className={cn(
-            "h-10 w-full rounded border border-input bg-card pl-9 pr-11 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed",
+            "h-10 w-full rounded lg:h-8 lg:min-h-8 border border-input bg-card pl-9 pr-11 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring transition-colors sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed",
             className
           )}
           {...props}

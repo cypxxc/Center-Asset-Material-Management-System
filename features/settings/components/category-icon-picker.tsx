@@ -131,7 +131,7 @@ export function CategoryIconPicker({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ค้นหาไอคอน (เช่น คอมพิวเตอร์, รถ, โต๊ะ)..."
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-muted/40 border border-input rounded focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground"
+              className="w-full pl-8 pr-2.5 py-1.5 lg:h-8 text-xs bg-muted/40 border border-input rounded focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground"
             />
           </div>
 

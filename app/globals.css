@@ -72,6 +72,7 @@
 }
 
 :root {
+  --workspace-footer-height: 3.75rem;
   color-scheme: only light;
   --ui-font-family: var(--font-charm), Leelawadee UI, Thonburi, system-ui, sans-serif;
   --background: #f5f7fb;
@@ -135,6 +136,14 @@
   }
   html {
     @apply font-sans;
+  }
+  @media (min-width: 64rem) {
+    .dashboard-workspace :is(.tabular-nums, .font-mono, svg text, .chart-number),
+    .dashboard-tooltip-values {
+      --ui-font-family: var(--font-noto-serif-thai), Leelawadee UI, Thonburi, serif;
+      font-family: var(--ui-font-family);
+      font-variant-numeric: tabular-nums;
+    }
   }
   :where(tbody, tfoot, .data-font) {
     --ui-font-family: var(--font-noto-serif-thai), Leelawadee UI, Thonburi, serif;
@@ -217,21 +226,12 @@ thead th {
   font-weight: 400;
 }
 
-.disbursement-table-scroll {
-  scrollbar-width: auto;
-  -ms-overflow-style: auto;
+* {
+  scrollbar-width: none;
 }
 
-.disbursement-table-scroll::-webkit-scrollbar {
-  display: block;
-  width: 10px;
-  height: 10px;
-}
-
-.disbursement-table-scroll::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border: 2px solid var(--card);
-  border-radius: 999px;
+*::-webkit-scrollbar {
+  display: none;
 }
 
 /* Enable Unicode-aware bidirectional text handling for inputs and text fields */
@@ -323,4 +323,22 @@ button:not(:disabled),
 @keyframes tooltip-out {
   from { opacity: 1; transform: translate(0); }
   to { opacity: 0; transform: translate(var(--tooltip-x, 0), var(--tooltip-y, 0)); }
+}
+
+@media (min-width: 48rem) {
+  [data-workspace-shell]:has(> aside[data-collapsed="true"]) {
+    --workspace-footer-height: 6.25rem;
+  }
+
+  [data-workspace-footer],
+  [data-sidebar-footer] {
+    min-height: var(--workspace-footer-height);
+    padding-block: 0.25rem;
+    border-top-color: var(--border);
+  }
+
+  [data-sidebar-footer] {
+    min-height: max(var(--workspace-footer-height), var(--page-footer-height, 0px));
+    justify-content: center;
+  }
 }

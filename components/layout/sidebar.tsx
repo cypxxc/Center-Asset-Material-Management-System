@@ -92,7 +92,7 @@ export function Sidebar({ profile }: SidebarProps) {
   }
 
   return (
-    <aside aria-label="แถบเมนู" className={cn('hidden min-h-0 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex', collapsed ? 'w-[4.5rem]' : 'w-64')}>
+    <aside data-collapsed={collapsed} aria-label="แถบเมนู" className={cn('hidden min-h-0 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex', collapsed ? 'w-[4.5rem]' : 'w-64')}>
       <div className={cn('flex shrink-0 items-center border-b border-sidebar-border px-3', collapsed ? 'flex-col gap-1 py-2' : 'h-14 justify-between gap-2')}>
         <Link href="/dashboard" aria-label="Portal สำนักงานเขตสุขภาพที่ 7" className="flex min-w-0 items-center gap-2.5 rounded">
           <Image src="/images/moph-r7-emblem.webp" alt="" width={34} height={34} className="size-[34px] shrink-0 p-0.5" />
@@ -116,11 +116,11 @@ export function Sidebar({ profile }: SidebarProps) {
           {[inventory, materials, central].map(renderLink)}
           {collapsed || !isAdmin ? renderLink(disbursements) : (
             <div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-stretch rounded text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-within:bg-sidebar-accent has-[a[aria-current=page]]:bg-sidebar-accent has-[a[aria-current=page]]:text-sidebar-accent-foreground [&>a]:text-inherit">
                 {renderLink(disbursements)}
                 <button type="button" aria-label="เมนูย่อยเบิก - จ่าย" aria-expanded={expanded} aria-controls={submenuId}
                   onClick={() => setFolderOpen({ path: pathname, tab, open: !expanded })}
-                  className="grid size-9 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted">
+                  className="grid w-10 shrink-0 place-items-center rounded text-inherit focus-visible:-outline-offset-2">
                   <DropdownChevron />
                 </button>
               </div>
@@ -142,7 +142,7 @@ export function Sidebar({ profile }: SidebarProps) {
         )}
       </nav>
 
-      <div className={cn('flex shrink-0 items-center gap-1 border-t border-sidebar-border p-3', collapsed && 'flex-col')}>
+      <div data-sidebar-footer className={cn('flex shrink-0 items-center gap-1 border-t border-sidebar-border p-3', collapsed && 'flex-col')}>
         {profile && (
           <Tooltip content={displayName}><Link href="/profile" aria-current={pathname === '/profile' ? 'page' : undefined} aria-label={collapsed ? displayName : undefined} className={cn('flex min-w-0 items-center gap-2 rounded p-1.5 hover:bg-muted aria-[current=page]:bg-accent', !collapsed && 'flex-1')}>
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">

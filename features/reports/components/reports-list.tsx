@@ -1,5 +1,6 @@
 'use client'
 
+import { WorkspaceFooter } from '@/components/layout/workspace-footer'
 import { useTransition, useState, useMemo } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { FileText, AlertTriangle, CheckCircle, Filter, Activity, Boxes, MapPin, Tag } from 'lucide-react'
@@ -631,7 +632,7 @@ export function ReportsList({
 
  {/* Pagination Controls */}
  {totalPages > 1 && (
- <div data-footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 px-4 sm:px-6 py-3.5 bg-muted/10 print:hidden">
+ <WorkspaceFooter data-footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 px-4 sm:px-6 py-3.5 bg-muted/10 print:hidden">
  <div className="text-xs text-muted-foreground font-medium">
  แสดงหน้า {currentPage} จากทั้งหมด {totalPages} หน้า (ทั้งหมด {totalCount} รายการ)
  </div>
@@ -657,7 +658,7 @@ export function ReportsList({
  ถัดไป
  </Button>
  </div>
- </div>
+ </WorkspaceFooter>
  )}
  </div>
  </div>
