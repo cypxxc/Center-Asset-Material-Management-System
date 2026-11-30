@@ -30,12 +30,12 @@ export function DisbursementCreateModal({ onClose, onSuccess }: { onClose: () =>
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open && !isSubmitting) onClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
         <Dialog.Content
           aria-describedby={undefined}
           onInteractOutside={(event) => event.preventDefault()}
           onEscapeKeyDown={(event) => { if (isSubmitting) event.preventDefault() }}
-          className={cn('fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl', pickerOpen && 'lg:left-[calc(50%+0.5rem)] lg:w-[calc(50vw-2rem)] lg:max-w-2xl lg:translate-x-0')}
+          className={cn('fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded border border-border bg-card text-card-foreground shadow-2xl', pickerOpen && 'lg:left-[calc(50%+0.5rem)] lg:w-[calc(50vw-2rem)] lg:max-w-2xl lg:translate-x-0')}
         >
           <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3 sm:px-6">
             <Dialog.Title className="text-sm font-semibold">สั่งจ่ายสิ่งของส่วนกลาง</Dialog.Title>

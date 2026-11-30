@@ -134,12 +134,12 @@ function ReturnForm({
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open && !isSubmitting) onClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
         <Dialog.Content
           aria-describedby={undefined}
           onInteractOutside={(event) => event.preventDefault()}
           onEscapeKeyDown={(event) => { if (isSubmitting) event.preventDefault() }}
-          className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
+          className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded border border-border bg-card text-card-foreground shadow-2xl"
         >
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3 sm:px-5">
@@ -156,7 +156,7 @@ function ReturnForm({
           <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 sm:p-5">
               {error && (
-                <div role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
+                <div role="alert" className="rounded border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
                   {error}
                 </div>
               )}
@@ -166,26 +166,26 @@ function ReturnForm({
                 <label className="text-xs font-medium text-foreground">
                   รายการครุภัณฑ์ที่เลือกคืน ({items.length} รายการ)
                 </label>
-                <div className="max-h-48 overflow-y-auto rounded-xl border border-border bg-muted/20 divide-y divide-border">
+                <div className="max-h-48 overflow-y-auto rounded border border-border bg-muted/20 divide-y divide-border">
                   {items.map((item) => {
                     const loc = locationMap[item.item_id]
                     return (
                       <div key={item.line_id} className="p-2.5 flex items-start justify-between gap-2 text-xs">
                         <div className="min-w-0">
                           <p className="font-semibold text-foreground truncate">{item.item_name}</p>
-                          <p className="font-mono text-[11px] text-muted-foreground">{item.asset_no || 'ไม่ระบุเลขครุภัณฑ์'}</p>
+                          <p className="font-mono text-xs text-muted-foreground">{item.asset_no || 'ไม่ระบุเลขครุภัณฑ์'}</p>
                         </div>
                         <div className="text-right shrink-0">
                           {isLoadingLocations ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                               <Loader2 className="size-3 animate-spin" /> ตรวจสอบต้นทาง...
                             </span>
                           ) : loc ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                            <span className="inline-flex items-center gap-1 text-xs text-emerald-600 font-medium">
                               <MapPin className="size-3" /> {loc.name}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-destructive font-medium">
+                            <span className="inline-flex items-center gap-1 text-xs text-destructive font-medium">
                               <AlertTriangle className="size-3" /> ไม่พบต้นทางเดิม
                             </span>
                           )}
@@ -202,31 +202,31 @@ function ReturnForm({
                   สถานที่จัดเก็บหลังรับคืน (ต้นทางเดิมก่อนการยืม)
                 </label>
                 {condition === 'lost' ? (
-                  <div className="rounded-lg border border-input bg-muted/20 p-2.5 text-xs text-muted-foreground">
+                  <div className="rounded border border-input bg-muted/20 p-2.5 text-xs text-muted-foreground">
                     บันทึกสูญหายโดยไม่ส่งคืนไปยังสถานที่จัดเก็บ
                   </div>
                 ) : isLoadingLocations ? (
-                  <div className="flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-muted/20 px-3 text-xs text-muted-foreground">
+                  <div className="flex h-9 w-full items-center gap-2 rounded border border-input bg-muted/20 px-3 text-xs text-muted-foreground">
                     <Loader2 className="size-3.5 animate-spin" />
                     <span>กำลังตรวจสอบสถานที่ต้นทางเดิม...</span>
                   </div>
                 ) : hasMissingOrigin ? (
-                  <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-2.5 text-xs text-destructive flex items-center gap-2">
+                  <div className="rounded border border-destructive/30 bg-destructive/5 p-2.5 text-xs text-destructive flex items-center gap-2">
                     <AlertTriangle className="size-4 shrink-0" />
                     <span>ไม่พบข้อมูลสถานที่ต้นทางเดิมสำหรับบางรายการ กรุณาตรวจสอบข้อมูลก่อนทำรายการ</span>
                   </div>
                 ) : sameLocation ? (
-                  <div className="flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-input bg-muted/20 px-3 text-xs text-foreground">
+                  <div className="flex h-9 w-full items-center justify-between gap-2 rounded border border-input bg-muted/20 px-3 text-xs text-foreground">
                     <div className="flex items-center gap-2 min-w-0">
                       <MapPin className="size-3.5 text-muted-foreground shrink-0" />
                       <span className="truncate font-medium">{sameLocation.name}</span>
                     </div>
-                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground font-medium">
+                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-medium">
                       ต้นทางเดิมทุกรายการ
                     </span>
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-input bg-muted/20 p-2.5 text-xs text-muted-foreground">
+                  <div className="rounded border border-input bg-muted/20 p-2.5 text-xs text-muted-foreground">
                     คืนกลับตามสถานที่ต้นทางเดิมของแต่ละรายการตามที่แสดงด้านบน
                   </div>
                 )}
@@ -244,7 +244,7 @@ function ReturnForm({
                   value={returnDate}
                   onChange={(e) => setReturnDate(e.target.value)}
                   disabled={isSubmitting}
-                  className="h-9 w-full rounded-lg border border-input bg-background px-3 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
+                  className="h-9 w-full rounded border border-input bg-background px-3 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 />
               </div>
 
@@ -260,9 +260,9 @@ function ReturnForm({
                     aria-pressed={condition === 'normal'}
                     disabled={isSubmitting}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
+                      'flex items-center justify-center gap-2 rounded border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'normal'
-                        ? 'border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-semibold'
+                        ? 'border-emerald-600 text-emerald-600 font-semibold'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
@@ -275,9 +275,9 @@ function ReturnForm({
                     aria-pressed={condition === 'damaged'}
                     disabled={isSubmitting}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
+                      'flex items-center justify-center gap-2 rounded border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'damaged'
-                        ? 'border-amber-600 dark:border-amber-500 text-amber-600 dark:text-amber-400 font-semibold'
+                        ? 'border-amber-600 text-amber-600 font-semibold'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
@@ -290,7 +290,7 @@ function ReturnForm({
                     aria-pressed={condition === 'lost'}
                     disabled={isSubmitting}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
+                      'flex items-center justify-center gap-2 rounded border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'lost'
                         ? 'border-destructive text-destructive font-semibold'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
@@ -314,7 +314,7 @@ function ReturnForm({
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="ระบุเหตุผลในการคืนครุภัณฑ์..."
                   disabled={isSubmitting}
-                  className="w-full rounded-lg border border-input bg-background p-2.5 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
+                  className="w-full rounded border border-input bg-background p-2.5 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 />
               </div>
             </div>

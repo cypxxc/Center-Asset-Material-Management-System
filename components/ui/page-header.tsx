@@ -17,19 +17,19 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden",
+        "flex min-h-14 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-4 py-1.5 print:hidden sm:px-6",
         className
       )}
       {...props}
     >
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground leading-snug">
+      <div className="min-w-0">
+        <h1 className="wrap-anywhere text-lg leading-relaxed font-semibold text-foreground">
           {title}
         </h1>
         {subtitle && <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{subtitle}</p>}
       </div>
       {actions && (
-        <div className="flex items-center gap-2 flex-wrap sm:justify-end">
+        <div className="flex flex-wrap items-center gap-2 lg:justify-end">
           {actions}
         </div>
       )}

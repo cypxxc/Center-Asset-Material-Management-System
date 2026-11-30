@@ -1,6 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import { Tooltip } from '@/components/ui/tooltip'
+import { NativeSelect } from '@/components/ui/native-select'
+import React, { useRef, useState } from 'react'
+import { Dialog } from 'radix-ui'
 import { useRouter } from 'next/navigation'
 import {
  Users,
@@ -62,25 +65,70 @@ const ROLE_CONFIG: Record<
 > = {
  admin: {
  label: 'ผู้ดูแลระบบ (Admin)',
- badgeClass: 'bg-blue-50 text-blue-700 border-blue-200 ',
- icon: <ShieldCheck className="w-3.5 h-3.5 mr-1 text-blue-600" />,
+ badgeClass: 'bg-primary/10 text-primary border-primary/25 ',
+ icon: <ShieldCheck className="w-3.5 h-3.5 mr-1 text-primary" />,
  },
  user: {
  label: 'ผู้ใช้งานทั่วไป (User)',
- badgeClass: 'bg-slate-50 text-slate-700 border-slate-200 ',
- icon: <Eye className="w-3.5 h-3.5 mr-1 text-slate-500" />,
+ badgeClass: 'bg-muted text-foreground border-border ',
+ icon: <Eye className="w-3.5 h-3.5 mr-1 text-muted-foreground" />,
  },
 }
 
 const ROLE_FILTER_OPTIONS: FilterOption[] = [
- { value: 'admin', label: 'ผู้ดูแลระบบ (Admin)', icon: <ShieldCheck className="h-3.5 w-3.5 text-blue-500" /> },
- { value: 'user', label: 'ผู้ใช้งานทั่วไป (User)', icon: <Eye className="h-3.5 w-3.5 text-slate-500" /> },
+ { value: 'admin', label: 'ผู้ดูแลระบบ (Admin)', icon: <ShieldCheck className="h-3.5 w-3.5 text-primary" /> },
+ { value: 'user', label: 'ผู้ใช้งานทั่วไป (User)', icon: <Eye className="h-3.5 w-3.5 text-muted-foreground" /> },
 ]
 
 const STATUS_FILTER_OPTIONS: FilterOption[] = [
  { value: 'true', label: 'เปิดใช้งาน (Active)', colorDot: 'bg-emerald-500' },
  { value: 'false', label: 'ปิดการใช้งาน (Inactive)', colorDot: 'bg-rose-500' },
 ]
+
+function UserFormDialog({ title, description, icon: Icon, isPending, onClose, children }: {
+ title: string
+ description?: string | null
+ icon: typeof UserPlus
+ isPending: boolean
+ onClose: () => void
+ children: React.ReactNode
+}) {
+ const opener = useRef<HTMLElement | null>(null)
+
+ return (
+ <Dialog.Root open onOpenChange={(open) => { if (!open && !isPending) onClose() }}>
+ <Dialog.Portal>
+ <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
+ <Dialog.Content
+ onPointerDownOutside={(event) => event.preventDefault()}
+ onEscapeKeyDown={(event) => { if (isPending) event.preventDefault() }}
+ onOpenAutoFocus={() => {
+ opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+ }}
+ onCloseAutoFocus={(event) => {
+ event.preventDefault()
+ opener.current?.focus()
+ }}
+ className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded border bg-card p-4 text-card-foreground shadow-xl sm:p-6"
+ >
+ <div className="flex items-start gap-3 border-b pb-3">
+ <span className="grid size-9 shrink-0 place-items-center rounded bg-accent text-accent-foreground">
+ <Icon className="size-4" aria-hidden="true" />
+ </span>
+ <div className="min-w-0 flex-1">
+ <Dialog.Title className="text-base font-semibold">{title}</Dialog.Title>
+ {description && <Dialog.Description className="text-sm text-muted-foreground">{description}</Dialog.Description>}
+ </div>
+ <Dialog.Close disabled={isPending} aria-label="ปิด" className="grid size-9 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted">
+ <X className="size-4" aria-hidden="true" />
+ </Dialog.Close>
+ </div>
+ {children}
+ </Dialog.Content>
+ </Dialog.Portal>
+ </Dialog.Root>
+ )
+}
 
 export default function UsersClient({
  currentUserId,
@@ -257,13 +305,13 @@ export default function UsersClient({
 
 
  return (
- <PageContainer>
+ <PageContainer header={
  <PageHeader
  title={
- <div className="flex items-center gap-2">
- <Users className="h-6 w-6 text-blue-600" />
+ <span className="flex items-center gap-2">
+ <Users className="size-5 shrink-0 text-primary" aria-hidden="true" />
  <span>จัดการผู้ใช้งานและกำหนดสิทธิ์</span>
- </div>
+ </span>
  }
  actions={
  <Button variant="outline-primary"
@@ -272,35 +320,36 @@ export default function UsersClient({
  setNotice(null)
  setShowCreateModal(true)
  }}
- className="h-9 px-4 text-xs rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
+ className="h-9 px-4 text-xs rounded shadow-sm flex items-center gap-1.5 cursor-pointer"
  >
  <span>เพิ่มผู้ใช้งานใหม่</span>
  </Button>
  }
  />
+ }>
 
  {/* Notice Banner */}
  {notice && (
  <div
  className={cn(
- 'flex items-center justify-between rounded-lg border px-4 py-3 text-xs font-semibold animate-in fade-in duration-200',
+ 'flex items-center justify-between rounded border px-4 py-3 text-xs font-semibold animate-in fade-in duration-200',
  notice.type === 'success'
- ? 'border-emerald-200 bg-emerald-50 text-emerald-700 '
- : 'border-rose-200 bg-rose-50 text-rose-700 '
+ ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-800 '
+ : 'border-rose-500/25 bg-rose-500/10 text-rose-800 '
  )}
  >
  <div className="flex items-center gap-2">
  {notice.type === 'success' ? (
- <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+ <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-800" />
  ) : (
- <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+ <AlertCircle className="h-4 w-4 shrink-0 text-rose-800" />
  )}
  <span>{notice.message}</span>
  </div>
  <button
  type="button"
  onClick={() => setNotice(null)}
- className="text-slate-400 hover:text-slate-600 cursor-pointer"
+ className="text-muted-foreground hover:text-foreground cursor-pointer"
  >
  <X className="h-4 w-4" />
  </button>
@@ -309,35 +358,36 @@ export default function UsersClient({
 
  {/* KPI Cards */}
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
- <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs ">
- <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">ผู้ใช้งานทั้งหมด</p>
- <p className="mt-1 text-xl font-extrabold text-slate-900 ">{totalCount}</p>
+ <div className="rounded border border-border bg-card p-3 shadow-2xs ">
+ <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">ผู้ใช้งานทั้งหมด</p>
+ <p className="mt-1 text-xl font-extrabold text-foreground ">{totalCount}</p>
  </div>
- <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs ">
- <p className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">เปิดใช้งานอยู่</p>
- <p className="mt-1 text-xl font-extrabold text-emerald-700 ">{activeCount}</p>
+ <div className="rounded border border-border bg-card p-3 shadow-2xs ">
+ <p className="text-xs font-bold text-emerald-800 uppercase tracking-wider">เปิดใช้งานอยู่</p>
+ <p className="mt-1 text-xl font-extrabold text-emerald-800 ">{activeCount}</p>
  </div>
- <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs ">
- <p className="text-[11px] font-bold text-blue-600 uppercase tracking-wider">ผู้ดูแล (Admin)</p>
- <p className="mt-1 text-xl font-extrabold text-blue-700 ">{adminCount}</p>
+ <div className="rounded border border-border bg-card p-3 shadow-2xs ">
+ <p className="text-xs font-bold text-primary uppercase tracking-wider">ผู้ดูแล (Admin)</p>
+ <p className="mt-1 text-xl font-extrabold text-primary ">{adminCount}</p>
  </div>
- <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs ">
- <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">ผู้ใช้งานทั่วไป (User)</p>
- <p className="mt-1 text-xl font-extrabold text-slate-700 ">{userCount}</p>
+ <div className="rounded border border-border bg-card p-3 shadow-2xs ">
+ <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">ผู้ใช้งานทั่วไป (User)</p>
+ <p className="mt-1 text-xl font-extrabold text-foreground ">{userCount}</p>
  </div>
  </div>
 
  {/* Filter and Search Bar */}
- <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between ">
- <form onSubmit={handleSearchSubmit} className="flex flex-1 items-center gap-2">
- <div className="relative flex-1">
- <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+ <div className="flex flex-col gap-3 rounded border border-border bg-card p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between ">
+ <form onSubmit={handleSearchSubmit} role="search" className="flex min-w-0 flex-1 items-center gap-2">
+ <div className="relative min-w-0 flex-1">
+ <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
  <input
  type="text"
+ aria-label="ค้นหาชื่อ นามสกุล หรืออีเมลผู้ใช้งาน"
  placeholder="ค้นหาชื่อ-นามสกุล หรือ อีเมล..."
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none "
+ className="h-9 w-full rounded border border-border bg-muted pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
  />
  </div>
  <Button
@@ -398,7 +448,9 @@ export default function UsersClient({
  </div>
 
  {/* Users Table */}
- <DataTable>
+ <div role="region" aria-label="ตารางบัญชีผู้ใช้งาน" tabIndex={0} className="min-w-0 overflow-x-auto rounded border border-border bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+ <DataTable wrapperClassName="overflow-visible rounded-none border-0" responsive={false} className="min-w-[48rem] [&_td]:py-2 [&_th]:py-2.5">
+ <caption className="sr-only">บัญชีผู้ใช้งาน</caption>
  <DataTableHeader>
  <tr>
  <DataTableHead>ผู้ใช้งาน (User)</DataTableHead>
@@ -422,7 +474,7 @@ export default function UsersClient({
  {/* User Name & Avatar */}
  <DataTableCell>
  <div className="flex items-center gap-3">
- <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700 text-xs shadow-2xs ">
+ <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary text-xs shadow-2xs ">
  {initial}
  </div>
  <div>
@@ -431,19 +483,19 @@ export default function UsersClient({
  {user.full_name || '(ไม่ระบุชื่อ)'}
  </span>
  {isSelf && (
- <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[9px] font-extrabold text-blue-700 ">
+ <span className="rounded bg-info-surface px-2 py-0.5 text-xs font-medium text-info-ink">
  บัญชีคุณ
  </span>
  )}
  </div>
- <p className="text-[10px] font-mono text-muted-foreground mt-0.5">{user.id.slice(0, 8)}...</p>
+ <p className="text-xs font-mono text-muted-foreground mt-0.5">{user.id.slice(0, 8)}...</p>
  </div>
  </div>
  </DataTableCell>
 
  {/* Email */}
  <DataTableCell>
- <span className="font-mono text-muted-foreground text-[11px]">
+ <span className="font-mono text-muted-foreground text-xs">
  {user.email || 'ยังไม่มีอีเมล'}
  </span>
  </DataTableCell>
@@ -453,7 +505,7 @@ export default function UsersClient({
  {isSelf ? (
  <span
  className={cn(
- 'inline-flex items-center rounded-md border px-2.5 py-1 text-[11px] font-bold',
+ 'inline-flex items-center rounded border px-2.5 py-1 text-xs font-bold',
  roleInfo.badgeClass
  )}
  >
@@ -461,7 +513,8 @@ export default function UsersClient({
  {roleInfo.label}
  </span>
  ) : (
- <select
+ <NativeSelect
+ aria-label={`บทบาทของ ${user.full_name || user.email || user.id}`}
  value={user.role}
  disabled={isPending}
  onChange={(e) => {
@@ -474,18 +527,18 @@ export default function UsersClient({
  })
  }
  }}
- className="h-8 rounded-lg border border-input bg-card px-2 text-xs font-semibold text-foreground focus:border-ring focus:outline-none cursor-pointer"
+ className="h-8 rounded border border-input bg-card px-2 text-xs font-semibold text-foreground focus:border-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
  >
  <option value="admin">ผู้ดูแลระบบ (Admin)</option>
  <option value="user">ผู้ใช้งานทั่วไป (User)</option>
- </select>
+ </NativeSelect>
  )}
  </DataTableCell>
 
  {/* Active Status */}
  <DataTableCell className="text-center">
  {isSelf ? (
- <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+ <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800">
  <UserCheck className="h-3.5 w-3.5" />
  <span>เปิดใช้งาน</span>
  </span>
@@ -500,9 +553,9 @@ export default function UsersClient({
  })
  }}
  className={cn(
- 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold transition-all cursor-pointer',
+ 'inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-bold transition-all cursor-pointer',
  user.is_active
- ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 '
+ ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 '
  : 'border-border bg-muted text-muted-foreground hover:bg-muted/80'
  )}
  >
@@ -522,57 +575,57 @@ export default function UsersClient({
  </DataTableCell>
 
  {/* Created Date */}
- <DataTableCell className="text-muted-foreground text-[11px]">
+ <DataTableCell className="text-muted-foreground text-xs">
  {formatDate(user.created_at) || '-'}
  </DataTableCell>
 
  {/* Action buttons */}
  <DataTableCell isActions>
  <div className="flex items-center justify-end gap-1">
- <Button
+ <Tooltip content="รีเซ็ตรหัสผ่าน"><Button
  type="button"
  variant="ghost"
  size="icon"
- title="รีเซ็ตรหัสผ่าน"
+ aria-label={`รีเซ็ตรหัสผ่าน ${user.full_name}`}
  onClick={() => {
  setNotice(null)
  setResetTargetUser(user)
  setNewPasswordInput('')
  }}
- className="h-7 w-7 text-muted-foreground hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
+ className="size-8 text-foreground hover:text-primary hover:bg-primary/10 cursor-pointer"
  >
  <KeyRound className="h-3.5 w-3.5" />
- </Button>
+ </Button></Tooltip>
 
- <Button
+ <Tooltip content="แก้ไขอีเมล"><Button
  type="button"
  variant="ghost"
  size="icon"
- title="แก้ไขอีเมล"
+ aria-label={`แก้ไขอีเมล ${user.full_name}`}
  onClick={() => {
  setNotice(null)
  setEmailTargetUser(user)
  setNewEmailInput(user.email || '')
  }}
- className="h-7 w-7 text-muted-foreground hover:text-amber-600 hover:bg-amber-50 cursor-pointer"
+ className="size-8 text-foreground hover:text-primary hover:bg-primary/10 cursor-pointer"
  >
  <Mail className="h-3.5 w-3.5" />
- </Button>
+ </Button></Tooltip>
 
  {!isSelf && (
- <Button
+ <Tooltip content="ลบบัญชีผู้ใช้"><Button
  type="button"
  variant="destructive"
  size="icon"
- title="ลบบัญชีผู้ใช้"
+ aria-label={`ลบบัญชีผู้ใช้ ${user.full_name}`}
  onClick={() => {
  setNotice(null)
  setDeleteTargetUser(user)
  }}
- className="h-7 w-7 cursor-pointer"
+ className="size-8 cursor-pointer"
  >
  <Trash2 className="h-3.5 w-3.5" />
- </Button>
+ </Button></Tooltip>
  )}
  </div>
  </DataTableCell>
@@ -591,57 +644,43 @@ export default function UsersClient({
  )}
  </DataTableBody>
  </DataTable>
+ </div>
 
  {/* Modal: Create User */}
  {showCreateModal && (
- <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
- <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl animate-in zoom-in-95 duration-150">
- <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
- <div className="flex items-center gap-2">
- <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 ">
- <UserPlus className="h-4 w-4" />
- </div>
- <h3 className="text-sm font-bold text-slate-900 ">สร้างบัญชีผู้ใช้งานใหม่</h3>
- </div>
- <button
- type="button"
- onClick={() => setShowCreateModal(false)}
- className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
- >
- <X className="h-4 w-4" />
- </button>
- </div>
-
+ <UserFormDialog title="สร้างบัญชีผู้ใช้งานใหม่" icon={UserPlus} isPending={isPending} onClose={() => setShowCreateModal(false)}>
  <form onSubmit={handleCreateUser} className="mt-4 space-y-3.5">
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="create-name" className="block text-xs font-bold text-foreground mb-1">
  ชื่อ-นามสกุล <span className="text-rose-500">*</span>
  </label>
  <input
  type="text"
  required
  placeholder="เช่น สมชาย ใจดี"
+ id="create-name"
  value={createForm.full_name}
  onChange={(e) => setCreateForm({ ...createForm, full_name: e.target.value })}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none "
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
  />
  </div>
 
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="create-email" className="block text-xs font-bold text-foreground mb-1">
  อีเมล (Email)
  </label>
  <input
  type="email"
  placeholder="user@example.com (เว้นว่างได้ เพิ่มภายหลัง)"
+ id="create-email"
  value={createForm.email}
  onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none font-mono"
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
  />
  </div>
 
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="create-password" className="block text-xs font-bold text-foreground mb-1">
  รหัสผ่านเริ่มต้น <span className="text-rose-500">*</span>
  </label>
  <input
@@ -649,24 +688,26 @@ export default function UsersClient({
  required
  minLength={6}
  placeholder="ความยาวอย่างน้อย 6 ตัวอักษร"
+ id="create-password"
  value={createForm.password}
  onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none "
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
  />
  </div>
 
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="create-role" className="block text-xs font-bold text-foreground mb-1">
  บทบาทหน้าที่ (Role)
  </label>
- <select
+ <NativeSelect
+ id="create-role"
  value={createForm.role}
  onChange={(e) => setCreateForm({ ...createForm, role: e.target.value as 'admin' | 'user' })}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:outline-none cursor-pointer"
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm font-semibold text-foreground focus:border-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
  >
  <option value="user">ผู้ใช้งานทั่วไป (User) — ดูข้อมูลและรายงานเท่านั้น</option>
  <option value="admin">ผู้ดูแลระบบ (Admin) — สิทธิ์เต็มทุกส่วน</option>
- </select>
+ </NativeSelect>
  </div>
 
  <div className="flex items-center gap-2 pt-1">
@@ -675,14 +716,14 @@ export default function UsersClient({
  id="create_is_active"
  checked={createForm.is_active}
  onChange={(e) => setCreateForm({ ...createForm, is_active: e.target.checked })}
- className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+ className="h-4 w-4 rounded border-border text-primary focus:ring-ring cursor-pointer"
  />
- <label htmlFor="create_is_active" className="text-xs font-semibold text-slate-700 cursor-pointer">
+ <label htmlFor="create_is_active" className="text-xs font-semibold text-foreground cursor-pointer">
  เปิดใช้งานบัญชีทันที (Active)
  </label>
  </div>
 
- <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 ">
+ <div className="flex items-center justify-end gap-2 pt-3 border-t border-border ">
  <Button
  type="button"
  variant="outline"
@@ -704,36 +745,15 @@ export default function UsersClient({
  </Button>
  </div>
  </form>
- </div>
- </div>
+ </UserFormDialog>
  )}
 
  {/* Modal: Reset Password */}
  {resetTargetUser && (
- <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
- <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl animate-in zoom-in-95 duration-150">
- <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
- <div className="flex items-center gap-2">
- <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 ">
- <KeyRound className="h-4 w-4" />
- </div>
- <div>
- <h3 className="text-sm font-bold text-slate-900 ">รีเซ็ตรหัสผ่านผู้ใช้งาน</h3>
- <p className="text-[11px] text-slate-500">{resetTargetUser.full_name || resetTargetUser.email}</p>
- </div>
- </div>
- <button
- type="button"
- onClick={() => setResetTargetUser(null)}
- className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
- >
- <X className="h-4 w-4" />
- </button>
- </div>
-
+ <UserFormDialog title="รีเซ็ตรหัสผ่านผู้ใช้งาน" icon={KeyRound} isPending={isPending} onClose={() => setResetTargetUser(null)} description={resetTargetUser.full_name || resetTargetUser.email}>
  <form onSubmit={handleResetPassword} className="mt-4 space-y-3.5">
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="reset-password" className="block text-xs font-bold text-foreground mb-1">
  รหัสผ่านใหม่ <span className="text-rose-500">*</span>
  </label>
  <input
@@ -741,13 +761,14 @@ export default function UsersClient({
  required
  minLength={6}
  placeholder="ความยาวอย่างน้อย 6 ตัวอักษร"
+ id="reset-password"
  value={newPasswordInput}
  onChange={(e) => setNewPasswordInput(e.target.value)}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none "
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring "
  />
  </div>
 
- <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 ">
+ <div className="flex items-center justify-end gap-2 pt-3 border-t border-border ">
  <Button
  type="button"
  variant="outline"
@@ -769,49 +790,29 @@ export default function UsersClient({
  </Button>
  </div>
  </form>
- </div>
- </div>
+ </UserFormDialog>
  )}
 
  {/* Modal: Update Email */}
  {emailTargetUser && (
- <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
- <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl animate-in zoom-in-95 duration-150">
- <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
- <div className="flex items-center gap-2">
- <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ">
- <Mail className="h-4 w-4" />
- </div>
- <div>
- <h3 className="text-sm font-bold text-slate-900 ">แก้ไขอีเมลผู้ใช้งาน</h3>
- <p className="text-[11px] text-slate-500">{emailTargetUser.full_name}</p>
- </div>
- </div>
- <button
- type="button"
- onClick={() => setEmailTargetUser(null)}
- className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
- >
- <X className="h-4 w-4" />
- </button>
- </div>
-
+ <UserFormDialog title="แก้ไขอีเมลผู้ใช้งาน" icon={Mail} isPending={isPending} onClose={() => setEmailTargetUser(null)} description={emailTargetUser.full_name}>
  <form onSubmit={handleUpdateEmail} className="mt-4 space-y-3.5">
  <div>
- <label className="block text-xs font-bold text-slate-700 mb-1">
+ <label htmlFor="updated-email" className="block text-xs font-bold text-foreground mb-1">
  อีเมลใหม่ (New Email Address) <span className="text-rose-500">*</span>
  </label>
  <input
  type="email"
  required
  placeholder="user@example.com"
+ id="updated-email"
  value={newEmailInput}
  onChange={(e) => setNewEmailInput(e.target.value)}
- className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none font-mono"
+ className="h-10 w-full rounded border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:border-ring focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono"
  />
  </div>
 
- <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 ">
+ <div className="flex items-center justify-end gap-2 pt-3 border-t border-border ">
  <Button
  type="button"
  variant="outline"
@@ -833,8 +834,7 @@ export default function UsersClient({
  </Button>
  </div>
  </form>
- </div>
- </div>
+ </UserFormDialog>
  )}
 
  {/* Confirm Dialog: Role / Status Change */}

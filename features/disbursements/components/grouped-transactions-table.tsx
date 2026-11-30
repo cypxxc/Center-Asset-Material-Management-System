@@ -1,7 +1,8 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { formatDate } from '@/lib/date'
 import { DataTable, DataTableHeader, DataTableHead, DataTableBody, DataTableRow, DataTableCell } from '@/components/ui/data-table'
 import { cn } from '@/lib/utils'
@@ -70,16 +71,16 @@ export function GroupedTransactionsTable({
 
   const isScrollable = Boolean(maxRows && documents.length > maxRows)
 
-  return <DataTable
-    ref={tableRef}
-    wrapperStyle={isScrollable && maxHeightStyle ? { maxHeight: `${maxHeightStyle}px` } : undefined}
-    wrapperClassName={cn(
-      "disbursement-table-scroll max-w-full overflow-x-auto",
+  return <div role="group" aria-label="ตารางเอกสารเบิกและยืม" tabIndex={0}
+    style={isScrollable && maxHeightStyle ? { maxHeight: `${maxHeightStyle}px` } : undefined}
+    className={cn(
+      "disbursement-table-scroll max-w-full overflow-x-auto bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
       wrapperClassName ?? "min-w-0 rounded-none border-0 bg-transparent shadow-none",
       isScrollable && "overflow-y-auto max-h-[350px]"
     )}
-    className="min-w-[840px] table-fixed text-xs text-card-foreground"
   >
+  <DataTable ref={tableRef} responsive={false} wrapperClassName="overflow-visible rounded-none border-0 bg-transparent" className="min-w-[840px] table-fixed text-xs text-card-foreground">
+    <caption className="sr-only">เอกสารเบิกและยืม</caption>
     <colgroup>
       <col className="w-10" />
       <col className="w-[18%]" />
@@ -89,7 +90,7 @@ export function GroupedTransactionsTable({
       <col className="w-[11%]" />
       <col className="w-[22%]" />
     </colgroup>
-    <DataTableHeader className="border-border/80 bg-muted/75 backdrop-blur-xs [&>tr>th]:px-3 [&>tr>th:first-child]:px-2"><tr>
+    <DataTableHeader className="border-border/80 bg-muted [&>tr>th]:px-3 [&>tr>th:first-child]:px-2"><tr>
       <DataTableHead><span className="sr-only">ขยายรายการ</span></DataTableHead>
       <DataTableHead className="text-left">ชื่อผู้ขอ</DataTableHead>
       <DataTableHead className="text-left">วัตถุประสงค์</DataTableHead>
@@ -127,9 +128,9 @@ export function GroupedTransactionsTable({
             toggleDetails(doc.id)
           }}
         >
-          <DataTableCell className="w-10"><button id={`expand-${doc.id}`} type="button" aria-label={`${open ? 'ย่อ' : 'ขยาย'}รายการ ${reference}`} aria-expanded={open} aria-controls={`transaction-${doc.id}`} className={cn('flex size-8 items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', open && 'border-primary/30 bg-primary/10 text-primary')} onClick={() => toggleDetails(doc.id)}><ChevronRight aria-hidden="true" className={cn('size-4 transition-transform', open && 'rotate-90')} /></button></DataTableCell>
-          <DataTableCell className="whitespace-normal"><div className="flex items-center gap-2 text-foreground min-w-0"><DisbursementTypeBadge type={doc.transaction_type} label={typeLabel} /><span className="min-w-0 truncate font-medium" title={requesterName}>{requesterName}</span></div></DataTableCell>
-          <DataTableCell className="text-left"><span className="block truncate text-muted-foreground" title={doc.purpose || '—'}>{doc.purpose || '—'}</span></DataTableCell>
+          <DataTableCell className="w-10"><button id={`expand-${doc.id}`} type="button" aria-label={`${open ? 'ย่อ' : 'ขยาย'}รายการ ${reference}`} aria-expanded={open} aria-controls={`transaction-${doc.id}`} className={cn('flex size-8 items-center justify-center rounded border border-transparent text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', open && 'border-primary/30 bg-primary/10 text-primary')} onClick={() => toggleDetails(doc.id)}><DropdownChevron /></button></DataTableCell>
+          <DataTableCell className="whitespace-normal"><div className="flex items-center gap-2 text-foreground min-w-0"><DisbursementTypeBadge type={doc.transaction_type} label={typeLabel} /><Tooltip content={requesterName}><span className="min-w-0 truncate font-medium" tabIndex={0}>{requesterName}</span></Tooltip></div></DataTableCell>
+          <DataTableCell className="text-left"><Tooltip content={doc.purpose || '—'}><span className="block truncate text-muted-foreground" tabIndex={0}>{doc.purpose || '—'}</span></Tooltip></DataTableCell>
           <DataTableCell className="text-center tabular-nums">{doc.requested_items?.length || 0} รายการ</DataTableCell>
           <DataTableCell className="tabular-nums text-xs"><div className="space-y-1">{doc.transaction_type === 'asset_borrow' ? <><div>ยืม {formatDate(doc.confirmed_at || doc.created_at)}</div><div className="text-muted-foreground">คืน {doc.due_date ? formatDate(doc.due_date) : 'ไม่ระบุ'}</div></> : formatDate(doc.confirmed_at || doc.created_at)}</div></DataTableCell>
           <DataTableCell className="text-center"><DisbursementStatusBadge status={doc.status} className="gap-1 px-2 text-[10.5px] leading-tight" /></DataTableCell>
@@ -145,4 +146,5 @@ export function GroupedTransactionsTable({
       </Fragment>
     })}</DataTableBody>
   </DataTable>
+  </div>
 }

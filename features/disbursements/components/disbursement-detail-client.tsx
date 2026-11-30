@@ -1,5 +1,7 @@
 'use client'
 
+import { NativeSelect } from '@/components/ui/native-select'
+import { PageContainer } from '@/components/ui/page-container'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -314,8 +316,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  }
 
  return (
- <div className="space-y-6">
- {/* Top Navigation & Status Bar */}
+ <PageContainer contentClassName="max-w-5xl mx-auto" header={
  <PageHeader
  title={
  <span className="flex items-center gap-2">
@@ -328,7 +329,6 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <span>{doc.document_no || 'เอกสารฉบับร่าง (ยังไม่ยืนยัน)'}</span>
  </span>
  }
- subtitle={`สร้างเมื่อ ${formatDate(doc.created_at)}`}
  actions={
  <div className="flex items-center gap-2 flex-wrap">
  {/* Print Button (Available for confirmed/terminal docs) */}
@@ -425,6 +425,9 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  </div>
  }
  />
+ }>
+ <div className="space-y-6">
+ <p className="text-sm text-muted-foreground">สร้างเมื่อ {formatDate(doc.created_at)}</p>
 
  {canConfirm && needsDueDate && <div className="p-4 rounded border border-amber-300 bg-amber-50 text-sm text-foreground">
  <p>กำหนดส่งคืนเดิมพ้นกำหนดแล้ว กรุณาระบุวันใหม่และกดอนุมัติเพื่อยืนยัน</p>
@@ -433,21 +436,21 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  </div>}
 
  {errorMsg && (
- <div className="p-3 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-xs flex items-center gap-2">
+ <div className="p-3 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs flex items-center gap-2">
  <AlertTriangle className="h-4 w-4 shrink-0" />
  <span>{errorMsg}</span>
  </div>
  )}
 
  {successMsg && (
- <div className="p-3 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs flex items-center gap-2">
+ <div className="p-3 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs flex items-center gap-2">
  <CheckCircle2 className="h-4 w-4 shrink-0" />
  <span>{successMsg}</span>
  </div>
  )}
 
  {isPendingApproval && (
- <div className="p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 flex items-start gap-3">
+ <div className="p-4 rounded border border-amber-300 bg-amber-50 text-amber-900 flex items-start gap-3">
  <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
  <div className="text-xs space-y-1">
  <p className="font-bold text-sm">{isBorrow ? 'คำขอยืมวัสดุกองกลาง' : 'คำขอเบิกวัสดุกองกลาง'} (รอการอนุมัติ)</p>
@@ -460,7 +463,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  )}
 
  {doc.status === 'rejected' && (
- <div className="p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 flex items-start gap-3">
+ <div className="p-4 rounded border border-rose-300 bg-rose-50 text-rose-900 flex items-start gap-3">
  <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
  <div className="text-xs space-y-1">
  <p className="font-bold text-sm">คำขอนี้ไม่ได้รับการอนุมัติ</p>
@@ -472,7 +475,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <DisbursementTracking doc={doc} canManage={canMutate} slaHours={materialApprovalSlaHours} />
 
  {/* Metadata Overview Card */}
- <div className="rounded-lg border border-border bg-card p-4 shadow-xs space-y-3">
+ <div className="rounded border border-border bg-card p-4 shadow-xs space-y-3">
  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
  <div className="flex items-center gap-2">
  <DisbursementTypeBadge type={doc.transaction_type} />
@@ -489,13 +492,13 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <div className="flex items-start gap-2">
  <User className="h-3.5 w-3.5 text-muted-foreground mt-0.5" />
  <div>
- <span className="text-muted-foreground block text-[11px]">ผู้รับวัสดุ / ผู้ยืม</span>
+ <span className="text-muted-foreground block text-xs">ผู้รับวัสดุ / ผู้ยืม</span>
  <span className="font-medium text-foreground">{doc.recipient_name}</span>
  </div>
  </div>
 
  <div>
- <span className="text-muted-foreground block text-[11px]">กลุ่มงาน</span>
+ <span className="text-muted-foreground block text-xs">กลุ่มงาน</span>
  <span className="font-medium text-foreground">{doc.department_name || '—'}</span>
  </div>
 
@@ -503,14 +506,14 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <div className="flex items-start gap-2">
  <Calendar className="h-3.5 w-3.5 text-muted-foreground mt-0.5" />
  <div>
- <span className="text-muted-foreground block text-[11px]">กำหนดส่งคืน</span>
+ <span className="text-muted-foreground block text-xs">กำหนดส่งคืน</span>
  <span className="font-medium text-foreground">{formatDate(doc.due_date)}</span>
  </div>
  </div>
  )}
 
  <div className="sm:col-span-2 md:col-span-3">
- <span className="text-muted-foreground block text-[11px]">วัตถุประสงค์การใช้งาน</span>
+ <span className="text-muted-foreground block text-xs">วัตถุประสงค์การใช้งาน</span>
  <span className="text-foreground">{doc.purpose}</span>
  </div>
 
@@ -519,7 +522,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <span className="font-semibold block mb-0.5">{doc.status === 'rejected' ? 'เหตุผลที่ไม่อนุมัติ:' : 'เหตุผลการคืนสภาพ (Reversed):'}</span>
  <span>{doc.reversal_reason}</span>
  {doc.reversed_at && (
- <span className="block text-[11px] text-muted-foreground mt-1">
+ <span className="block text-xs text-muted-foreground mt-1">
  ดำเนินการเมื่อ {formatDate(doc.reversed_at)}
  </span>
  )}
@@ -529,52 +532,52 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  </div>
 
  {/* Items Table Card */}
- <div className="rounded-lg border border-border bg-card shadow-xs overflow-hidden">
+ <div className="rounded border border-border bg-card shadow-xs overflow-hidden">
  <div className="p-3 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
  <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider">
  รายการวัสดุ-ครุภัณฑ์ ({doc.items.length} รายการ)
  </h2>
  <div className="flex items-center gap-2 text-xs flex-wrap">
- <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-mono">
+ <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">
  ทั้งหมด {doc.items.length}
  </span>
  {doc.items.some(i => i.status === 'issued' || i.status === 'returned' || i.status === 'partially_returned') && (
- <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 font-mono">
+ <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-mono">
  อนุมัติแล้ว {doc.items.filter(i => i.status === 'issued' || i.status === 'returned' || i.status === 'partially_returned').length}
  </span>
  )}
  {doc.items.some(i => i.status === 'reversed') && (
- <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 font-mono">
+ <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-mono">
  ปฏิเสธ {doc.items.filter(i => i.status === 'reversed').length}
  </span>
  )}
  {doc.items.some(i => i.status === 'pending') && (
- <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 font-mono">
+ <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">
  รออนุมัติ {doc.items.filter(i => i.status === 'pending').length}
  </span>
  )}
  {isBorrow && (
- <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 font-mono">
+ <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-mono">
  ค้างคืน {outstandingBorrowCount}
  </span>
  )}
  </div>
  </div>
 
- <div className="overflow-x-auto">
- <table className="table-data-uniform w-full text-left text-xs">
+ <div role="region" tabIndex={0} aria-label="รายการวัสดุและครุภัณฑ์ในเอกสาร" className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring overflow-x-auto">
+ <table aria-label="รายการวัสดุและครุภัณฑ์ในเอกสาร" className="table-data-uniform w-full min-w-[42rem] text-left text-xs">
  <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold">
  <tr>
- <th className="py-2 px-3 text-center w-10">ลำดับ</th>
- <th className="py-2 px-3">รายการวัสดุ / เลขทะเบียน</th>
- <th className="py-2 px-3">หมวดหมู่</th>
- <th className="py-2 px-3 text-center">สถานะรายการ</th>
- <th className="py-2 px-3 text-right">จำนวนขอเบิก</th>
- <th className="py-2 px-3 text-right">จำนวนจ่ายจริง</th>
- {(isBorrow || doc.transaction_type === 'material_issue') && <th className="py-2 px-3 text-center">คืนแล้ว</th>}
- <th className="py-2 px-3 text-right">ราคา/หน่วย</th>
- {canReturn && <th className="py-2 px-3 text-right">คืน</th>}
- {canMutate && doc.transaction_type === 'material_issue' && ['confirmed','partially_returned'].includes(doc.status) && <th className="py-2 px-3 text-right">รับคืนวัสดุ</th>}
+ <th scope="col" className="py-2 px-3 text-center w-10">ลำดับ</th>
+ <th scope="col" className="py-2 px-3">รายการวัสดุ / เลขทะเบียน</th>
+ <th scope="col" className="py-2 px-3">หมวดหมู่</th>
+ <th scope="col" className="py-2 px-3 text-center">สถานะรายการ</th>
+ <th scope="col" className="py-2 px-3 text-right">จำนวนขอเบิก</th>
+ <th scope="col" className="py-2 px-3 text-right">จำนวนจ่ายจริง</th>
+ {(isBorrow || doc.transaction_type === 'material_issue') && <th scope="col" className="py-2 px-3 text-center">คืนแล้ว</th>}
+ <th scope="col" className="py-2 px-3 text-right">ราคา/หน่วย</th>
+ {canReturn && <th scope="col" className="py-2 px-3 text-right">คืน</th>}
+ {canMutate && doc.transaction_type === 'material_issue' && ['confirmed','partially_returned'].includes(doc.status) && <th scope="col" className="py-2 px-3 text-right">รับคืนวัสดุ</th>}
  {canMutate && isPendingApproval && <th scope="col" className="py-2 px-3 text-right">จัดการ</th>}
  </tr>
  </thead>
@@ -591,7 +594,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <td className="py-2 px-3">
  <span className="font-medium text-foreground block">{itemName}</span>
  {assetNo && (
- <span className="text-[11px] font-mono text-muted-foreground">
+ <span className="text-xs font-mono text-muted-foreground">
  {assetNo} {item.serial_no_snapshot ? `(${item.serial_no_snapshot})` : ''}
  </span>
  )}
@@ -661,12 +664,12 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  variant="outline"
  disabled={isLoading}
  onClick={() => handleReturnLine(item)}
- className="gap-1 text-[11px]"
+ className="gap-1 text-xs"
  >
  <span>คืน ({unreturned})</span>
  </Button>
  ) : (
- <span className="text-emerald-600 text-[11px] font-medium">คืนครบแล้ว</span>
+ <span className="text-emerald-600 text-xs font-medium">คืนครบแล้ว</span>
  )}
  </td>
  )}
@@ -694,7 +697,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  {/* Return Item Modal */}
  {canMutate && returnModalOpen && activeReturnLine && (
  <div
- className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-200"
+ className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-in fade-in duration-200"
  onClick={() => setReturnModalOpen(false)}
  >
  <form
@@ -703,13 +706,13 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  aria-labelledby="return-modal-title"
  onSubmit={handleReturnSubmit}
  onClick={(e) => e.stopPropagation()}
- className="bg-card text-card-foreground border border-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200 text-xs"
+ className="bg-card text-card-foreground border border-border rounded max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200 text-xs"
  >
  <h3 id="return-modal-title" className="text-sm font-bold flex items-center gap-2 text-foreground">
  <RotateCcw className="h-4 w-4 text-primary" />
  <span>บันทึกรับคืนครุภัณฑ์</span>
  </h3>
- <p className="text-muted-foreground text-[11px]">
+ <p className="text-muted-foreground text-xs">
  รายการ: <strong className="text-foreground">{activeReturnLine.item_name_snapshot}</strong>
  </p>
 
@@ -725,7 +728,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  value={returnQty}
  onChange={(e) => setReturnQty(Number(e.target.value))}
  required
- className="w-full px-2.5 py-1.5 rounded-md border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-full px-2.5 py-1.5 rounded border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  </div>
 
@@ -733,16 +736,16 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  <label htmlFor="return-condition-select" className="block font-medium mb-1 text-foreground">
  สภาพครุภัณฑ์
  </label>
- <select
+ <NativeSelect
  id="return-condition-select"
  value={returnCondition}
  onChange={(e) => setReturnCondition(e.target.value as ItemCondition)}
- className="w-full px-2.5 py-1.5 rounded-md border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-full px-2.5 py-1.5 rounded border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  >
  <option value="normal">ปกติ / พร้อมใช้งาน</option>
  <option value="damaged">ชำรุด / ต้องส่งซ่อม</option>
  <option value="lost">สูญหาย</option>
- </select>
+ </NativeSelect>
  </div>
 
  <div>
@@ -755,7 +758,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  value={returnNote}
  onChange={(e) => setReturnNote(e.target.value)}
  placeholder="เช่น ส่งคืนห้องวัสดุครบถ้วน"
- className="w-full px-2.5 py-1.5 rounded-md border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-full px-2.5 py-1.5 rounded border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  </div>
 
@@ -783,7 +786,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  {/* Reverse Disbursement Modal */}
  {reverseModalOpen && (
  <div
- className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-200"
+ className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-in fade-in duration-200"
  onClick={() => setReverseModalOpen(false)}
  >
  <form
@@ -792,13 +795,13 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  aria-labelledby="reverse-modal-title"
  onSubmit={handleReverseSubmit}
  onClick={(e) => e.stopPropagation()}
- className="bg-card text-card-foreground border border-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200 text-xs"
+ className="bg-card text-card-foreground border border-border rounded max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 duration-200 text-xs"
  >
  <h3 id="reverse-modal-title" className="text-sm font-bold flex items-center gap-2 text-destructive">
  <Undo2 className="h-4 w-4" />
  <span>คืนสภาพเอกสาร (Reversal)</span>
  </h3>
- <p className="text-muted-foreground text-[11px]">
+ <p className="text-muted-foreground text-xs">
  การคืนสภาพจะทำการคืนยอดสต็อกวัสดุ หรือคืนผู้รับผิดชอบครุภัณฑ์กลับสู่สถานะเดิมก่อนออกเอกสาร
  รายการนี้จะไม่ถูกลบออกจากระบบ แต่จะถูกบันทึกประวัติการคืนสภาพ
  </p>
@@ -814,7 +817,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  placeholder="ระบุเหตุผลความจำเป็นในการยกเลิกและคืนสภาพ"
  rows={3}
  required
- className="w-full px-2.5 py-1.5 rounded-md border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-full px-2.5 py-1.5 rounded border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  </div>
 
@@ -848,7 +851,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  e.preventDefault()
  handleRejectSubmit()
  }}
- className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-lg space-y-4"
+ className="w-full max-w-md rounded border border-border bg-card p-5 shadow-lg space-y-4"
  >
  <div className="flex items-center gap-2 text-destructive border-b border-border pb-3">
  <XCircle className="h-5 w-5" />
@@ -866,7 +869,7 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  placeholder="เช่น วัสดุติดภารกิจจัดนิทรรศการในวันดังกล่าว หรือต้องส่งซ่อมบำรุง"
  rows={3}
  required
- className="w-full px-2.5 py-1.5 rounded-md border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="w-full px-2.5 py-1.5 rounded border border-input bg-background text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  </div>
 
@@ -906,5 +909,6 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  }}
  />
  </div>
+ </PageContainer>
  )
 }

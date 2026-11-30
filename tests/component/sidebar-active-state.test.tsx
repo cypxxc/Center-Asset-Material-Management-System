@@ -1,7 +1,7 @@
 import '../setup/dom'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { NewItemDialogProvider } from '../../features/items/components/new-item-dialog-provider'
 
 // Track current navigation state for mocks
@@ -55,6 +55,7 @@ function renderSidebar() {
 
 test.afterEach(() => {
   cleanup()
+  localStorage.removeItem('camms-sidebar-collapsed')
 })
 
 test('Sidebar exposes one active inventory entry for every inventory classification', () => {
@@ -93,8 +94,10 @@ test('Sidebar renders collapsible mode, admin section and handles RBAC properly'
   const toggleBtn = screen.getByRole('button', { name: 'ย่อแถบเมนู' })
   assert.ok(toggleBtn)
 
-  // Aside element is rendered
-  const aside = container.querySelector('aside')
-  assert.ok(aside)
-  assert.ok(aside.classList.contains('w-50'))
+  assert.ok(container.querySelector('aside'))
+  assert.equal(toggleBtn.getAttribute('aria-expanded'), 'true')
+  fireEvent.click(toggleBtn)
+  const expandButton = screen.getByRole('button', { name: 'ขยายแถบเมนู' })
+  assert.equal(expandButton.getAttribute('aria-expanded'), 'false')
+  assert.equal(screen.getByRole('link', { name: 'ครุภัณฑ์' }).getAttribute('href'), '/items')
 })

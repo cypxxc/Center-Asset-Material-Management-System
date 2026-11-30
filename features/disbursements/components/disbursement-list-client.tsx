@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { useState, useTransition, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
@@ -147,14 +148,14 @@ export function DisbursementListClient({
  {/* Main Content Area */}
  <main className="flex flex-1 flex-col min-w-0 overflow-hidden bg-background">
  {/* ZONE 1: Page Header (Title + Summary Badge + Primary Action Button) */}
- <div className="shrink-0 border-b border-border bg-card px-4 sm:px-6 h-14 flex items-center">
- <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
+ <div className="shrink-0 border-b border-border bg-card px-4 py-2 sm:px-6 min-h-14 flex items-center">
+ <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 w-full">
  {/* Left: Main Title & Count Badge */}
  <div className="flex items-center gap-3 min-w-0">
- <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-none truncate">
+ <h1 className="text-lg leading-relaxed font-semibold text-foreground">
  {activeTab === 'history' ? 'ประวัติการอนุมัติ' : activeTab === 'documents' ? (userRole === 'user' ? 'รายการของฉัน' : 'จ่าย') : activeTab === 'requests' ? 'อนุมัติ' : 'เบิก - ยืม'}
  </h1>
- <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary border border-primary/20 shrink-0">
+ <span className="inline-flex items-center rounded bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary border border-primary/20 shrink-0">
  {activeTab === 'catalog'
  ? `${catalogItems.length} รายการ${catalogType === 'material' ? 'พร้อมเบิก' : 'พร้อมเบิก/ยืม'}`
  : userRole === 'admin' && activeTab === 'documents' ? 'ผู้ถือครอง' : `${total.toLocaleString()} รายการเอกสาร`}
@@ -166,7 +167,7 @@ export function DisbursementListClient({
  {canCreate && userRole === 'admin' && activeTab === 'documents' && (
  <Button variant="outline-primary"
  onClick={() => setIsCreateModalOpen(true)}
- className="h-8 rounded-lg text-xs px-3.5 gap-1.5 transition-colors cursor-pointer inline-flex items-center shrink-0"
+ className="h-8 rounded text-xs px-3.5 gap-1.5 transition-colors cursor-pointer inline-flex items-center shrink-0"
  >
  <span>สั่งจ่าย</span>
  </Button>
@@ -182,13 +183,13 @@ export function DisbursementListClient({
  userRole === 'admin' && (activeTab === 'requests' || activeTab === 'documents') ? 'bg-card/60 py-2.5' : 'bg-card py-1.5'
  )}>
  {userRole !== 'admin' && activeTab !== 'history' && (
- <div className={cn('flex shrink-0 gap-1 rounded-lg bg-muted p-0.5', userRole === 'user' && 'order-4', userRole === 'user' && activeTab !== 'catalog' && 'ml-auto')} role="group" aria-label="รายการของฉัน">
+ <div className={cn('flex shrink-0 gap-1 rounded bg-muted p-0.5', userRole === 'user' && 'order-4', userRole === 'user' && activeTab !== 'catalog' && 'ml-auto')} role="group" aria-label="รายการของฉัน">
  <button
  type="button"
  onClick={() => { setActiveTab('documents'); applyFilters('', 'all', '', 1, 'documents') }}
  aria-pressed={activeTab === 'documents'}
  className={cn(
- 'min-h-9 flex-1 rounded-md px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none',
+ 'min-h-9 flex-1 rounded px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none',
  activeTab === 'documents'
  ? 'bg-background text-primary shadow-xs'
  : 'text-muted-foreground hover:bg-background/50 hover:text-foreground'
@@ -199,10 +200,10 @@ export function DisbursementListClient({
  </div>
  )}
  <div className={cn(
- 'order-1 min-w-0',
+ 'order-1 w-full min-w-0 sm:w-auto',
  userRole === 'admin' && (activeTab === 'requests' || activeTab === 'documents')
  ? 'w-full sm:w-auto sm:min-w-40 sm:max-w-xs sm:flex-1'
- : 'max-w-md flex-1'
+ : 'sm:max-w-md sm:flex-1'
  )}>
  <SearchInput
  key={activeTab}
@@ -216,8 +217,8 @@ export function DisbursementListClient({
  />
  </div>
  {activeTab === 'catalog' && (
- <div className="order-2 ml-auto flex items-center gap-2 shrink-0">
- <div className="inline-flex rounded-lg bg-muted p-0.5" role="group" aria-label="ประเภทสิ่งของ">
+ <div className="order-2 flex min-w-0 flex-wrap items-center gap-2 sm:ml-auto">
+ <div className="inline-flex rounded bg-muted p-0.5" role="group" aria-label="ประเภทสิ่งของ">
  <button
  type="button"
  onClick={() => {
@@ -228,7 +229,7 @@ export function DisbursementListClient({
  }}
  aria-pressed={catalogType === 'asset'}
  className={cn(
-   'inline-flex min-h-9 items-center justify-center rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+   'inline-flex min-h-9 items-center justify-center rounded px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
    catalogType === 'asset'
      ? 'bg-background text-primary shadow-xs'
      : 'text-muted-foreground hover:bg-background/50 hover:text-foreground'
@@ -246,7 +247,7 @@ export function DisbursementListClient({
  }}
  aria-pressed={catalogType === 'material'}
  className={cn(
-   'inline-flex min-h-9 items-center justify-center rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+   'inline-flex min-h-9 items-center justify-center rounded px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
    catalogType === 'material'
      ? 'bg-background text-primary shadow-xs'
      : 'text-muted-foreground hover:bg-background/50 hover:text-foreground'
@@ -282,17 +283,16 @@ export function DisbursementListClient({
 
  {/* Quick Reset Filters Button */}
  {hasActiveFilters && activeTab !== 'history' && (
- <Button
+ <Tooltip content="ล้างตัวกรองทั้งหมด"><Button
  type="button"
  variant="ghost"
  size="sm"
  onClick={handleClearAll}
  className="h-9 px-2.5 inline-flex items-center gap-1.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10 border border-transparent hover:border-destructive/20 transition-colors cursor-pointer shrink-0"
- title="ล้างตัวกรองทั้งหมด"
  aria-label="ล้างตัวกรอง"
  >
- <span className="hidden sm:inline">ล้างตัวกรอง</span>
- </Button>
+ <span>ล้างตัวกรอง</span>
+ </Button></Tooltip>
  )}
  </div>
  </div>
@@ -319,7 +319,7 @@ export function DisbursementListClient({
  {initialItems.length === 0 ? (
  <div className="p-4 sm:p-6">
  {activeTab === 'requests' || activeTab === 'history' ? (
- <p role="status" className="flex min-h-[250px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card p-4 text-center text-sm text-muted-foreground shadow-xs sm:p-6">
+ <p role="status" className="flex min-h-[250px] flex-col items-center justify-center rounded border border-dashed border-border bg-card p-4 text-center text-sm text-muted-foreground shadow-xs sm:p-6">
  {hasActiveFilters ? 'ไม่พบรายการตามเงื่อนไขที่ค้นหา' : activeTab === 'history' ? 'ยังไม่มีประวัติการอนุมัติ' : 'ไม่มีคำขอรออนุมัติ'}
  </p>
  ) : (
@@ -356,45 +356,42 @@ export function DisbursementListClient({
  {/* ZONE 4: Sticky Footer with Server-Side Pagination Controls */}
  <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
  <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
- <span className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
+ <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
  {total > 0
  ? `แสดง ${startIdx}–${endIdx} จาก ${total.toLocaleString()} รายการ`
  : 'แสดง 0 จาก 0 รายการ'}
  </span>
 
  {activeTab !== 'history' && stats?.active_borrow !== undefined && stats.active_borrow > 0 && (
- <span
- title="เอกสารที่มีรายการกำลังยืม"
- className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-600 shrink-0 select-none"
+ <Tooltip content="เอกสารที่มีรายการกำลังยืม"><span tabIndex={0}
+ className="inline-flex items-center gap-1.5 rounded border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-800 shrink-0 select-none"
  >
  <Clock className="h-3 w-3" />
  <span>กำลังยืม: {stats.active_borrow}</span>
- </span>
+ </span></Tooltip>
  )}
 
  {activeTab !== 'history' && stats?.draft !== undefined && stats.draft > 0 && (
- <span
- title="เอกสารฉบับร่าง"
- className="inline-flex items-center gap-1.5 rounded-md border border-slate-500/20 bg-slate-500/10 px-2.5 py-1 text-xs font-semibold text-slate-600 shrink-0 select-none"
+ <Tooltip content="เอกสารฉบับร่าง"><span tabIndex={0}
+ className="inline-flex items-center gap-1.5 rounded border border-slate-500/20 bg-slate-500/10 px-2.5 py-1 text-xs font-semibold text-foreground shrink-0 select-none"
  >
  <FileEdit className="h-3 w-3" />
  <span>ฉบับร่าง: {stats.draft}</span>
- </span>
+ </span></Tooltip>
  )}
 
  {activeTab !== 'history' && stats?.confirmed !== undefined && stats.confirmed > 0 && (
- <span
- title="เอกสารที่ยืนยันแล้ว"
- className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-600 shrink-0 select-none"
+ <Tooltip content="เอกสารที่ยืนยันแล้ว"><span tabIndex={0}
+ className="inline-flex items-center gap-1.5 rounded border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-800 shrink-0 select-none"
  >
  <CheckCircle2 className="h-3 w-3" />
  <span>ยืนยันแล้ว: {stats.confirmed}</span>
- </span>
+ </span></Tooltip>
  )}
  </div>
 
  {/* Server-Side Pagination Controls matching items explorer */}
- <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+ <nav aria-label="การแบ่งหน้าเอกสาร" className="flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
  <Button
  variant="outline"
  size="sm"
@@ -425,7 +422,7 @@ export function DisbursementListClient({
  aria-current={isCurrent ? 'page' : undefined}
  aria-label={`หน้า ${item}`}
  className={cn(
- 'flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
+ 'flex h-8 min-w-8 items-center justify-center rounded border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
  isCurrent
  ? 'border-primary/40 bg-primary/10 text-primary shadow-xs font-bold'
  : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -447,7 +444,7 @@ export function DisbursementListClient({
  >
  ถัดไป
  </Button>
- </div>
+ </nav>
  </footer>
  </>
  )}

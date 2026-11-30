@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
@@ -90,19 +91,19 @@ export function StatusDonutChart({ totalQuantity, statusData }: StatusDonutChart
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
           {activeHoverItem ? (
             <>
-              <span className="text-[11px] font-medium text-muted-foreground truncate max-w-[84px] tracking-tight">
+              <span className="text-xs font-medium text-muted-foreground truncate max-w-[84px] tracking-tight">
                 {activeHoverItem.label}
               </span>
               <span className="text-base font-bold tabular-nums tracking-tight text-foreground font-mono">
                 {activeHoverItem.qty.toLocaleString()} ชิ้น
               </span>
-              <span className="text-[10px] text-muted-foreground tabular-nums font-mono">
+              <span className="text-xs text-muted-foreground tabular-nums font-mono">
                 ({activeHoverItem.pct.toFixed(1)}%)
               </span>
             </>
           ) : (
             <>
-              <span className="text-[11px] text-muted-foreground font-medium tracking-tight">ทั้งหมด</span>
+              <span className="text-xs text-muted-foreground font-medium tracking-tight">ทั้งหมด</span>
               <span className="text-base font-bold tabular-nums tracking-tight text-foreground font-mono">
                 {totalQuantity.toLocaleString()} ชิ้น
               </span>
@@ -114,17 +115,15 @@ export function StatusDonutChart({ totalQuantity, statusData }: StatusDonutChart
       {/* Legend Grid */}
       <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-border/50 text-xs font-medium">
         {statusData.map((item) => (
-          <Link
-            key={item.key}
+          <Tooltip content={`ดูรายการวัสดุสถานะ ${item.label}`} key={item.key}><Link
             href={`/items?status=${item.key}`}
-            title={`ดูรายการวัสดุสถานะ ${item.label}`}
             aria-label={`ดูรายการวัสดุสถานะ ${item.label} จำนวน ${item.qty.toLocaleString()} ชิ้น คิดเป็น ${Math.round(item.pct)}%`}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey((prev) => (prev === item.key ? null : prev))}
             onFocus={() => setHoveredKey(item.key)}
             onBlur={() => setHoveredKey(null)}
             className={cn(
-              "group flex items-center justify-between text-xs px-2.5 py-1.5 rounded-md border transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+              "group flex items-center justify-between text-xs px-2.5 py-1.5 rounded border transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
               hoveredKey === item.key
                 ? "bg-muted/80 border-border text-foreground font-medium shadow-2xs"
                 : "border-border/50 hover:border-border hover:bg-muted/40 text-muted-foreground"
@@ -140,10 +139,10 @@ export function StatusDonutChart({ totalQuantity, statusData }: StatusDonutChart
                 {item.label}
               </span>
             </div>
-            <span className="text-[11px] font-mono tabular-nums text-muted-foreground group-hover:text-foreground shrink-0 font-medium ml-1">
+            <span className="text-xs font-mono tabular-nums text-muted-foreground group-hover:text-foreground shrink-0 font-medium ml-1">
               ({Math.round(item.pct)}%)
             </span>
-          </Link>
+          </Link></Tooltip>
         ))}
       </div>
     </div>

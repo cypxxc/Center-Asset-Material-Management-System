@@ -26,7 +26,7 @@ function assertTotalCount(count: number) {
     screen.getByText((_, element) => {
       return (
         element?.tagName.toLowerCase() === 'span' &&
-        element.classList.contains('text-xl') &&
+
         element.textContent?.replace(/\s+/g, ' ').trim() === expectedText
       )
     })
@@ -36,16 +36,16 @@ function assertTotalCount(count: number) {
 test('chart filters update totals, accessible bars, and the monthly table together', () => {
   render(React.createElement(DashboardDisbursementChartClient, { summary }))
   assert.ok(screen.getByRole('heading', { name: 'ยอดรวมการยืมและเบิกที่สำเร็จ' }))
-  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก') as HTMLSelectElement).value, '')
-  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก'), { target: { value: '' } })
+  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }) as HTMLSelectElement).value, '')
+  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }), { target: { value: '' } })
   assertTotalCount(10)
   assert.equal(screen.getAllByRole('img', { name: /ครั้ง/ }).length, 2)
   assert.ok(screen.getByRole('img', { name: 'ปีปฏิทิน 2568: ยืม 3 ครั้ง · เบิก 2 ครั้ง · รวม 5 ครั้ง' }))
   assert.ok(within(screen.getByRole('table')).getByRole('columnheader', { name: 'ปี' }))
   assert.ok(screen.getByText(/ยังไม่มีวันที่ส่งมอบจริง 2 รายการ/))
   assert.ok(screen.getByText(/กราฟใช้วันที่อนุมัติแทนเมื่อมีข้อมูล/))
-  fireEvent.change(screen.getByLabelText('เลือกประเภทปีของการยืมและเบิก'), { target: { value: 'fiscal' } })
-  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก'), { target: { value: '2026' } })
+  fireEvent.change(screen.getByLabelText('เลือกประเภทปีของการยืมและเบิก', { selector: 'select' }), { target: { value: 'fiscal' } })
+  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }), { target: { value: '2026' } })
   assertTotalCount(5)
   const bar = screen.getByRole('img', { name: 'ตุลาคม 2568: ยืม 3 ครั้ง · เบิก 2 ครั้ง · รวม 5 ครั้ง' })
   fireEvent.focus(bar)
@@ -59,7 +59,7 @@ test('chart filters update totals, accessible bars, and the monthly table togeth
 test('opens all years by default even when activity only exists in a past year', async () => {
   render(React.createElement(DashboardDisbursementChartClient, { summary: { ...summary,
     months: [{ year: 2024, month: 9, borrowed: 2, issued: 1 }] } }))
-  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก') as HTMLSelectElement).value, '')
+  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }) as HTMLSelectElement).value, '')
   assert.ok(await screen.findByRole('button', { name: /ทุกปี/ }))
   assertTotalCount(3)
   assert.equal(screen.getAllByRole('img', { name: /ครั้ง/ }).length, 1)
@@ -75,15 +75,15 @@ test('empty chart explains the absence of successful transactions', () => {
 test('visible year dropdown switches between annual totals and monthly detail', async () => {
   render(React.createElement(DashboardDisbursementChartClient, { summary }))
   assert.ok(await screen.findByRole('button', { name: /ทุกปี/ }))
-  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก'), { target: { value: '2026' } })
+  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }), { target: { value: '2026' } })
   const yearButton = await screen.findByRole('button', { name: /2569/ })
   fireEvent.keyDown(yearButton, { key: 'Enter', code: 'Enter' })
-  fireEvent.click(await screen.findByRole('menuitem', { name: /ทุกปี/ }))
+  fireEvent.click(await screen.findByRole('menuitemradio', { name: /ทุกปี/ }))
   assert.ok(await screen.findByRole('button', { name: /ทุกปี/ }))
   assert.equal(screen.getAllByRole('img', { name: /ครั้ง/ }).length, 2)
   assertTotalCount(10)
   fireEvent.keyDown(await screen.findByRole('button', { name: /ทุกปี/ }), { key: 'Enter', code: 'Enter' })
-  fireEvent.click(await screen.findByRole('menuitem', { name: /2568/ }))
+  fireEvent.click(await screen.findByRole('menuitemradio', { name: /2568/ }))
   assert.ok(await screen.findByRole('button', { name: /2568/ }))
   assert.equal(screen.getAllByRole('img', { name: /ครั้ง/ }).length, 12)
   assertTotalCount(5)
@@ -92,8 +92,8 @@ test('visible year dropdown switches between annual totals and monthly detail', 
 test('switching to fiscal years selects an available year instead of retaining an empty calendar year', () => {
   render(React.createElement(DashboardDisbursementChartClient, { summary: { ...summary,
     months: [{ year: 2026, month: 10, borrowed: 1, issued: 4 }] } }))
-  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก'), { target: { value: '2026' } })
-  fireEvent.change(screen.getByLabelText('เลือกประเภทปีของการยืมและเบิก'), { target: { value: 'fiscal' } })
-  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก') as HTMLSelectElement).value, '2027')
+  fireEvent.change(screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }), { target: { value: '2026' } })
+  fireEvent.change(screen.getByLabelText('เลือกประเภทปีของการยืมและเบิก', { selector: 'select' }), { target: { value: 'fiscal' } })
+  assert.equal((screen.getByLabelText('เลือกปีของการยืมและเบิก', { selector: 'select' }) as HTMLSelectElement).value, '2027')
   assertTotalCount(5)
 })

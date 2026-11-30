@@ -1,6 +1,8 @@
 'use client'
 
-import { useState, useEffect, type ReactNode } from 'react'
+import { Tooltip } from '@/components/ui/tooltip'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import {
   Copy,
   Package,
@@ -47,10 +49,33 @@ export function Inspector({
   const [isLedgerOpen, setIsLedgerOpen] = useState(true)
   const [isAdditionalOpen, setIsAdditionalOpen] = useState(false)
 
+  const drawerRef = useRef<HTMLDialogElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const hasItem = Boolean(item)
+
+  useEffect(() => {
+    if (!isOpen || !hasItem || resolvedMode !== 'drawer') return
+    const drawer = drawerRef.current
+    if (!drawer) return
+    if (typeof drawer.showModal !== 'function') {
+      drawer.setAttribute('open', '')
+      return () => drawer.removeAttribute('open')
+    }
+    const opener = document.activeElement
+    drawer.showModal()
+    closeButtonRef.current?.focus({ preventScroll: true })
+    return () => {
+      if (drawer.open) drawer.close()
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true })
+      }
+    }
+  }, [isOpen, hasItem, resolvedMode])
+
   useEffect(() => {
     if (!isOpen) return
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !drawerRef.current?.showModal) {
         onClose()
       }
     }
@@ -113,7 +138,7 @@ export function Inspector({
       {/* Header: Title, Category Subtitle & Close Button */}
       <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-border bg-card px-4 py-3 min-w-0">
         <div className="flex flex-col min-w-0 pr-2 flex-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <span className="sr-only">ประเภทสิ่งของ</span>
             <span className="sr-only">{item.item_type === 'asset' ? 'ครุภัณฑ์ (Asset)' : 'วัสดุ (Material)'}</span>
             <span>{item.item_type === 'material' ? 'รายละเอียดวัสดุ' : 'รายละเอียดสิ่งของ'}</span>
@@ -128,7 +153,8 @@ export function Inspector({
         <button
           type="button"
           onClick={onClose}
-          className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-muted-foreground transition-colors hover:bg-muted hover:text-card-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          ref={closeButtonRef}
+          className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded border border-border bg-muted/60 text-muted-foreground transition-colors hover:bg-muted hover:text-card-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="ปิดแถบรายละเอียด"
         >
           <X className="h-4 w-4" />
@@ -136,7 +162,7 @@ export function Inspector({
       </div>
 
       {/* Scrollable Content Body */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain min-h-0">
         {/* Image Preview */}
         <div className="relative h-44 sm:h-48 shrink-0 overflow-hidden border-b border-border bg-muted/30 flex items-center justify-center p-2">
           {item.image_url ? (
@@ -149,7 +175,7 @@ export function Inspector({
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-muted-foreground">
               <Package className="h-10 w-10 stroke-[1.25] text-muted-foreground/40" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/60">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 No Image Available
               </span>
             </div>
@@ -163,53 +189,52 @@ export function Inspector({
               <SectionHeader icon={Info} title="ข้อมูลทั่วไป" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
                 {(item.brand || item.model) ? (
-                  <InspectorBox tone="violet" label="ยี่ห้อ / รุ่น">
+                  <InspectorBox label="ยี่ห้อ / รุ่น">
                     <TruncatedTextTooltip
                       text={[item.brand, item.model].filter(Boolean).join(' - ')}
                       as="div"
-                      className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
+                      className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
                     />
                   </InspectorBox>
                 ) : null}
 
                 {item.item_type === 'asset' && item.serial_no ? (
-                  <InspectorBox tone="blue" label="Serial Number">
+                  <InspectorBox label="Serial Number">
                     <div className="flex items-center justify-between gap-1.5 min-w-0">
                       <TruncatedTextTooltip
                         text={item.serial_no}
                         as="p"
                         className="truncate rounded border border-border bg-muted/50 px-2.5 py-1 font-mono text-xs font-bold text-card-foreground min-w-0 flex-1"
                       />
-                      <button
+                      <Tooltip content="คัดลอก Serial Number"><button
                         type="button"
                         onClick={() => handleCopy('serial_no', item.serial_no)}
-                        className="rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-primary cursor-pointer shrink-0"
-                        title="คัดลอก Serial Number"
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                         aria-label="คัดลอก Serial Number"
                       >
                         {copiedField === 'serial_no' ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <Check className="h-3.5 w-3.5 text-success-ink" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
-                      </button>
+                      </button></Tooltip>
                     </div>
                   </InspectorBox>
                 ) : null}
 
                 {item.category?.name ? (
-                  <InspectorBox tone="emerald" label="หมวดหมู่">
+                  <InspectorBox label="หมวดหมู่">
                     <TruncatedTextTooltip
                       text={item.category.name}
                       as="div"
-                      className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
+                      className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
                     />
                   </InspectorBox>
                 ) : null}
 
                 {item.unit?.name ? (
-                  <InspectorBox tone="emerald" label="หน่วยนับ">
-                    <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
+                  <InspectorBox label="หน่วยนับ">
+                    <div className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
                       {item.unit.name}
                     </div>
                   </InspectorBox>
@@ -224,40 +249,39 @@ export function Inspector({
               <SectionHeader icon={Tag} title="ข้อมูลทะเบียนครุภัณฑ์" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
                 {item.asset_no ? (
-                  <InspectorBox tone="blue" label="เลขครุภัณฑ์">
+                  <InspectorBox label="เลขครุภัณฑ์">
                     <div className="flex items-center justify-between gap-1.5 min-w-0">
                       <TruncatedTextTooltip
                         text={item.asset_no}
                         as="p"
                         className="truncate rounded border border-border bg-muted/50 px-2.5 py-1 font-mono text-xs font-bold text-card-foreground min-w-0 flex-1"
                       />
-                      <button
+                      <Tooltip content="คัดลอกเลขครุภัณฑ์"><button
                         type="button"
                         onClick={() => handleCopy('asset_no', item.asset_no)}
-                        className="rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-primary cursor-pointer shrink-0"
-                        title="คัดลอกเลขครุภัณฑ์"
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                         aria-label="คัดลอกเลขครุภัณฑ์"
                       >
                         {copiedField === 'asset_no' ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <Check className="h-3.5 w-3.5 text-success-ink" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
-                      </button>
+                      </button></Tooltip>
                     </div>
                   </InspectorBox>
                 ) : null}
 
                 {!item.asset_no && !item.serial_no ? (
-                  <InspectorBox tone="blue" label="เลขอ้างอิง">
+                  <InspectorBox label="เลขอ้างอิง">
                     <p className="truncate rounded border border-border bg-muted/50 px-2.5 py-1 font-mono text-xs text-muted-foreground min-w-0">
                       - ไม่มีเลขอ้างอิง -
                     </p>
                   </InspectorBox>
                 ) : null}
 
-                <InspectorBox tone="emerald" label="สถานะทะเบียน">
-                  <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
+                <InspectorBox label="สถานะทะเบียน">
+                  <div className="rounded border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
                     {item.qualification_status === 'qualified'
                       ? 'ตามเกณฑ์'
                       : item.qualification_status === 'below_threshold'
@@ -267,8 +291,8 @@ export function Inspector({
                 </InspectorBox>
 
                 {item.acquired_date ? (
-                  <InspectorBox tone="teal" label="วันที่ได้มา">
-                    <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
+                  <InspectorBox label="วันที่ได้มา">
+                    <div className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
                       {formatDateThaiBE(item.acquired_date)}
                     </div>
                   </InspectorBox>
@@ -282,42 +306,41 @@ export function Inspector({
             <div className="flex flex-col gap-1.5">
               <SectionHeader icon={Layers} title="ข้อมูลสต็อก" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
-                <InspectorBox tone="violet" label="จำนวนคงเหลือ">
-                  <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
+                <InspectorBox label="จำนวนคงเหลือ">
+                  <div className="rounded border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
                     {item.quantity} {item.unit?.name ?? ''}
                   </div>
                 </InspectorBox>
 
                 {item.material?.commodity_code ? (
-                  <InspectorBox tone="blue" label="รหัสวัสดุ">
+                  <InspectorBox label="รหัสวัสดุ">
                     <div className="flex items-center justify-between gap-1.5 min-w-0">
                       <p className="break-all font-mono text-xs font-medium text-card-foreground">{item.material.commodity_code}</p>
-                      <button
+                      <Tooltip content="คัดลอกรหัสวัสดุ"><button
                         type="button"
                         onClick={() => handleCopy('commodity_code', item.material?.commodity_code)}
-                        className="rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-primary cursor-pointer shrink-0"
-                        title="คัดลอกรหัสวัสดุ"
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                         aria-label="คัดลอกรหัสวัสดุ"
                       >
                         {copiedField === 'commodity_code' ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <Check className="h-3.5 w-3.5 text-success-ink" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
-                      </button>
+                      </button></Tooltip>
                     </div>
                   </InspectorBox>
                 ) : null}
 
                 {item.material?.specification ? (
-                  <InspectorBox tone="violet" label="ขนาดหรือลักษณะ" className="sm:col-span-2">
+                  <InspectorBox label="ขนาดหรือลักษณะ" className="sm:col-span-2">
                     <p className="whitespace-pre-wrap break-words text-xs text-card-foreground">{item.material.specification}</p>
                   </InspectorBox>
                 ) : null}
 
                 {item.acquired_date ? (
-                  <InspectorBox tone="teal" label="วันที่ได้มา">
-                    <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
+                  <InspectorBox label="วันที่ได้มา">
+                    <div className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate">
                       {formatDateThaiBE(item.acquired_date)}
                     </div>
                   </InspectorBox>
@@ -326,15 +349,17 @@ export function Inspector({
 
               {/* Detailed Stock Ledger (Collapsible) */}
               {item.material && (
-                <div className="mt-1 rounded-xl border border-border bg-card overflow-hidden">
+                <div className="mt-1 rounded border border-border bg-card overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setIsLedgerOpen(!isLedgerOpen)}
-                    className="flex w-full items-center justify-between p-2.5 sm:p-3 text-left font-medium text-xs text-foreground/80 hover:bg-muted/30 transition-colors cursor-pointer select-none"
+                    aria-expanded={isLedgerOpen}
+                    className="flex w-full items-center justify-between p-2.5 sm:p-3 text-left font-medium text-xs text-foreground hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring transition-colors cursor-pointer select-none"
                   >
                     <span className="flex items-center gap-1.5 text-xs font-semibold">
                       รายละเอียดบัญชีคุมยอดวัสดุ
                     </span>
+                    <DropdownChevron className="text-muted-foreground" />
                   </button>
 
                   {isLedgerOpen && (
@@ -352,14 +377,14 @@ export function Inspector({
                           ['จำนวนเงินตามบัญชี (บาท)', item.material.balance_amount],
                           ['ปีงบประมาณ พ.ศ.', item.material.fiscal_year],
                         ] as const).map(([label, value]) => (
-                          <InspectorBox key={label} tone="teal" label={label}>
+                          <InspectorBox key={label} label={label}>
                             <p className="text-xs tabular-nums text-card-foreground">
                               {value == null ? '—' : Number(value).toLocaleString('th-TH', { maximumFractionDigits: 2 })}
                             </p>
                           </InspectorBox>
                         ))}
                       </div>
-                      <InspectorBox tone="teal" label="วันที่ยอดตามบัญชี">
+                      <InspectorBox label="วันที่ยอดตามบัญชี">
                         <p className="text-xs text-card-foreground">{item.material.balance_as_of ? formatDateThaiBE(item.material.balance_as_of) : '—'}</p>
                       </InspectorBox>
                     </div>
@@ -374,36 +399,36 @@ export function Inspector({
             <div className="flex flex-col gap-1.5">
               <SectionHeader icon={DollarSign} title="ข้อมูลการเงิน" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
-                <InspectorBox tone="teal" label="ราคาต่อหน่วย">
-                  <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
+                <InspectorBox label="ราคาต่อหน่วย">
+                  <div className="rounded border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
                     {item.unit_price !== null && item.unit_price !== undefined ? `฿${item.unit_price.toLocaleString()}` : '-'}
                   </div>
                 </InspectorBox>
 
                 {item.register_book_value != null && item.register_book_value !== item.unit_price ? (
-                  <InspectorBox tone="teal" label="มูลค่าตามทะเบียน">
-                    <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
+                  <InspectorBox label="มูลค่าตามทะเบียน">
+                    <div className="rounded border border-border bg-muted/40 p-2 text-xs font-bold text-card-foreground truncate">
                       {Number(item.register_book_value).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท
                     </div>
                   </InspectorBox>
                 ) : null}
 
                 {item.gfmis_number ? (
-                  <InspectorBox tone="teal" label="เลขสินทรัพย์ (GFMIS)">
+                  <InspectorBox label="เลขสินทรัพย์ (GFMIS)">
                     <TruncatedTextTooltip
                       text={item.gfmis_number}
                       as="div"
-                      className="rounded-lg border border-border bg-muted/40 p-2 font-mono text-xs font-semibold text-card-foreground truncate"
+                      className="rounded border border-border bg-muted/40 p-2 font-mono text-xs font-semibold text-card-foreground truncate"
                     />
                   </InspectorBox>
                 ) : null}
 
                 {item.budget_source ? (
-                  <InspectorBox tone="teal" label="รับจาก (งปม.)">
+                  <InspectorBox label="รับจาก (งปม.)">
                     <TruncatedTextTooltip
                       text={item.budget_source}
                       as="div"
-                      className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
+                      className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
                     />
                   </InspectorBox>
                 ) : null}
@@ -415,18 +440,18 @@ export function Inspector({
           <div className="flex flex-col gap-1.5">
             <SectionHeader icon={MapPin} title="สถานที่และผู้รับผิดชอบ" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
-              <InspectorBox tone="indigo" label="สถานที่จัดเก็บ">
+              <InspectorBox label="สถานที่จัดเก็บ">
                 <TruncatedTextTooltip
                   text={item.location?.name || 'ไม่ได้ระบุ'}
                   as="div"
-                  className="rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
+                  className="rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground truncate"
                 />
               </InspectorBox>
 
               {(item.item_type === 'asset' || item.responsible_person) && (
-                <InspectorBox tone="indigo" label="ผู้รับผิดชอบ">
-                  <div className="flex items-center rounded-lg border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground min-w-0">
-                    <div className="mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/10 text-xs font-bold text-indigo-600">
+                <InspectorBox label="ผู้รับผิดชอบ">
+                  <div className="flex items-center rounded border border-border bg-muted/40 p-2 text-xs font-medium text-card-foreground min-w-0">
+                    <div className="mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-bold text-card-foreground">
                       {(item.responsible_person || 'U').charAt(0).toUpperCase()}
                     </div>
                     <TruncatedTextTooltip
@@ -441,48 +466,50 @@ export function Inspector({
           </div>
 
           {/* SECTION 5: ข้อมูลเพิ่มเติม (Collapsible) */}
-          <div className="rounded-xl border border-border bg-card overflow-hidden">
+          <div className="rounded border border-border bg-card overflow-hidden">
             <button
               type="button"
               onClick={() => setIsAdditionalOpen(!isAdditionalOpen)}
-              className="flex w-full items-center justify-between p-2.5 sm:p-3 text-left font-medium text-xs text-foreground/80 hover:bg-muted/30 transition-colors cursor-pointer select-none"
+              aria-expanded={isAdditionalOpen}
+              className="flex w-full items-center justify-between p-2.5 sm:p-3 text-left font-medium text-xs text-foreground hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring transition-colors cursor-pointer select-none"
             >
               <span className="flex items-center gap-1.5 text-xs font-semibold">
                 ข้อมูลเพิ่มเติม
                 {unfilledItems.length > 0 && (
-                  <span className="rounded-full bg-muted px-1.5 py-0.2 text-[10px] text-muted-foreground font-normal">
+                  <span className="rounded bg-muted px-1.5 py-0.2 text-xs text-muted-foreground font-normal">
                     ({unfilledItems.length} รายการที่ว่าง)
                   </span>
                 )}
               </span>
+              <DropdownChevron className="text-muted-foreground" />
             </button>
 
             {isAdditionalOpen && (
               <div className="border-t border-border/60 p-2.5 sm:p-3 bg-muted/10 flex flex-col gap-2.5">
                 {/* Note */}
-                <InspectorBox tone="slate" label={item.item_type === 'material' ? 'หมายเหตุ' : 'รายละเอียดเพิ่มเติม'}>
-                  <p className="max-h-24 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border bg-muted/40 p-2 text-xs leading-relaxed text-muted-foreground break-words min-w-0">
+                <InspectorBox label={item.item_type === 'material' ? 'หมายเหตุ' : 'รายละเอียดเพิ่มเติม'}>
+                  <p className="whitespace-pre-wrap rounded border border-border bg-muted/40 p-2 text-xs leading-relaxed text-muted-foreground break-words min-w-0">
                     {item.note || '- ไม่มีหมายเหตุ -'}
                   </p>
                 </InspectorBox>
 
                 {/* Items with no data */}
                 {unfilledItems.length > 0 && (
-                  <div className="rounded-lg border border-border/70 bg-card p-2.5 text-xs space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                  <div className="rounded border border-border/70 bg-card p-2.5 text-xs space-y-1.5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                       รายการที่ไม่ได้ระบุข้อมูล
                     </p>
                     {unfilledItems.map(([label, val]) => (
                       <div key={label} className="flex items-center justify-between text-xs py-0.5">
                         <span className="text-muted-foreground">{label}</span>
-                        <span className="text-muted-foreground/80">{val}</span>
+                        <span className="text-muted-foreground">{val}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
                 {item.updated_at && (
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
                     <span>อัปเดตล่าสุด</span>
                     <span>{formatDateThaiBE(item.updated_at)}</span>
                   </div>
@@ -513,15 +540,31 @@ export function Inspector({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs transition-opacity duration-200 animate-in fade-in"
+        className="fixed inset-0 z-50 bg-black/40 motion-safe:animate-in motion-safe:fade-in"
         onClick={onClose}
         aria-hidden="true"
         data-testid="inspector-backdrop"
       />
 
       {/* Drawer Panel (Mobile full width, desktop 420-480px) */}
-      <aside
-        className="fixed inset-y-0 right-0 z-50 flex w-full sm:max-w-[460px] flex-col border-l border-border bg-card shadow-2xl overflow-hidden animate-in slide-in-from-right duration-250"
+      <dialog
+        ref={drawerRef}
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape') return
+          const target = event.target
+          if (target instanceof Element && target.closest('[role="dialog"]') !== event.currentTarget) return
+          event.preventDefault()
+          event.stopPropagation()
+          onClose()
+        }}
+        onCancel={(event) => {
+          event.preventDefault()
+          onClose()
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onClose()
+        }}
+        className="fixed inset-y-0 right-0 left-auto z-50 m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-hidden border-l border-border bg-card p-0 text-card-foreground shadow-2xl open:flex sm:max-w-[460px] motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-250"
         aria-label="รายละเอียดรายการ"
         role="dialog"
         aria-modal="true"
@@ -529,7 +572,7 @@ export function Inspector({
         data-mode="drawer"
       >
         {content}
-      </aside>
+      </dialog>
     </>
   )
 }
@@ -546,11 +589,11 @@ function SectionHeader({
   return (
     <div className="flex items-center gap-1.5 pt-1 pb-0.5">
       {Icon && <Icon className="h-3.5 w-3.5 text-muted-foreground" />}
-      <h5 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+      <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
         {title}
       </h5>
       {count !== undefined && (
-        <span className="rounded-full bg-muted px-1.5 py-0.2 text-[10px] font-medium text-muted-foreground">
+        <span className="rounded bg-muted px-1.5 py-0.2 text-xs font-medium text-muted-foreground">
           {count}
         </span>
       )}
@@ -561,27 +604,15 @@ function SectionHeader({
 function InspectorBox({
   label,
   children,
-  tone = 'default',
   className,
 }: {
   label: string
   children: ReactNode
-  tone?: 'blue' | 'violet' | 'teal' | 'indigo' | 'slate' | 'emerald' | 'default'
   className?: string
 }) {
-  const toneLabelClasses = {
-    blue: 'text-blue-600',
-    emerald: 'text-emerald-600',
-    violet: 'text-violet-600',
-    teal: 'text-teal-600',
-    indigo: 'text-indigo-600',
-    slate: 'text-slate-600',
-    default: 'text-primary',
-  }
-
   return (
-    <div className={cn('rounded-xl border border-border/80 bg-card p-2.5 sm:p-3 shadow-2xs min-w-0', className)}>
-      <p className={`mb-1 flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider ${toneLabelClasses[tone]} min-w-0`}>
+    <div className={cn('rounded border border-border/80 bg-card p-2.5 sm:p-3 shadow-2xs min-w-0', className)}>
+      <p className="mb-1 min-w-0 text-xs font-semibold text-muted-foreground sm:text-xs">
         <span className="truncate">{label}</span>
       </p>
       {children}

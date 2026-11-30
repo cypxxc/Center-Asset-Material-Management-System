@@ -1,5 +1,6 @@
 "use client"
 
+import { Tooltip } from '@/components/ui/tooltip'
 import * as React from "react"
 import { X, CheckCircle, AlertCircle, Info, AlertTriangle } from "lucide-react"
 
@@ -92,18 +93,17 @@ function ToastCard({ toast, onClose }: { toast: Toast; onClose: () => void }) {
  }
 
  return (
- <div className={`flex items-start gap-3 p-3.5 rounded-xl border shadow-lg pointer-events-auto backdrop-blur-sm transition-all animate-in slide-in-from-top-2 duration-300 ${bgColors[toast.type]}`}>
+ <div className={`flex items-start gap-3 p-3.5 rounded border shadow-lg pointer-events-auto transition-all animate-in slide-in-from-top-2 duration-300 ${bgColors[toast.type]}`}>
  <div className="flex-shrink-0 mt-0.5">{icons[toast.type]}</div>
- <div className="flex-1 text-[11px] font-semibold leading-relaxed">{toast.message}</div>
- <button
+ <div className="flex-1 text-sm font-medium leading-relaxed">{toast.message}</div>
+ <Tooltip content="ปิดการแจ้งเตือน"><button
  type="button"
  onClick={onClose}
  aria-label="ปิดการแจ้งเตือน"
- title="ปิดการแจ้งเตือน"
  className="flex-shrink-0 text-muted-foreground hover:text-foreground p-0.5 rounded transition-colors cursor-pointer"
  >
  <X className="h-3.5 w-3.5" />
- </button>
+ </button></Tooltip>
  </div>
  )
 }

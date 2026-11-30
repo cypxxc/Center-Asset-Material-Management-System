@@ -3,6 +3,6 @@ import { cn } from "@/lib/utils"
 
 export function LoadingSpinner({ className }: { className?: string }) {
   return (
-    <Loader2 className={cn("animate-spin text-slate-500 size-5", className)} />
+    <Loader2 aria-hidden="true" className={cn("size-5 animate-spin text-primary motion-reduce:animate-none", className)} />
   )
 }

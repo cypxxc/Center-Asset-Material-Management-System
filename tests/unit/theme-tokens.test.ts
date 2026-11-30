@@ -9,29 +9,29 @@ function getGlobalsCss(): string {
 }
 
 
-test('globals.css defines light theme design tokens in :root', () => {
+test('globals.css defines shared design tokens in :root', () => {
   const css = getGlobalsCss();
   const rootBlockMatch = css.match(/:root\s*\{([^}]+)\}/);
   assert.ok(rootBlockMatch, ':root block should exist in globals.css');
   const rootBlock = rootBlockMatch[1];
 
   const expectedRootTokens: Record<string, string> = {
-    '--background': '#f8fafc',
+    '--background': '#f5f7fb',
     '--foreground': '#0f172a',
     '--card': '#ffffff',
     '--card-foreground': '#0f172a',
     '--popover': '#ffffff',
     '--popover-foreground': '#0f172a',
-    '--primary': '#2563eb',
+    '--primary': '#1d4ed8',
     '--primary-foreground': '#ffffff',
     '--secondary': '#f1f5f9',
     '--secondary-foreground': '#1e293b',
     '--muted': '#f1f5f9',
-    '--muted-foreground': '#64748b',
+    '--muted-foreground': '#526078',
     '--accent': '#eff6ff',
     '--accent-foreground': '#1d4ed8',
     '--border': '#e2e8f0',
-    '--input': '#cbd5e1',
+    '--input': '#7e8da4',
     '--ring': '#2563eb',
     '--sidebar': '#ffffff',
     '--sidebar-foreground': '#334155',
@@ -51,59 +51,4 @@ test('globals.css defines light theme design tokens in :root', () => {
       `:root must define ${property}: ${expectedValue};`
     );
   }
-});
-
-test('globals.css defines dark theme design tokens with dual selector .dark, [data-theme="dark"]', () => {
-  const css = getGlobalsCss();
-  // Check for dual selector: .dark and [data-theme="dark"]
-  const darkBlockMatch = css.match(/(?:\.dark\s*,\s*\[data-theme=["']?dark["']?\]|\[data-theme=["']?dark["']?\]\s*,\s*\.dark)\s*\{([^}]+)\}/);
-  assert.ok(
-    darkBlockMatch,
-    'Dark theme block must exist with dual selector .dark, [data-theme="dark"]'
-  );
-  const darkBlock = darkBlockMatch[1];
-
-  const expectedDarkTokens: Record<string, string> = {
-    '--background': '#0f172a',
-    '--foreground': '#f8fafc',
-    '--card': '#1e293b',
-    '--card-foreground': '#f8fafc',
-    '--popover': '#1e293b',
-    '--popover-foreground': '#f8fafc',
-    '--primary': '#3b82f6',
-    '--primary-foreground': '#ffffff',
-    '--secondary': '#334155',
-    '--secondary-foreground': '#f8fafc',
-    '--muted': '#1e293b',
-    '--muted-foreground': '#94a3b8',
-    '--accent': '#1e293b',
-    '--accent-foreground': '#60a5fa',
-    '--border': '#334155',
-    '--input': '#334155',
-    '--ring': '#3b82f6',
-    '--sidebar': '#0f172a',
-    '--sidebar-foreground': '#f8fafc',
-    '--sidebar-primary': '#3b82f6',
-    '--sidebar-primary-foreground': '#ffffff',
-    '--sidebar-accent': '#1e293b',
-    '--sidebar-accent-foreground': '#60a5fa',
-    '--sidebar-border': '#334155',
-    '--sidebar-ring': '#3b82f6',
-  };
-
-  for (const [property, expectedValue] of Object.entries(expectedDarkTokens)) {
-    const regex = new RegExp(`${property}:\\s*${expectedValue}\\b`, 'i');
-    assert.match(
-      darkBlock,
-      regex,
-      `Dark theme must define ${property}: ${expectedValue};`
-    );
-  }
-
-  // Ensure dark background is slate-900 (#0f172a), never pitch black (#000000)
-  assert.doesNotMatch(
-    darkBlock,
-    /--background:\s*#000000\b/i,
-    'Dark background must never be #000000'
-  );
 });

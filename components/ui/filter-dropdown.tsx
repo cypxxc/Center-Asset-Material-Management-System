@@ -1,8 +1,9 @@
 'use client'
 
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
+import { Tooltip } from '@/components/ui/tooltip'
 import React from 'react'
 import { DropdownMenu } from 'radix-ui'
-import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export interface FilterOption {
@@ -31,6 +32,7 @@ export function FilterDropdown({
   value,
   options,
   onChange,
+  icon,
   allLabel,
   className,
 }: FilterDropdownProps) {
@@ -39,13 +41,13 @@ export function FilterDropdown({
 
   return (
     <div className={cn('relative inline-flex items-center min-w-0', className)}>
-      {/* Hidden native select for 100% accessibility & automated test compatibility */}
+      {/* Keep the native field in form submissions. The Radix menu is the interactive control. */}
       <select
         name={name}
         aria-label={ariaLabel}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="sr-only max-w-[160px] truncate"
+        hidden
         tabIndex={-1}
       >
         <option value="">{allLabel || label}</option>
@@ -58,74 +60,47 @@ export function FilterDropdown({
 
       {/* Visual Modern Radix Dropdown */}
       <DropdownMenu.Root>
+        <Tooltip content={selectedOption ? `${label}: ${selectedOption.label}` : label}>
         <DropdownMenu.Trigger asChild>
           <button
             type="button"
+            aria-label={`${ariaLabel}: ${selectedOption?.label ?? label}`}
             className={cn(
-              'group inline-flex items-center gap-1.5 h-9 rounded-lg border px-3 text-xs font-semibold transition-all duration-150 cursor-pointer shadow-2xs select-none outline-none',
-              'focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary',
+              'inline-flex h-10 min-w-0 items-center gap-2 rounded border px-3 text-sm font-medium transition-colors',
               isActive
                 ? 'bg-primary/10 border-primary/40 text-primary font-bold hover:bg-primary/15'
                 : 'bg-card hover:bg-muted/70 text-foreground/80 hover:text-foreground border-input'
             )}
-            title={selectedOption ? `${label}: ${selectedOption.label}` : label}
           >
+            <span className="shrink-0 text-muted-foreground" aria-hidden="true">{icon}</span>
             <span className="truncate max-w-[130px] sm:max-w-[160px]">
               {selectedOption ? selectedOption.label : label}
             </span>
-            {isActive && (
-              <span className="size-1.5 rounded-full bg-primary shrink-0 animate-pulse" />
-            )}
+            <DropdownChevron className="text-muted-foreground" />
           </button>
         </DropdownMenu.Trigger>
+        </Tooltip>
 
         <DropdownMenu.Portal>
           <DropdownMenu.Content
             align="start"
             sideOffset={6}
-            className="z-50 min-w-[200px] max-w-[280px] max-h-[320px] overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none"
+            aria-label={ariaLabel}
+            className="z-50 min-w-48 max-w-[min(20rem,calc(100vw-2rem))] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded border bg-popover p-1.5 text-popover-foreground shadow-lg"
           >
-            {/* Clear / All Option */}
-            <DropdownMenu.Item
-              onSelect={() => onChange('')}
-              className={cn(
-                'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors outline-none',
-                !value
-                  ? 'bg-primary/10 text-primary font-bold'
-                  : 'hover:bg-muted text-foreground'
-              )}
-            >
-              <span className="truncate">{allLabel || `ทั้งหมด (${label})`}</span>
-              {!value && <Check className="h-3.5 w-3.5 text-primary shrink-0" />}
-            </DropdownMenu.Item>
-
-            <DropdownMenu.Separator className="my-1 h-px bg-border/60" />
-
-            {/* Options */}
-            {options.map((opt) => {
-              const isSelected = value === opt.value
-              return (
-                <DropdownMenu.Item
-                  key={opt.value}
-                  onSelect={() => onChange(opt.value)}
-                  className={cn(
-                    'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors outline-none',
-                    isSelected
-                      ? 'bg-primary/10 text-primary font-bold'
-                      : 'hover:bg-muted text-foreground'
-                  )}
-                >
-                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                    {opt.colorDot && (
-                      <span className={cn('size-2 rounded-full shrink-0', opt.colorDot)} />
-                    )}
-                    {opt.icon && <span className="shrink-0">{opt.icon}</span>}
-                    <span className="truncate">{opt.label}</span>
-                  </div>
-                  {isSelected && <Check className="h-3.5 w-3.5 text-primary shrink-0" />}
-                </DropdownMenu.Item>
-              )
-            })}
+            <DropdownMenu.RadioGroup value={value} onValueChange={onChange}>
+              {[{ value: '', label: allLabel || `ทั้งหมด (${label})` }, ...options].map((option: FilterOption) => (
+                <DropdownMenu.RadioItem key={option.value} value={option.value} textValue={option.label}
+                  className="flex min-h-9 cursor-pointer items-center gap-2 rounded px-2.5 py-1.5 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[state=checked]:font-semibold">
+                  <span className="grid size-4 shrink-0 place-items-center rounded-full border border-input" aria-hidden="true">
+                    <DropdownMenu.ItemIndicator className="size-2 rounded-full bg-primary" />
+                  </span>
+                  {option.colorDot && <span className={cn('size-2 shrink-0 rounded-full', option.colorDot)} aria-hidden="true" />}
+                  {option.icon && <span className="shrink-0" aria-hidden="true">{option.icon}</span>}
+                  <span className="min-w-0 break-words">{option.label}</span>
+                </DropdownMenu.RadioItem>
+              ))}
+            </DropdownMenu.RadioGroup>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>

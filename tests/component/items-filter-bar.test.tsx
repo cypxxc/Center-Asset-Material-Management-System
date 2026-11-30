@@ -72,7 +72,7 @@ test('ItemsFilterBar: renders search input, dropdown filters, and export button 
   // Select dropdowns
   assert.ok(screen.getByLabelText('กรองตามหมวดหมู่'))
   assert.ok(screen.getByLabelText('กรองตามสถานะ'))
-  assert.equal(screen.queryByLabelText('กรองตามสถานที่'), null)
+  assert.ok(screen.getByRole('button', { name: /^กรองตามสถานที่/ }))
 
   // Valuation metric should NOT be rendered in the filter bar (moved to bottom summary footer)
   assert.equal(screen.queryByText('มูลค่ารายการที่โหลดอยู่:'), null)
@@ -207,10 +207,10 @@ test('ItemsFilterBar: renders quick clear filters button in dropdown row when fi
   assert.equal(resetCalled, true, 'clicking quick clear filters button should call onResetFilters')
 })
 
-test('ItemsFilterBar: search input has matching h-9 height class with select dropdowns', () => {
+test('ItemsFilterBar: search is readable and sized for touch', () => {
   renderFilterBar()
   const searchInput = screen.getByPlaceholderText('ค้นหาชื่อ, เลขครุภัณฑ์, Serial...')
-  assert.ok(searchInput.classList.contains('h-9'), 'search input should have h-9 height for enterprise visual rhythm')
-  assert.ok(searchInput.classList.contains('text-xs'), 'search input should have text-xs font size')
+  assert.ok(searchInput.classList.contains('min-h-10'))
+  assert.ok(searchInput.classList.contains('text-base'))
 })
 

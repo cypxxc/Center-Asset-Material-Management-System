@@ -1,7 +1,9 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { useState, useRef, useEffect, useMemo } from 'react'
-import { ChevronDown, Search, Check } from 'lucide-react'
+import { Search, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   CATEGORY_ICONS,
@@ -107,24 +109,19 @@ export function CategoryIconPicker({
         onClick={() => setIsOpen(!isOpen)}
         aria-label="เลือกไอคอนหมวดหมู่"
         aria-expanded={isOpen}
-        className="flex items-center gap-2 px-3 py-1.5 h-9 rounded-lg border border-input bg-card hover:bg-muted/50 text-card-foreground text-xs font-medium shadow-2xs transition-all focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer w-full justify-between"
+        className="flex items-center gap-2 px-3 py-1.5 h-9 rounded border border-input bg-card hover:bg-muted/50 text-card-foreground text-xs font-medium shadow-2xs transition-all focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer w-full justify-between"
       >
         <div className="flex items-center gap-2 truncate">
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
             {renderCategoryIconElement(selectedIcon, categoryName, { className: 'h-3.5 w-3.5' })}
           </span>
         </div>
-        <ChevronDown
-          className={cn(
-            'h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200',
-            isOpen && 'rotate-180'
-          )}
-        />
+        <DropdownChevron className="size-3.5 text-muted-foreground" />
       </button>
 
       {/* Popover Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[90vw] rounded-xl border border-border bg-card p-2.5 shadow-xl animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[90vw] rounded border border-border bg-card p-2.5 shadow-xl animate-in fade-in zoom-in-95 duration-150">
           {/* Search Bar */}
           <div className="relative mb-2">
             <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
@@ -134,7 +131,7 @@ export function CategoryIconPicker({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ค้นหาไอคอน (เช่น คอมพิวเตอร์, รถ, โต๊ะ)..."
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-muted/40 border border-input rounded-lg focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/70"
+              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-muted/40 border border-input rounded focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground"
             />
           </div>
 
@@ -150,14 +147,12 @@ export function CategoryIconPicker({
                   const IconComp = item.component
                   const isSelected = item.name === selectedIcon
                   return (
-                    <button
-                      key={item.name}
+                    <Tooltip content={`${item.label} (${item.name})`} key={item.name}><button
                       type="button"
-                      title={`${item.label} (${item.name})`}
                       aria-label={`${item.label} (${item.name})`}
                       onClick={() => handleSelectIcon(item.name)}
                       className={cn(
-                        'flex flex-col items-center justify-center p-2 rounded-lg border transition-all text-xs group relative',
+                        'flex flex-col items-center justify-center p-2 rounded border transition-all text-xs group relative',
                         isSelected
                           ? 'border-primary bg-primary/10 text-primary font-bold shadow-2xs'
                           : 'border-border/60 hover:border-border hover:bg-muted/50 text-foreground'
@@ -169,7 +164,7 @@ export function CategoryIconPicker({
                           <Check className="h-2 w-2" />
                         </div>
                       )}
-                    </button>
+                    </button></Tooltip>
                   )
                 })}
               </div>

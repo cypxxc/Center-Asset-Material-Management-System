@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -73,10 +74,10 @@ export function TransactionItemsTable({ document, userRole }: { document: Disbur
 
   return (
     <div className="space-y-3">
-      {document.status === 'rejected' && <p className="whitespace-pre-wrap break-words rounded-lg border border-destructive/20 bg-destructive/5 p-2.5 text-xs text-destructive"><strong>เหตุผลที่ไม่อนุมัติ: </strong>{document.reversal_reason || 'ไม่อนุมัติคำขอ'}</p>}
+      {document.status === 'rejected' && <p className="whitespace-pre-wrap break-words rounded border border-destructive/20 bg-destructive/5 p-2.5 text-xs text-destructive"><strong>เหตุผลที่ไม่อนุมัติ: </strong>{document.reversal_reason || 'ไม่อนุมัติคำขอ'}</p>}
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
 
-      <div className="overflow-x-auto rounded-lg border border-border bg-card">
+      <div role="group" tabIndex={0} aria-label="รายการวัสดุในคำขอ" className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring overflow-x-auto rounded border border-border bg-card">
       <table aria-label="รายการวัสดุในคำขอ" className="table-data-uniform w-full min-w-[760px] table-fixed text-left text-xs text-card-foreground [&_th]:px-2.5 [&_th]:py-2 [&_th]:font-semibold [&_td]:px-2.5 [&_td]:py-1.5">
         <colgroup>
           <col className="w-[16%]" />
@@ -106,15 +107,15 @@ export function TransactionItemsTable({ document, userRole }: { document: Disbur
 
             return (
               <tr key={item.line_id} className="h-[42px] align-middle transition-colors hover:bg-muted/40">
-                <td className="text-left font-mono text-xs truncate" title={item.asset_no || undefined}>{item.asset_no || '—'}</td>
+                <Tooltip content={item.asset_no || undefined}><td className="text-left font-mono text-xs truncate" tabIndex={0}>{item.asset_no || '—'}</td></Tooltip>
                 <td className="text-left">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {/* Inventory URLs may point to either backend's existing storage. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {item.image_url && (
-                      <img src={item.image_url} alt="" width={36} height={36} loading="lazy" className="size-8 shrink-0 rounded-lg border border-border bg-muted/40 object-contain" />
+                      <img src={item.image_url} alt="" width={36} height={36} loading="lazy" className="size-8 shrink-0 rounded border border-border bg-muted/40 object-contain" />
                     )}
-                    <span className="min-w-0 truncate font-medium" title={item.item_name}>{item.item_name}</span>
+                    <Tooltip content={item.item_name}><span className="min-w-0 truncate font-medium" tabIndex={0}>{item.item_name}</span></Tooltip>
                   </div>
                 </td>
                 <td className="text-right tabular-nums">{item.requested_qty}</td>

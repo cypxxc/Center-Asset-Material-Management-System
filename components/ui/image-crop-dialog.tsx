@@ -105,8 +105,8 @@ export function ImageCropDialog({ isOpen, imageSrc, onConfirm, onCancel }: Image
   if (!isOpen || !imageSrc) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-5 text-card-foreground">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 animate-in fade-in duration-200">
+      <div className="w-full max-w-lg rounded border border-border bg-card p-6 shadow-2xl space-y-5 text-card-foreground">
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div>
             <h3 className="text-base font-bold text-card-foreground">ปรับแต่งและครอบรูปภาพ</h3>
@@ -128,10 +128,10 @@ export function ImageCropDialog({ isOpen, imageSrc, onConfirm, onCancel }: Image
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-muted/40 cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded border border-border bg-muted/40 cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
         >
           {/* Grid Guide Overlay */}
-          <div className="absolute inset-0 z-10 pointer-events-none border-2 border-primary/60 rounded-xl grid grid-cols-3 grid-rows-3">
+          <div className="absolute inset-0 z-10 pointer-events-none border-2 border-primary/60 rounded grid grid-cols-3 grid-rows-3">
             <div className="border-r border-b border-primary/20" />
             <div className="border-r border-b border-primary/20" />
             <div className="border-b border-primary/20" />
@@ -159,7 +159,7 @@ export function ImageCropDialog({ isOpen, imageSrc, onConfirm, onCancel }: Image
         </div>
 
         {/* Control Tools */}
-        <div className="flex items-center justify-between gap-4 bg-muted/30 p-3 rounded-xl border border-border">
+        <div className="flex items-center justify-between gap-4 bg-muted/30 p-3 rounded border border-border">
           <div className="flex items-center gap-2 flex-1">
             <ZoomOut className="h-4 w-4 text-muted-foreground shrink-0" />
             <input
@@ -169,7 +169,7 @@ export function ImageCropDialog({ isOpen, imageSrc, onConfirm, onCancel }: Image
               step="0.1"
               value={zoom}
               onChange={(e) => setZoom(parseFloat(e.target.value))}
-              className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+              className="w-full h-1.5 bg-muted rounded appearance-none cursor-pointer accent-primary"
             />
             <ZoomIn className="h-4 w-4 text-muted-foreground shrink-0" />
           </div>

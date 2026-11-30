@@ -5,7 +5,7 @@ export function MetricsGridSkeleton() {
  data-testid="metrics-grid-skeleton"
  >
  {[1, 2, 3, 4].map((i) => (
- <div key={i} className="rounded-xl border border-border bg-card p-5 shadow-2xs flex flex-col justify-between gap-4 animate-pulse">
+ <div key={i} className="rounded border border-border bg-card p-5 shadow-2xs flex flex-col justify-between gap-4 animate-pulse">
  <div>
  <div className="flex items-center justify-between">
  <div className="h-4 w-28 bg-muted rounded" />
@@ -26,7 +26,7 @@ export function CategoryListSkeleton() {
  return (
  <div className="flex flex-col gap-4 sm:gap-5 h-full">
  <div
- className="overflow-hidden rounded-xl border border-border bg-card p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between animate-pulse"
+ className="overflow-hidden rounded border border-border bg-card p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between animate-pulse"
  data-testid="category-list-skeleton"
  >
  <div className="pb-2.5 border-b border-border/40 flex items-center justify-between">
@@ -38,12 +38,12 @@ export function CategoryListSkeleton() {
  </div>
  <div className="grid grid-cols-2 gap-1.5 mt-2 pt-2 border-t border-border/40">
  {[1, 2, 3, 4].map((i) => (
- <div key={i} className="h-7 bg-muted/60 rounded-md" />
+ <div key={i} className="h-7 bg-muted/60 rounded" />
  ))}
  </div>
  </div>
 
- <div className="overflow-hidden rounded-xl border border-border bg-card p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between flex-1 animate-pulse">
+ <div className="overflow-hidden rounded border border-border bg-card p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between flex-1 animate-pulse">
  <div className="pb-2.5 border-b border-border/40 flex items-center justify-between">
  <div className="h-4 w-40 bg-muted rounded" />
  <div className="h-4 w-14 bg-muted rounded" />
@@ -59,7 +59,7 @@ export function CategoryListSkeleton() {
  </div>
  <div className="h-3 w-20 bg-muted rounded" />
  </div>
- <div className="h-1.5 w-full bg-muted rounded-full" />
+ <div className="h-1.5 w-full bg-muted rounded" />
  </div>
  ))}
  </div>
@@ -74,7 +74,7 @@ export function ActionQueueSkeleton() {
  <div
  id="action-queue"
  data-testid="action-queue-skeleton"
- className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs flex flex-col h-full animate-pulse scroll-mt-6"
+ className="overflow-hidden rounded border border-border bg-card shadow-2xs flex flex-col h-full animate-pulse scroll-mt-6"
  >
  {/* Header */}
  <div className="px-4 py-3 sm:px-4.5 sm:py-3.5 border-b border-border/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
@@ -82,14 +82,14 @@ export function ActionQueueSkeleton() {
  <div className="h-4 w-44 bg-muted rounded mb-1" />
  <div className="h-3 w-60 bg-muted rounded" />
  </div>
- <div className="h-5 w-24 bg-muted rounded-full" />
+ <div className="h-5 w-24 bg-muted rounded" />
  </div>
 
  {/* Tabs */}
  <div className="px-4 sm:px-4.5 py-2 border-b border-border/40 bg-muted/20 flex items-center">
- <div className="inline-flex items-center p-0.5 rounded-lg bg-muted/50 border border-border/40 gap-1">
- <div className="h-6 w-28 bg-muted rounded-md" />
- <div className="h-6 w-24 bg-muted rounded-md" />
+ <div className="inline-flex items-center p-0.5 rounded bg-muted/50 border border-border/40 gap-1">
+ <div className="h-6 w-28 bg-muted rounded" />
+ <div className="h-6 w-24 bg-muted rounded" />
  </div>
  </div>
 
@@ -102,15 +102,15 @@ export function ActionQueueSkeleton() {
  className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
  >
  <div className="flex items-center gap-2.5">
- <div className="w-8 h-8 rounded-md bg-muted shrink-0" />
+ <div className="w-8 h-8 rounded bg-muted shrink-0" />
  <div className="space-y-1">
  <div className="h-3.5 w-36 bg-muted rounded" />
  <div className="h-2.5 w-24 bg-muted rounded" />
  </div>
  </div>
  <div className="flex items-center gap-2">
- <div className="h-5 w-14 bg-muted rounded-full" />
- <div className="h-6 w-14 bg-muted rounded-md" />
+ <div className="h-5 w-14 bg-muted rounded" />
+ <div className="h-6 w-14 bg-muted rounded" />
  </div>
  </div>
  ))}

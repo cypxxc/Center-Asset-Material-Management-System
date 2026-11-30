@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
@@ -575,25 +576,26 @@ function ItemsExplorerSession({
         <div
           data-testid="focus-mode-backdrop"
           onClick={() => setIsFocusMode(false)}
-          className="fixed inset-0 bg-background/80 backdrop-blur-sm z-30 transition-opacity"
+          className="fixed inset-0 bg-background/80 z-30 transition-opacity"
           aria-hidden="true"
         />
       )}
       <div className="flex min-h-0 flex-1 min-w-0 overflow-hidden">
         {/* Main Content Area */}
-        <main
+        <section
+          aria-labelledby="items-explorer-title"
           data-testid={isFocusMode ? "focus-mode-container" : undefined}
           className={cn(
             "flex flex-1 flex-col min-w-0 overflow-hidden bg-background",
-            isFocusMode && "fixed inset-2 md:inset-4 z-40 rounded-2xl shadow-2xl border border-border bg-card"
+            isFocusMode && "fixed inset-2 md:inset-4 z-40 rounded shadow-2xl border border-border bg-card"
           )}
         >
           {/* ZONE 1: Page Header (Title + Summary Badge + Primary Actions & View Controls) */}
-          <div className="shrink-0 border-b border-border bg-card px-4 sm:px-6 h-14 flex items-center">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
+          <div className="shrink-0 border-b border-border bg-card px-4 py-2 sm:px-6 min-h-14 flex items-center">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 w-full">
               {/* Left: Dynamic Main Title, Count Badge & Official Badge */}
               <div className="flex items-center gap-2.5 min-w-0">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-none truncate">
+                <h1 id="items-explorer-title" className="text-lg leading-relaxed font-semibold text-foreground min-w-0 break-words">
                   {params.is_central === 'true' || params.is_central === '1'
                     ? 'วัสดุ - ครุภัณฑ์คงคลัง'
                     : params.type === 'material'
@@ -602,40 +604,38 @@ function ItemsExplorerSession({
                       ? 'รายการทะเบียนครุภัณฑ์'
                       : 'รายการคลัง'}
                 </h1>
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 border border-primary/20 shrink-0">
+                <span className="inline-flex items-center rounded bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-foreground border border-primary/20 shrink-0">
                   {total.toLocaleString()} รายการ
                 </span>
               </div>
 
               {/* Right: View Controls & Primary Action Button */}
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2">
                 {/* Focus Controls */}
-                <div className="flex shrink-0 items-center rounded-lg border border-border bg-muted/60 p-0.5 shadow-2xs">
-                  <button
+                <div className="flex shrink-0 items-center rounded border border-border bg-muted/60 p-0.5 shadow-2xs">
+                  <Tooltip content={isFocusMode ? 'โฟกัสตาราง' : 'ขยายเต็มหน้าจอ'}><button
                     type="button"
                     onClick={() => setIsFocusMode(!isFocusMode)}
                     className={cn(
-                      'flex h-7 w-7 items-center justify-center rounded-md transition-all cursor-pointer',
+                      'flex h-7 w-7 items-center justify-center rounded transition-all cursor-pointer',
                       isFocusMode
                         ? 'bg-card text-primary font-semibold shadow-xs border border-border/50'
                         : 'text-muted-foreground hover:text-foreground hover:bg-card/50'
                     )}
-                    title={isFocusMode ? 'โฟกัสตาราง' : 'ขยายเต็มหน้าจอ'}
                     aria-label={isFocusMode ? 'โฟกัสตาราง' : 'ขยายเต็มหน้าจอ'}
                     aria-pressed={isFocusMode}
                   >
                     {isFocusMode ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-                  </button>
+                  </button></Tooltip>
                   {isFocusMode && (
-                    <button
+                    <Tooltip content="ปิดโหมดโฟกัส"><button
                       type="button"
                       onClick={() => setIsFocusMode(false)}
-                      className="flex h-7 w-7 items-center justify-center rounded-md transition-all cursor-pointer text-muted-foreground hover:text-destructive hover:bg-card/50"
-                      title="ปิดโหมดโฟกัส"
+                      className="flex h-7 w-7 items-center justify-center rounded transition-all cursor-pointer text-muted-foreground hover:text-destructive hover:bg-card/50"
                       aria-label="ปิดโหมดโฟกัส"
                     >
                       <X className="h-3.5 w-3.5" />
-                    </button>
+                    </button></Tooltip>
                   )}
                 </div>
 
@@ -646,7 +646,7 @@ function ItemsExplorerSession({
                       setEditingItem(null)
                       setIsSheetOpen(true)
                     }}
-                    className="h-8 rounded-lg font-medium text-xs px-3.5 gap-1.5 shadow-xs transition-all cursor-pointer inline-flex items-center shrink-0 border border-primary bg-background text-primary hover:bg-primary/10"
+                    className="inline-flex min-h-9 shrink-0 items-center rounded bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:brightness-90"
                   >
                     <span>ขึ้นทะเบียนใหม่</span>
                   </button>
@@ -656,7 +656,7 @@ function ItemsExplorerSession({
           </div>
 
           {/* ZONE 2: Data Controls & Filter Bar (Search + Dropdown Filters + Export) */}
-          <div className="shrink-0 border-b border-border bg-card/60 px-4 py-2.5 sm:px-6">
+          <div className="shrink-0 border-b border-border bg-card px-4 py-2.5 sm:px-6">
             <ItemsFilterBar
               assetOnly={basePath === '/items'}
               materialOnly={basePath === '/materials'}
@@ -710,8 +710,8 @@ function ItemsExplorerSession({
 
           <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
             {isPending && (
-              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/40 backdrop-blur-[1px] transition-all duration-200">
-                <div className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-card shadow-xl border border-border animate-in zoom-in-95 duration-200">
+              <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/40 transition-all duration-200">
+                <div className="flex flex-col items-center gap-2 p-4 rounded bg-card shadow-xl border border-border animate-in zoom-in-95 duration-200">
                   <div className="h-6 w-6 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary" />
                   <span className="text-xs font-bold text-muted-foreground">กำลังดึงข้อมูล...</span>
                 </div>
@@ -750,7 +750,10 @@ function ItemsExplorerSession({
             <div
               ref={scrollContainerRef}
               data-testid="items-scroll"
-              className={cn("flex-1 min-h-0 min-w-0 overflow-auto transition-opacity duration-200", isPending && "opacity-50 pointer-events-none")}
+              role="region"
+              aria-label="ตารางทะเบียนรายการ"
+              tabIndex={0}
+              className={cn("flex-1 min-h-0 min-w-0 overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring transition-opacity duration-200", isPending && "opacity-50 pointer-events-none")}
             >
               <ItemsList
                 items={currentItems}
@@ -773,67 +776,67 @@ function ItemsExplorerSession({
                 onUpdateStatus={handleUpdateItemStatus}
               />
             </div>
-            {/* Visual gradient indicator on right edge when more columns are available */}
-            {canScrollRight && (
-              <div
-                className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background/70 to-transparent flex items-center justify-end pr-1 z-20 transition-opacity duration-200"
-                aria-hidden="true"
-              />
-            )}
           </div>
 
-          <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground shadow-inner z-10 min-w-0">
+          <ItemsBulkBar
+            selectedCount={selectedItemIds.length}
+            userCanWrite={userCanWrite}
+            userCanDelete={userCanDelete}
+            canPrintBatch={selectedItemsData.length === selectedItemIds.length}
+            showPrintButton={currentItems.filter(item => selectedItemIds.includes(item.id)).every(item => item.item_type === 'asset')}
+            onBatchPrint={() => setIsBatchPrintOpen(true)}
+            onBulkDelete={handleBulkDelete}
+            onEdit={selectedItemIds.length === 1 && currentItems.some(item => item.id === selectedItemIds[0])
+              ? () => handleEditItem(currentItems.find(item => item.id === selectedItemIds[0])!)
+              : undefined}
+            onClearSelection={() => setSelectedItemIds([])}
+          />
+
+          <footer className="flex min-h-12 flex-wrap gap-3 py-2.5 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-xs text-muted-foreground z-10 min-w-0">
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 min-w-0">
-              <span className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
+              <span className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0">
                 {currentTotal > 0
                   ? `แสดง ${(currentPage - 1) * effectivePageSize + 1}–${Math.min(currentPage * effectivePageSize, currentTotal)} จาก ${currentTotal.toLocaleString()} รายการ`
                   : 'แสดง 0 จาก 0 รายการ'}
               </span>
-              {selectedItemIds.length > 0 && (
-                <span className="text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 bg-primary/10 px-2.5 py-1 rounded-md border border-primary/20 font-bold text-xs shrink-0 select-none">
-                  เลือกอยู่ {selectedItemIds.length} รายการ
-                </span>
-              )}
             </div>
 
             {/* Right: Column Steppers + Server-Side Pagination Controls */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              {/* Horizontal Column Scroll Steppers */}
-              <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border border-border shadow-2xs">
-                <button
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded border border-border shadow-2xs">
+                <Tooltip content="คอลัมน์ฝั่งซ้าย (คลิกเพื่อเลื่อนกลับไปทางซ้าย)"><button
                   type="button"
                   onClick={() => scrollHorizontally(-420)}
                   className={cn(
-                    "flex h-8 px-2.5 items-center gap-1 rounded-md text-xs transition-all cursor-pointer border font-semibold shadow-2xs",
+                    "flex h-8 px-2.5 items-center gap-1 rounded text-xs transition-all cursor-pointer border font-semibold shadow-2xs",
                     isAtLeft
-                      ? "border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs"
-                      : "border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-card hover:text-foreground"
+                      ? "border-primary/40 bg-primary/10 text-foreground shadow-xs"
+                      : "border-transparent text-muted-foreground hover:bg-card hover:text-foreground"
                   )}
-                  title="คอลัมน์ฝั่งซ้าย (คลิกเพื่อเลื่อนกลับไปทางซ้าย)"
                   aria-label="คอลัมน์ฝั่งซ้าย"
                 >
-                  <span className="text-[11px]">คอลัมน์ซ้าย</span>
-                </button>
-                <button
+                  <span className="text-xs">คอลัมน์ซ้าย</span>
+                </button></Tooltip>
+                <Tooltip content="คอลัมน์ฝั่งขวา (คลิกเพื่อเลื่อนไปดูคอลัมน์ทางขวา)" disabledTrigger={!canScrollRight}><button
                   type="button"
                   onClick={() => scrollHorizontally(420)}
+                  disabled={!canScrollRight}
                   className={cn(
-                    "flex h-8 px-2.5 items-center gap-1 rounded-md text-xs transition-all cursor-pointer border font-semibold shadow-2xs",
+                    "flex h-8 px-2.5 items-center gap-1 rounded text-xs transition-all cursor-pointer border font-semibold shadow-2xs disabled:cursor-default disabled:opacity-70",
                     !isAtLeft
-                      ? "border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs"
-                      : "border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-card hover:text-foreground"
+                      ? "border-primary/40 bg-primary/10 text-foreground shadow-xs"
+                      : "border-transparent text-muted-foreground hover:bg-card hover:text-foreground"
                   )}
-                  title="คอลัมน์ฝั่งขวา (คลิกเพื่อเลื่อนไปดูคอลัมน์ทางขวา)"
                   aria-label="คอลัมน์ฝั่งขวา"
                 >
-                  <span className="text-[11px]">ดูคอลัมน์ขวา</span>
-                </button>
+                  <span className="text-xs">ดูคอลัมน์ขวา</span>
+                </button></Tooltip>
               </div>
 
               <div className="h-5 w-px bg-border/80 hidden sm:block" />
 
               {/* Server-Side Pagination Controls */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -845,7 +848,7 @@ function ItemsExplorerSession({
                   ก่อนหน้า
                 </Button>
 
-                <div className="flex items-center gap-1">
+                <div className="hidden items-center gap-1 sm:flex">
                   {getPageNumbers(currentPage, totalPagesCalculated).map((item, idx) => {
                     if (item === 'ellipsis') {
                       return (
@@ -864,10 +867,10 @@ function ItemsExplorerSession({
                         aria-current={isCurrent ? 'page' : undefined}
                         aria-label={`หน้า ${item}`}
                         className={cn(
-                          'flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer select-none',
+                          'flex h-8 min-w-8 items-center justify-center rounded border px-2 text-xs font-semibold transition-colors cursor-pointer select-none',
                           isCurrent
-                            ? 'border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs font-bold'
-                            : 'border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-muted hover:text-foreground'
+                            ? 'border-primary/40 bg-primary/10 text-foreground shadow-xs font-bold'
+                            : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
                         {item}
@@ -889,7 +892,7 @@ function ItemsExplorerSession({
               </div>
             </div>
           </footer>
-        </main>
+        </section>
 
         {/* Adaptive Detail Inspector: Docked split-pane on desktop, slide-over drawer on mobile */}
         <Inspector
@@ -900,21 +903,6 @@ function ItemsExplorerSession({
           onCopy={copyReference}
         />
       </div>
-
-      {/* Floating Bulk Actions Toolbar */}
-      <ItemsBulkBar
-        selectedCount={selectedItemIds.length}
-        userCanWrite={userCanWrite}
-        userCanDelete={userCanDelete}
-        canPrintBatch={selectedItemsData.length === selectedItemIds.length}
-        showPrintButton={currentItems.filter(item => selectedItemIds.includes(item.id)).every(item => item.item_type === 'asset')}
-        onBatchPrint={() => setIsBatchPrintOpen(true)}
-        onBulkDelete={handleBulkDelete}
-        onEdit={selectedItemIds.length === 1 && currentItems.some(item => item.id === selectedItemIds[0])
-          ? () => handleEditItem(currentItems.find(item => item.id === selectedItemIds[0])!)
-          : undefined}
-        onClearSelection={() => setSelectedItemIds([])}
-      />
 
       <AssetTagModal
         isOpen={isBatchPrintOpen || Boolean(singlePrintItem) || Boolean(locationPrintItems)}
@@ -940,8 +928,8 @@ function ItemsExplorerSession({
 
       {/* Blocking Error Modal */}
       {blockingError && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 animate-in fade-in duration-200">
+          <div className="w-full max-w-sm rounded border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                 <AlertCircle className="size-7" />
@@ -953,7 +941,7 @@ function ItemsExplorerSession({
               <button
                 type="button"
                 onClick={() => setBlockingError(null)}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center cursor-pointer"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs py-2.5 rounded transition-all shadow-md flex items-center justify-center cursor-pointer"
               >
                 ตกลง
               </button>

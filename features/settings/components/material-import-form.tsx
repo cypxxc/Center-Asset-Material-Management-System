@@ -1,5 +1,6 @@
 'use client'
 
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { useEffect, useRef, useState } from 'react'
 import { ImportUploadPanel, ImportFormatGuide, ImportResult } from './import-form-ui'
 import { importItemsBulk } from '@/features/items/actions'
@@ -79,14 +80,14 @@ export function MaterialImportForm({ onBusyChange }: { onBusyChange: (busy: bool
       }} />
 
       {prepared && (
-        <section aria-label="สรุปไฟล์วัสดุ" className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+        <section aria-label="สรุปไฟล์วัสดุ" className="space-y-4 rounded border border-border bg-card p-4 sm:p-6">
           <h3 className="font-semibold">สรุปไฟล์ที่ตรวจสอบแล้ว</h3>
           <ul className="divide-y divide-border">
             {prepared.files.map((file, index) => <li key={`${file.name}-${index}`} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span className="min-w-0 break-words">{file.name}</span><span>{file.count} รายการ · {file.value === null ? 'มูลค่าไม่ครบ (มีรายการไม่ระบุราคา)' : `${file.value.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`}{file.asOf ? ` · ยอด ณ ${formatDate(file.asOf)}` : ''}</span></li>)}
           </ul>
           <p className="text-sm font-medium">รวม {prepared.records.length} รายการ · ยอดศูนย์ {prepared.records.filter(row => row.quantity === 0).length} รายการ</p>
           <p className="text-sm">{prepared.files.some(file => file.value === null) ? 'มูลค่ารวมไม่ครบ เนื่องจากมีรายการไม่ระบุราคา' : `มูลค่าตามไฟล์ ${prepared.files.reduce((sum, file) => sum + (file.value ?? 0), 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`} · ยอดตามไฟล์ที่เลือก</p>
-          {prepared.issues.length > 0 && <details className="rounded-lg border border-border p-3 text-sm"><summary className="cursor-pointer font-medium">ข้อสังเกตจากต้นฉบับ {prepared.issues.length} จุด (คงข้อมูลเดิม)</summary><ul className="mt-3 max-h-52 space-y-2 overflow-y-auto text-xs text-muted-foreground">{prepared.issues.map((issue, index) => <li key={index}>{issue.item_name}: {issue.issue}</li>)}</ul></details>}
+          {prepared.issues.length > 0 && <details className="rounded border border-border p-3 text-sm"><summary className="cursor-pointer font-medium">ข้อสังเกตจากต้นฉบับ {prepared.issues.length} จุด (คงข้อมูลเดิม) <DropdownChevron /></summary><ul className="mt-3 max-h-52 space-y-2 overflow-y-auto text-xs text-muted-foreground">{prepared.issues.map((issue, index) => <li key={index}>{issue.item_name}: {issue.issue}</li>)}</ul></details>}
         </section>
       )}
       {result && <ImportResult success={result.success} message={result.message} />}

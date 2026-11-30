@@ -96,7 +96,7 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open && !isSubmitting) onClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
         <Dialog.Content
           aria-describedby={undefined}
           onInteractOutside={(event) => event.preventDefault()}
@@ -105,11 +105,11 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
         >
           <div className="flex min-w-0 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-4 py-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-muted-foreground">รายละเอียดครุภัณฑ์</p>
+              <p className="text-xs font-semibold text-muted-foreground">รายละเอียดครุภัณฑ์</p>
               <Dialog.Title className="text-sm font-extrabold sm:text-base">รับคืนครุภัณฑ์</Dialog.Title>
             </div>
             <Dialog.Close asChild>
-              <Button variant="outline" size="icon" className="size-8 shrink-0 rounded-lg bg-muted/60 text-muted-foreground sm:size-9" disabled={isSubmitting} aria-label="ปิด">
+              <Button variant="outline" size="icon" className="size-8 shrink-0 rounded bg-muted/60 text-muted-foreground sm:size-9" disabled={isSubmitting} aria-label="ปิด">
                 <X className="size-4" />
               </Button>
             </Dialog.Close>
@@ -118,19 +118,19 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
           <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 sm:p-5">
               {error && (
-                <div role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
+                <div role="alert" className="rounded border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
                   {error}
                 </div>
               )}
 
               {/* Item Info Card */}
-              <div className="rounded-xl border border-border bg-muted/30 p-3 space-y-2">
+              <div className="rounded border border-border bg-muted/30 p-3 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="break-words text-xs font-semibold text-foreground">{item.item_name}</p>
-                    <p className="break-all font-mono text-[11px] text-muted-foreground">{item.asset_no || 'ไม่ระบุเลขครุภัณฑ์'}</p>
+                    <p className="break-all font-mono text-xs text-muted-foreground">{item.asset_no || 'ไม่ระบุเลขครุภัณฑ์'}</p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  <span className="inline-flex shrink-0 items-center rounded border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
                     ครุภัณฑ์
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                   value={returnDate}
                   onChange={(e) => setReturnDate(e.target.value)}
                   disabled={isSubmitting}
-                  className="h-9 w-full rounded-lg border border-input bg-background px-3 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
+                  className="h-9 w-full rounded border border-input bg-background px-3 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 />
               </div>
 
@@ -167,16 +167,16 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                     onClick={() => setCondition('normal')}
                     disabled={isSubmitting}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
+                      'flex items-center justify-center gap-2 rounded border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'normal'
-                        ? 'border-emerald-600 dark:border-emerald-500'
+                        ? 'border-emerald-600'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
                     <span
                       className={cn(
                         'text-xs font-semibold',
-                        condition === 'normal' ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'
+                        condition === 'normal' ? 'text-emerald-600' : 'text-foreground'
                       )}
                     >
                       ปกติ
@@ -188,16 +188,16 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                     onClick={() => setCondition('damaged')}
                     disabled={isSubmitting}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
+                      'flex items-center justify-center gap-2 rounded border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'damaged'
-                        ? 'border-amber-600 dark:border-amber-500'
+                        ? 'border-amber-600'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
                     <span
                       className={cn(
                         'text-xs font-semibold',
-                        condition === 'damaged' ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'
+                        condition === 'damaged' ? 'text-amber-600' : 'text-foreground'
                       )}
                     >
                       ชำรุด
@@ -219,7 +219,7 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="ระบุเหตุผลในการคืนครุภัณฑ์..."
                   disabled={isSubmitting}
-                  className="w-full rounded-lg border border-input bg-background p-2.5 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
+                  className="w-full rounded border border-input bg-background p-2.5 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 />
               </div>
 
@@ -229,27 +229,27 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                   สถานที่จัดเก็บหลังรับคืน (ต้นทางเดิมก่อนสั่งจ่าย)
                 </label>
                 {isLoadingOrigin ? (
-                  <div className="flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-muted/20 px-3 text-xs text-muted-foreground">
+                  <div className="flex h-9 w-full items-center gap-2 rounded border border-input bg-muted/20 px-3 text-xs text-muted-foreground">
                     <Loader2 className="size-3.5 animate-spin" />
                     <span>กำลังตรวจสอบสถานที่ต้นทางเดิม...</span>
                   </div>
                 ) : originLocation ? (
-                  <div className="flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-input bg-muted/20 px-3 text-xs text-foreground">
+                  <div className="flex h-9 w-full items-center justify-between gap-2 rounded border border-input bg-muted/20 px-3 text-xs text-foreground">
                     <div className="flex items-center gap-2 min-w-0">
                       <MapPin className="size-3.5 text-muted-foreground shrink-0" />
                       <span className="truncate font-medium">{originLocation.name}</span>
                     </div>
-                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground font-medium">
+                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-medium">
                       ต้นทางเดิม
                     </span>
                   </div>
                 ) : (
                   <div className="space-y-1.5">
-                    <div className="flex h-9 w-full items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 text-xs font-medium text-destructive">
+                    <div className="flex h-9 w-full items-center gap-2 rounded border border-destructive/30 bg-destructive/5 px-3 text-xs font-medium text-destructive">
                       <AlertTriangle className="size-3.5 shrink-0" />
                       <span>ไม่พบข้อมูลสถานที่ต้นทางเดิม</span>
                     </div>
-                    <p role="alert" className="text-[11px] text-destructive">
+                    <p role="alert" className="text-xs text-destructive">
                       ไม่พบประวัติสถานที่ต้นทางก่อนสั่งจ่าย ระบบป้องกันการบันทึก กรุณาตรวจสอบหรือระบุข้อมูลต้นทางในระบบก่อนทำรายการ
                     </p>
                   </div>

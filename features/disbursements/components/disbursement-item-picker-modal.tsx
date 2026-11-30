@@ -182,7 +182,7 @@ function DisbursementItemPickerModalContent({
 
  return (
  <div
- className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-3 sm:p-4 animate-in fade-in duration-150"
+ className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4 animate-in fade-in duration-150"
  onClick={onClose}
  >
  <div
@@ -190,27 +190,27 @@ function DisbursementItemPickerModalContent({
  role="dialog"
  aria-modal="true"
  aria-labelledby="item-picker-title"
- className="w-full max-w-4xl bg-card border border-border rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-150"
+ className="w-full max-w-4xl bg-card border border-border rounded shadow-2xl flex flex-col max-h-[calc(100dvh-1.5rem)] overflow-hidden animate-in zoom-in-95 duration-150"
  onClick={(e) => e.stopPropagation()}
  >
  {/* Header */}
- <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-border bg-muted/40">
+ <div className="flex shrink-0 items-start justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-border bg-muted/40">
  <div className="flex items-center gap-2.5">
- <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+ <div className="p-1.5 rounded bg-primary/10 text-primary">
  <Package className="h-5 w-5" />
  </div>
  <div>
- <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
  <h2 id="item-picker-title" className="text-sm font-bold text-foreground">
  {transactionType === 'material_issue' ? 'เลือกวัสดุจากคลัง' : 'เลือกครุภัณฑ์จากคลัง'}
  </h2>
- <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary text-secondary-foreground">
+ <span className="px-2 py-0.5 rounded text-xs font-medium bg-secondary text-secondary-foreground">
  {transactionType === 'material_issue' && 'วัสดุสิ้นเปลือง'}
  {transactionType === 'asset_handover' && 'ครุภัณฑ์ (ส่งมอบ)'}
  {transactionType === 'asset_borrow' && 'ของส่วนกลาง (ยืมใช้งาน)'}
  </span>
  </div>
- <p className="text-[11px] text-muted-foreground">
+ <p className="text-xs text-muted-foreground">
  {transactionType === 'material_issue'
  ? 'ค้นหาและเลือกวัสดุที่ต้องการนำเข้าเอกสารเบิกจ่าย'
  : transactionType === 'asset_borrow'
@@ -235,7 +235,7 @@ function DisbursementItemPickerModalContent({
  <div className="flex flex-col sm:flex-row gap-2">
  {/* Search Input */}
  <div className="relative flex-1">
- <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+ <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
  <input
  ref={searchInputRef}
  type="text"
@@ -243,7 +243,7 @@ function DisbursementItemPickerModalContent({
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder="ค้นหาชื่อวัสดุ, รหัสครุภัณฑ์, Serial Number หรือหมวดหมู่..."
  aria-label="ค้นหาวัสดุหรือครุภัณฑ์"
- className="w-full pl-8 pr-8 py-1.5 rounded-lg border border-input bg-background text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+ className="min-h-10 w-full pl-8 pr-8 rounded border border-input bg-background text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
  />
  {searchTerm && (
  <Button
@@ -286,10 +286,10 @@ function DisbursementItemPickerModalContent({
  onChange={(e) => setHideOutOfStock(e.target.checked)}
  className="rounded border-input text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
  />
- <span className="text-[11px]">ซ่อนรายการที่หมดสต็อก (คงเหลือ 0)</span>
+ <span className="text-xs">ซ่อนรายการที่หมดสต็อก (คงเหลือ 0)</span>
  </label>
 
- <span className="text-muted-foreground text-[11px]">
+ <span className="text-muted-foreground text-xs">
  พบ <strong>{filteredItems.length}</strong> รายการ
  </span>
  </div>
@@ -300,7 +300,7 @@ function DisbursementItemPickerModalContent({
  variant="ghost"
  size="xs"
  onClick={handleToggleSelectAll}
- className="gap-1 text-[11px] font-medium text-primary hover:bg-primary/10"
+ className="gap-1 text-xs font-medium text-primary hover:bg-primary/10"
  >
  {allVisibleSelected ? (
  <>
@@ -317,18 +317,18 @@ function DisbursementItemPickerModalContent({
  </div>
 
  {/* Items Data Table */}
- <div className="flex-1 overflow-y-auto min-h-[240px] max-h-[460px]">
+ <div role="region" aria-labelledby="item-picker-title" tabIndex={0} className="flex-1 overflow-auto min-h-0 max-h-[460px] focus-visible:-outline-offset-2">
  {filteredItems.length === 0 ? (
  <div className="py-12 px-4 text-center space-y-2">
  <Package className="h-10 w-10 mx-auto text-muted-foreground/40" />
  <p className="text-xs font-semibold text-foreground">ไม่พบวัสดุที่ตรงกับเงื่อนไขการค้นหา</p>
- <p className="text-[11px] text-muted-foreground">
+ <p className="text-xs text-muted-foreground">
  ลองปรับคำค้นหา หรือปิดตัวกรอง &quot;ซ่อนรายการที่หมดสต็อก&quot;
  </p>
  </div>
  ) : (
- <table className="table-data-uniform w-full text-left border-collapse text-xs">
- <thead className="sticky top-0 z-10 bg-muted/90 backdrop-blur-xs border-b border-border text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <table className="table-data-uniform w-full min-w-[42rem] text-left border-collapse text-xs">
+ <thead className="sticky top-0 z-10 bg-muted border-b border-border text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  <tr>
  <th className="py-2 px-3 w-10 text-center">เลือก</th>
  <th className="py-2 px-3 w-32">รหัส / เลขครุภัณฑ์</th>
@@ -369,7 +369,7 @@ function DisbursementItemPickerModalContent({
  </td>
 
  {/* Asset / Code */}
- <td className="py-2 px-3 font-mono text-[11px] text-muted-foreground max-w-[130px]">
+ <td className="py-2 px-3 font-mono text-xs text-muted-foreground max-w-[130px]">
  <TruncatedTextTooltip
  text={item.asset_no || item.serial_no || '-'}
  as="span"
@@ -387,12 +387,12 @@ function DisbursementItemPickerModalContent({
  className="text-foreground truncate max-w-[320px] block"
  />
  {(item.is_central || (item.note && item.note.includes('ส่วนกลาง'))) && (
- <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300/40">
+ <span className="inline-flex items-center px-1.5 py-0.2 rounded text-xs font-medium bg-success-surface text-success-ink border border-success-border">
  ส่วนกลาง
  </span>
  )}
  </div>
- <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-muted-foreground">
+ <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
  {item.serial_no && item.asset_no && (
  <TruncatedTextTooltip
  text={`S/N: ${item.serial_no}`}
@@ -426,7 +426,7 @@ function DisbursementItemPickerModalContent({
  </td>
 
  {/* Category */}
- <td className="py-2 px-3 text-[11px] text-muted-foreground max-w-[120px]">
+ <td className="py-2 px-3 text-xs text-muted-foreground max-w-[120px]">
  <TruncatedTextTooltip
  text={item.category?.name || '-'}
  as="span"
@@ -437,7 +437,7 @@ function DisbursementItemPickerModalContent({
  {/* Stock Quantity */}
  <td className="py-2 px-3 text-right">
  <span
- className={`inline-flex items-baseline justify-end gap-1 font-mono font-semibold px-2 py-0.5 rounded text-[11px] ${
+ className={`inline-flex items-baseline justify-end gap-1 font-mono font-semibold px-2 py-0.5 rounded text-xs ${
  isOutOfStock
  ? 'bg-rose-100 text-rose-700 '
  : 'bg-emerald-100 text-emerald-800 '
@@ -447,7 +447,7 @@ function DisbursementItemPickerModalContent({
  <TruncatedTextTooltip
  text={item.unit?.name || 'หน่วย'}
  as="span"
- className="font-normal text-[10px] opacity-80 truncate max-w-[36px]"
+ className="font-normal text-xs opacity-80 truncate max-w-[36px]"
  />
  </span>
  </td>
@@ -455,16 +455,16 @@ function DisbursementItemPickerModalContent({
  {/* Status / Action */}
  <td className="py-2 px-3 text-center">
  {isAlreadyAdded ? (
- <span className="text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+ <span className="text-xs font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
  เพิ่มแล้ว
  </span>
  ) : isSelected ? (
- <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded inline-flex items-center gap-0.5">
+ <span className="text-xs font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded inline-flex items-center gap-0.5">
  <Check className="h-3 w-3" />
  เลือกแล้ว
  </span>
  ) : (
- <span className="text-[10px] text-muted-foreground hover:text-foreground">
+ <span className="text-xs text-muted-foreground hover:text-foreground">
  คลิกเลือก
  </span>
  )}
@@ -478,7 +478,7 @@ function DisbursementItemPickerModalContent({
  </div>
 
  {/* Footer */}
- <div data-footer className="flex items-center justify-between px-4 sm:px-6 py-3 border-t border-border bg-muted/40">
+ <div data-footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-border bg-muted/40">
  <div className="text-xs">
  <span className="text-muted-foreground">เลือกรายการใหม่: </span>
  <strong className="text-foreground font-mono">{selectedIds.size}</strong>
@@ -489,7 +489,7 @@ function DisbursementItemPickerModalContent({
  variant="link"
  size="xs"
  onClick={() => setSelectedIds(new Set())}
- className="h-auto p-0 ml-3 text-[11px] text-destructive hover:underline cursor-pointer"
+ className="h-auto p-0 ml-3 text-xs text-destructive hover:underline cursor-pointer"
  >
  ล้างที่เลือก
  </Button>

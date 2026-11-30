@@ -20,7 +20,7 @@ export default async function DashboardPage() {
     <PageContainer
       maxWidth="full"
       className="p-4 sm:p-5 lg:px-6 lg:py-6"
-      contentClassName="space-y-5 sm:space-y-6"
+      contentClassName="space-y-6"
     >
       <DashboardRealtimeBoundary tables={profile.role === 'admin' ? ['items', 'audit_logs'] : ['items']} />
 
@@ -32,7 +32,7 @@ export default async function DashboardPage() {
       )}
 
       {/* 2. กราฟทะเบียนครุภัณฑ์ | กราฟทะเบียนวัสดุ */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-start">
+      <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-y-0">
         <Suspense fallback={<AcquisitionChartSkeleton />}>
           <DashboardAcquisitionChart />
         </Suspense>

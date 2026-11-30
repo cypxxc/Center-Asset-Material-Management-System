@@ -45,7 +45,7 @@ export function DisbursementTracking({ doc, canManage, slaHours = null }: { doc:
     } finally { setPending(false) }
   }
 
-  return <section aria-label="ติดตามคำขอและการได้รับของ" className="space-y-3 rounded-lg border border-border bg-card p-4">
+  return <section aria-label="ติดตามคำขอและการได้รับของ" className="space-y-3 rounded border border-border bg-card p-4">
     <h2 className="text-sm font-semibold text-foreground">ติดตามคำขอและการได้รับของ</h2>
     <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
       <div><dt className="text-muted-foreground">ส่งคำขอ</dt><dd className="mt-1 text-foreground">{timestamp(submittedAt)}</dd></div>

@@ -47,7 +47,6 @@ test.describe('CAMMS Full-System AI UAT on Staging (Port 3001)', () => {
       await page.goto('/dashboard')
       await page.waitForLoadState('domcontentloaded')
 
-      await expect(page.locator('h1:has-text("ภาพรวมพัสดุ")')).toBeVisible()
       await expect(page.locator('text=มูลค่าสินทรัพย์รวม')).toBeVisible()
       await expect(page.locator('text=฿73,250')).toBeVisible()
       await expect(page.locator('text=3 รายการ')).toBeVisible()

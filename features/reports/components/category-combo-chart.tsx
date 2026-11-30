@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { useState } from 'react'
 import { BarChart3 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -35,25 +36,25 @@ export function CategoryComboChartSkeleton({ className }: { className?: string }
  return (
  <div
  className={cn(
- 'bg-card text-card-foreground p-6 rounded-2xl border border-border/80 shadow-2xs min-h-[480px] flex flex-col justify-between animate-pulse print:hidden',
+ 'bg-card text-card-foreground p-6 rounded border border-border/80 shadow-2xs min-h-[480px] flex flex-col justify-between animate-pulse print:hidden',
  className
  )}
  data-testid="category-combo-chart-skeleton"
  >
  {/* Top KPI Strip Skeleton */}
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 mb-6 border-b border-border/80">
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4">
+ <div className="rounded border border-border/60 bg-muted/20 p-4">
  <div className="h-3 w-44 bg-muted/60 rounded mb-2" />
  <div className="h-8 w-48 bg-muted/80 rounded mb-2" />
  <div className="h-3 w-56 bg-muted/40 rounded" />
  </div>
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4">
+ <div className="rounded border border-border/60 bg-muted/20 p-4">
  <div className="h-3 w-48 bg-muted/60 rounded mb-2" />
  <div className="flex items-center justify-between mb-2">
  <div className="h-8 w-20 bg-muted/80 rounded" />
  <div className="h-4 w-28 bg-muted/50 rounded" />
  </div>
- <div className="w-full h-2 bg-muted/50 rounded-full mb-2" />
+ <div className="w-full h-2 bg-muted/50 rounded mb-2" />
  <div className="h-3 w-52 bg-muted/40 rounded" />
  </div>
  </div>
@@ -61,18 +62,18 @@ export function CategoryComboChartSkeleton({ className }: { className?: string }
  {/* Chart Header */}
  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
  <div className="flex items-center gap-2">
- <div className="w-8 h-8 rounded-lg bg-muted/60" />
+ <div className="w-8 h-8 rounded bg-muted/60" />
  <div className="h-4 w-64 bg-muted/70 rounded" />
  </div>
  <div className="flex items-center gap-3">
- <div className="h-6 w-24 bg-muted/40 rounded-md" />
- <div className="h-6 w-24 bg-muted/40 rounded-md" />
+ <div className="h-6 w-24 bg-muted/40 rounded" />
+ <div className="h-6 w-24 bg-muted/40 rounded" />
  </div>
  </div>
 
  {/* Chart Visualization Area */}
  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
- <div className="lg:col-span-8 h-[280px] bg-muted/10 border border-border/50 rounded-xl flex items-end gap-4 p-6">
+ <div className="lg:col-span-8 h-[280px] bg-muted/10 border border-border/50 rounded flex items-end gap-4 p-6">
  <div className="w-full h-[55%] bg-muted/40 rounded-t" />
  <div className="w-full h-[85%] bg-muted/40 rounded-t" />
  <div className="w-full h-[40%] bg-muted/40 rounded-t" />
@@ -81,10 +82,10 @@ export function CategoryComboChartSkeleton({ className }: { className?: string }
  </div>
  <div className="lg:col-span-4 flex flex-col justify-center space-y-3">
  <div className="h-3 w-32 bg-muted/60 rounded" />
- <div className="h-14 w-full bg-muted/20 border border-border/50 rounded-xl" />
- <div className="h-14 w-full bg-muted/20 border border-border/50 rounded-xl" />
- <div className="h-14 w-full bg-muted/20 border border-border/50 rounded-xl" />
- <div className="h-14 w-full bg-muted/20 border border-border/50 rounded-xl" />
+ <div className="h-14 w-full bg-muted/20 border border-border/50 rounded" />
+ <div className="h-14 w-full bg-muted/20 border border-border/50 rounded" />
+ <div className="h-14 w-full bg-muted/20 border border-border/50 rounded" />
+ <div className="h-14 w-full bg-muted/20 border border-border/50 rounded" />
  </div>
  </div>
  </div>
@@ -113,7 +114,7 @@ export function CategoryComboChart({
  return (
  <div
  className={cn(
- 'bg-card text-card-foreground p-6 rounded-2xl border border-border/80 shadow-2xs min-h-[480px] print:hidden',
+ 'bg-card text-card-foreground p-6 rounded border border-border/80 shadow-2xs min-h-[480px] print:hidden',
  className
  )}
  data-testid="category-combo-chart-card"
@@ -121,12 +122,12 @@ export function CategoryComboChart({
  {hasKpis && (
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 mb-6 border-b border-border/80">
  {/* Metric 1: Total Valuation */}
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4">
+ <div className="rounded border border-border/60 bg-muted/20 p-4">
  <div className="flex items-center justify-between">
- <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  มูลค่าทรัพย์สินทั้งหมด (Total Valuation)
  </p>
- <span className="text-[10px] font-mono text-muted-foreground bg-muted/60 px-2 py-0.5 rounded border border-border/40">
+ <span className="text-xs font-mono text-muted-foreground bg-muted/60 px-2 py-0.5 rounded border border-border/40">
  THB / บาท
  </span>
  </div>
@@ -140,13 +141,13 @@ export function CategoryComboChart({
  </div>
 
  {/* Metric 2: Active Rate */}
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4 flex flex-col justify-between">
+ <div className="rounded border border-border/60 bg-muted/20 p-4 flex flex-col justify-between">
  <div>
  <div className="flex items-center justify-between">
- <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  สัดส่วนวัสดุพร้อมใช้งาน (Active Rate)
  </p>
- <span className="text-xs font-mono font-semibold text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded-md border border-border/40">
+ <span className="text-xs font-mono font-semibold text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded border border-border/40">
  {safeActiveCount.toLocaleString('th-TH')} / {safeTotalCount.toLocaleString('th-TH')} รายการ
  </span>
  </div>
@@ -160,9 +161,9 @@ export function CategoryComboChart({
  </div>
  </div>
  <div className="mt-3">
- <div className="w-full h-2 bg-muted/80 rounded-full overflow-hidden">
+ <div className="w-full h-2 bg-muted/80 rounded overflow-hidden">
  <div
- className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+ className="bg-emerald-500 h-full rounded transition-all duration-300"
  style={{ width: `${activeRatePct}%` }}
  />
  </div>
@@ -176,7 +177,7 @@ export function CategoryComboChart({
  )}
 
  <div className="flex items-center gap-2.5 mb-2">
- <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+ <div className="w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
  <BarChart3 className="w-4 h-4" />
  </div>
  <div>
@@ -282,13 +283,14 @@ export function CategoryComboChart({
 
  // Polyline points for Usability Trend Line
  const linePointsString = categoriesRenderData.map((d) => `${d.lineX},${d.lineY}`).join(' ')
+ const categorySummary = (item: (typeof categoriesRenderData)[number]) =>
+   `${item.category} · พร้อมใช้ ${item.activeQty}/${item.totalQty} (${Math.round(item.usabilityRate)}%)`
 
- const hoveredItem = hoveredIndex !== null ? categoriesRenderData[hoveredIndex] : null
 
  return (
  <div
  className={cn(
- 'bg-card text-card-foreground p-6 rounded-2xl border border-border/80 shadow-2xs min-h-[480px] print:hidden',
+ 'bg-card text-card-foreground p-6 rounded border border-border/80 shadow-2xs min-h-[480px] print:hidden',
  className
  )}
  data-testid="category-combo-chart-card"
@@ -297,12 +299,12 @@ export function CategoryComboChart({
  {hasKpis && (
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 mb-6 border-b border-border/80">
  {/* Metric 1: Total Valuation */}
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4">
+ <div className="rounded border border-border/60 bg-muted/20 p-4">
  <div className="flex items-center justify-between">
- <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  มูลค่าทรัพย์สินทั้งหมด (Total Valuation)
  </p>
- <span className="text-[10px] font-mono text-muted-foreground bg-muted/60 px-2 py-0.5 rounded border border-border/40">
+ <span className="text-xs font-mono text-muted-foreground bg-muted/60 px-2 py-0.5 rounded border border-border/40">
  THB / บาท
  </span>
  </div>
@@ -316,13 +318,13 @@ export function CategoryComboChart({
  </div>
 
  {/* Metric 2: Active Rate */}
- <div className="rounded-xl border border-border/60 bg-muted/20 p-4 flex flex-col justify-between">
+ <div className="rounded border border-border/60 bg-muted/20 p-4 flex flex-col justify-between">
  <div>
  <div className="flex items-center justify-between">
- <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+ <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
  สัดส่วนวัสดุพร้อมใช้งาน (Active Rate)
  </p>
- <span className="text-xs font-mono font-semibold text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded-md border border-border/40">
+ <span className="text-xs font-mono font-semibold text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded border border-border/40">
  {safeActiveCount.toLocaleString('th-TH')} / {safeTotalCount.toLocaleString('th-TH')} รายการ
  </span>
  </div>
@@ -336,9 +338,9 @@ export function CategoryComboChart({
  </div>
  </div>
  <div className="mt-3">
- <div className="w-full h-2 bg-muted/80 rounded-full overflow-hidden">
+ <div className="w-full h-2 bg-muted/80 rounded overflow-hidden">
  <div
- className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+ className="bg-emerald-500 h-full rounded transition-all duration-500"
  style={{ width: `${activeRatePct}%` }}
  />
  </div>
@@ -354,7 +356,7 @@ export function CategoryComboChart({
  {/* Header & Legend */}
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/80">
  <div className="flex items-center gap-2.5">
- <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+ <div className="w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
  <BarChart3 className="w-4 h-4" />
  </div>
  <div>
@@ -369,19 +371,19 @@ export function CategoryComboChart({
 
  {/* Legend */}
  <div className="flex flex-wrap items-center gap-2 text-xs">
- <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/30 border border-border/60">
- <span className="w-2.5 h-2.5 rounded-xs bg-blue-500 inline-block" />
+ <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-muted/30 border border-border/60">
+ <span className="w-2.5 h-2.5 rounded bg-blue-500 inline-block" />
  <span className="font-medium text-card-foreground">
  จำนวนทั้งหมด: <span className="font-mono font-bold text-blue-600 ">{overallTotal.toLocaleString('th-TH')}</span>
  </span>
  </div>
- <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/30 border border-border/60">
- <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block" />
+ <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-muted/30 border border-border/60">
+ <span className="w-2.5 h-2.5 rounded bg-emerald-500 inline-block" />
  <span className="font-medium text-card-foreground">
  พร้อมใช้งาน: <span className="font-mono font-bold text-emerald-600 ">{overallActive.toLocaleString('th-TH')}</span>
  </span>
  </div>
- <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/30 border border-border/60">
+ <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-muted/30 border border-border/60">
  <span className="w-4 h-0.5 bg-amber-500 inline-block relative">
  <span className="w-2 h-2 rounded-full bg-amber-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
  </span>
@@ -399,7 +401,7 @@ export function CategoryComboChart({
  <svg
  viewBox={`0 0 ${svgWidth} ${svgHeight}`}
  className="w-full max-w-full h-auto overflow-visible select-none"
- role="img"
+ role="group"
  aria-label="แผนภูมิแท่งและแนวโน้มเปรียบเทียบสัดส่วนวัสดุตามหมวดหมู่"
  >
  {/* Horizontal Grid Lines and Y-Axis Ticks */}
@@ -427,7 +429,7 @@ export function CategoryComboChart({
  x={plotLeft - 8}
  y={yVal + 3}
  textAnchor="end"
- className="fill-muted-foreground text-[10px] font-mono select-none"
+ className="fill-muted-foreground text-xs font-mono select-none"
  >
  {qtyTick}
  </text>
@@ -437,7 +439,7 @@ export function CategoryComboChart({
  x={plotRight + 8}
  y={yVal + 3}
  textAnchor="start"
- className="fill-amber-600 text-[10px] font-mono font-medium select-none"
+ className="fill-amber-600 text-xs font-mono font-medium select-none"
  >
  {pctTick}%
  </text>
@@ -456,7 +458,7 @@ export function CategoryComboChart({
  y={plotTop}
  width={d.slotWidth}
  height={plotHeight}
- className="fill-muted/40 transition-opacity duration-150 pointer-events-none rounded-md"
+ className="fill-muted/40 transition-opacity duration-150 pointer-events-none rounded"
  />
  )
  })}
@@ -466,8 +468,12 @@ export function CategoryComboChart({
  const isHovered = hoveredIndex === d.index
 
  return (
+ <Tooltip key={`bars-${d.index}`} content={categorySummary(d)}>
  <g
- key={`bars-${d.index}`}
+ tabIndex={0}
+ aria-label={categorySummary(d)}
+ onFocus={() => setHoveredIndex(d.index)}
+ onBlur={() => setHoveredIndex(null)}
  onMouseEnter={() => setHoveredIndex(d.index)}
  onMouseLeave={() => setHoveredIndex(null)}
  className="cursor-pointer"
@@ -486,7 +492,6 @@ export function CategoryComboChart({
  : 'fill-blue-500 hover:fill-blue-600'
  )}
  >
- <title>{`${d.category} - ทั้งหมด: ${d.totalQty} ชิ้น`}</title>
  </rect>
 
  {/* Active Quantity Bar (Emerald) */}
@@ -503,9 +508,9 @@ export function CategoryComboChart({
  : 'fill-emerald-500 hover:fill-emerald-600'
  )}
  >
- <title>{`${d.category} - พร้อมใช้งาน: ${d.activeQty} ชิ้น`}</title>
  </rect>
  </g>
+ </Tooltip>
  )
  })}
 
@@ -524,8 +529,12 @@ export function CategoryComboChart({
  const isHovered = hoveredIndex === d.index
 
  return (
+ <Tooltip key={`dot-group-${d.index}`} content={categorySummary(d)}>
  <g
- key={`dot-group-${d.index}`}
+ tabIndex={0}
+ aria-label={categorySummary(d)}
+ onFocus={() => setHoveredIndex(d.index)}
+ onBlur={() => setHoveredIndex(null)}
  onMouseEnter={() => setHoveredIndex(d.index)}
  onMouseLeave={() => setHoveredIndex(null)}
  className="cursor-pointer"
@@ -539,9 +548,9 @@ export function CategoryComboChart({
  isHovered && 'stroke-primary stroke-[2.5]'
  )}
  >
- <title>{`${d.category} - ความพร้อมใช้งาน: ${Math.round(d.usabilityRate)}%`}</title>
  </circle>
  </g>
+ </Tooltip>
  )
  })}
 
@@ -554,8 +563,12 @@ export function CategoryComboChart({
  const labelY = plotBottom + (shouldRotate ? 14 : 18)
 
  return (
+ <Tooltip key={`x-label-${d.index}`} content={categorySummary(d)}>
  <text
- key={`x-label-${d.index}`}
+ tabIndex={0}
+ aria-label={categorySummary(d)}
+ onFocus={() => setHoveredIndex(d.index)}
+ onBlur={() => setHoveredIndex(null)}
  x={d.slotCenter}
  y={labelY}
  textAnchor={shouldRotate ? 'end' : 'middle'}
@@ -565,7 +578,7 @@ export function CategoryComboChart({
  : undefined
  }
  className={cn(
- 'text-[10px] sm:text-[11px] transition-colors duration-200 cursor-pointer select-none',
+ 'text-xs text-xs transition-colors duration-200 cursor-pointer select-none',
  isHovered
  ? 'fill-primary font-bold'
  : 'fill-card-foreground font-medium'
@@ -574,38 +587,11 @@ export function CategoryComboChart({
  onMouseLeave={() => setHoveredIndex(null)}
  >
  {displayLabel}
- <title>{d.category}</title>
  </text>
+ </Tooltip>
  )
  })}
 
- {/* Tooltip Overlay Badge when Hovered */}
- {hoveredItem && (
- <g
- transform={`translate(${Math.min(
- Math.max(hoveredItem.slotCenter - 65, plotLeft),
- plotRight - 130
- )}, ${Math.max(plotTop - 18, 2)})`}
- className="pointer-events-none transition-all duration-150"
- >
- <rect
- width="130"
- height="22"
- rx="4"
- className="fill-popover stroke-border stroke-1 drop-shadow-sm"
- />
- <text
- x="65"
- y="14"
- textAnchor="middle"
- className="fill-popover-foreground text-[10px] font-semibold"
- >
- {`พร้อมใช้ ${hoveredItem.activeQty}/${hoveredItem.totalQty} (${Math.round(
- hoveredItem.usabilityRate
- )}%)`}
- </text>
- </g>
- )}
  </svg>
  </div>
 
@@ -613,7 +599,7 @@ export function CategoryComboChart({
  <div className="lg:col-span-4 flex flex-col justify-center space-y-2.5">
  <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1 flex items-center justify-between">
  <span>รายละเอียดแต่ละหมวดหมู่</span>
- <span className="text-[11px] font-mono text-muted-foreground/80 font-normal">
+ <span className="text-xs font-mono text-muted-foreground font-normal">
  {hoveredIndex !== null ? 'กำลังเลือกดู' : 'ชี้เพื่อดูเจาะจง'}
  </span>
  </div>
@@ -626,12 +612,12 @@ export function CategoryComboChart({
  const activePct = total > 0 ? Math.round((active / total) * 100) : 0
 
  return (
- <div
- key={item.category}
+ <Tooltip key={item.category} content={`${item.category} · พร้อมใช้งาน ${active}/${total} ชิ้น (${activePct}%) · อื่นๆ ${Math.max(0, total - active)} ชิ้น`}>
+ <div tabIndex={0} onFocus={() => setHoveredIndex(idx)} onBlur={() => setHoveredIndex(null)}
  onMouseEnter={() => setHoveredIndex(idx)}
  onMouseLeave={() => setHoveredIndex(null)}
  className={cn(
- 'p-2.5 rounded-xl border transition-all duration-200 cursor-pointer text-xs',
+ 'p-2.5 rounded border transition-all duration-200 cursor-pointer text-xs',
  isHovered
  ? 'bg-muted border-primary shadow-2xs'
  : 'bg-muted/20 border-border/60 hover:bg-muted/50 hover:border-border'
@@ -641,26 +627,25 @@ export function CategoryComboChart({
  <span className="font-semibold text-card-foreground truncate max-w-[130px]">
  {item.category}
  </span>
- <span className="font-mono text-[11px] text-muted-foreground">
+ <span className="font-mono text-xs text-muted-foreground">
  <span className="font-bold text-emerald-600 ">{active}</span> /{' '}
  <span className="font-bold text-blue-600 ">{total}</span> ชิ้น ({activePct}%)
  </span>
  </div>
 
  {/* Dual comparison bar */}
- <div className="w-full h-2 bg-muted/80 rounded-full overflow-hidden flex">
+ <div className="w-full h-2 bg-muted/80 rounded overflow-hidden flex">
  <div
  className="bg-emerald-500 h-full transition-all duration-300"
  style={{ width: `${activePct}%` }}
- title={`พร้อมใช้งาน ${active} ชิ้น`}
  />
  <div
  className="bg-blue-400/40 h-full transition-all duration-300"
  style={{ width: `${100 - activePct}%` }}
- title={`อื่นๆ ${Math.max(0, total - active)} ชิ้น`}
  />
  </div>
  </div>
+ </Tooltip>
  )
  })}
  </div>

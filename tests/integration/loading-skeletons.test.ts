@@ -15,10 +15,10 @@ test('ItemsLoading renders skeleton with pulse animations', () => {
   assert.ok(pulseElements.length > 0, 'ItemsLoading should render elements with animate-pulse');
 });
 
-test('ItemEditLoading renders skeleton with pulse animations', () => {
+test('ItemEditLoading renders a skeleton that respects reduced motion', () => {
   const { container } = render(React.createElement(ItemEditLoading));
-  const pulseElements = container.querySelectorAll('.animate-pulse');
-  assert.ok(pulseElements.length > 0, 'ItemEditLoading should render elements with animate-pulse');
+  assert.ok(container.getElementsByClassName('motion-safe:animate-pulse').length > 0);
+  assert.equal(container.getElementsByClassName('animate-pulse').length, 0);
 });
 
 test('ProfileLoading renders skeleton with pulse animations', () => {

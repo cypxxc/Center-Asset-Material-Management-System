@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AcquisitionMetric, AcquisitionPeriod } from '@/features/reports/acquisition-series'
 import { getPeriodChange, type AcquisitionForecast } from '@/features/reports/acquisition-trend'
 import { cn } from '@/lib/utils'
+import { Tooltip } from '@/components/ui/tooltip'
 import { DashboardChartTooltip } from './dashboard-chart-tooltip'
 
 const number = new Intl.NumberFormat('th-TH', { maximumFractionDigits: 2 })
@@ -11,15 +12,17 @@ const compact = new Intl.NumberFormat('th-TH', { notation: 'compact', maximumFra
 
 export type ValueTier = 'Low' | 'Medium' | 'Peak'
 
+const tierLabels: Record<ValueTier, string> = { Low: 'ต่ำ', Medium: 'ปานกลาง', Peak: 'สูง' }
+
 export const ASSET_COLORS = {
   low: '#16A34A',
-  medium: '#EAB308',
+  medium: '#B45309',
   peak: '#DC2626',
 } as const
 
 export const MATERIAL_COLORS = {
-  low: '#38BDF8',
-  medium: '#EC4899',
+  low: '#0369A1',
+  medium: '#BE185D',
   peak: '#7C3AED',
 } as const
 
@@ -89,7 +92,9 @@ export function DashboardAcquisitionPlot({
   const isBar = chartType === 'bar'
   const isMaterial = itemType === 'material' || chartType === 'bar'
 
-  const hasValue = (period: AcquisitionPeriod) => !period.future && !(metric === 'value' && period.recordCount > 0 && period.missingPriceCount === period.recordCount)
+  const hasValue = useCallback((period: AcquisitionPeriod) =>
+    !period.future && !(metric === 'value' && period.recordCount > 0 && period.missingPriceCount === period.recordCount),
+  [metric])
 
   // Min-Max Normalization จากมูลค่าจริง คำนวณใหม่ตามช่วงข้อมูลที่เลือก
   const tiers = useMemo(() => {
@@ -118,7 +123,7 @@ export function DashboardAcquisitionPlot({
       }
     }
     return tierMap
-  }, [periods, isBar])
+  }, [periods, isBar, hasValue])
 
   const getTierColor = (tier: ValueTier | undefined) => {
     const palette = isMaterial ? MATERIAL_COLORS : ASSET_COLORS
@@ -139,10 +144,10 @@ export function DashboardAcquisitionPlot({
   const maximum = Math.max(1, ...validPeriods.map(valueOf))
   const step = metric === 'count' ? Math.max(1, Math.ceil(maximum / 4)) : Math.max(1, Math.ceil(maximum / 4 / 100) * 100)
   const ceiling = step * 4
-  const width = Math.max(280, containerWidth)
   const plotHeight = 128
-  const left = 44
+  const left = 62
   const right = 16
+  const width = Math.max(containerWidth, left + right + plotPeriods.length * 44)
   const plotWidth = Math.max(100, width - left - right)
   const slot = plotPeriods.length > 0 ? plotWidth / plotPeriods.length : plotWidth
   const barWidth = Math.min(26, Math.max(10, slot * 0.52))
@@ -156,23 +161,17 @@ export function DashboardAcquisitionPlot({
 
   const activeIndex = plotPeriods.findIndex(p => p.key === activeKey)
   const active = activeIndex >= 0 ? plotPeriods[activeIndex] : null
-  const isForecastActive = active !== null && active === forecastPeriod
+  function tooltipContent(activeIndex: number) {
+    const active = plotPeriods[activeIndex]
+    const isForecastActive = active === forecastPeriod
+    let tooltipTitle = ''
+    let tooltipValue: string | undefined
+    let tooltipUnit: string | undefined
+    let tooltipBadge: { text: string; type: 'up' | 'down' | 'flat' | 'neutral' } | null = null
+    let tooltipItems: Array<{ label: string; value: string | number; unit?: string; colorClass?: string }> | undefined
+    let tooltipNote: string | undefined
 
-  const activeX = activeIndex >= 0 ? pointX(activeIndex) : 0
-  const activeY = active
-    ? (isBar
-        ? (12 + plotHeight - (valueOf(active) > 0 ? Math.max(4, (valueOf(active) / ceiling) * plotHeight) : 0))
-        : pointY(active))
-    : undefined
 
-  let tooltipTitle = ''
-  let tooltipValue: string | undefined
-  let tooltipUnit: string | undefined
-  let tooltipBadge: { text: string; type: 'up' | 'down' | 'flat' | 'neutral' } | null = null
-  let tooltipItems: Array<{ label: string; value: string | number; unit?: string; colorClass?: string }> | undefined
-  let tooltipNote: string | undefined
-
-  if (active) {
     tooltipTitle = isForecastActive
       ? `ปี ${forecast!.year + 543} (คาดการณ์)`
       : `${active.fullLabel}${active.partial ? ' (ยังไม่ครบช่วง)' : ''}`
@@ -187,8 +186,8 @@ export function DashboardAcquisitionPlot({
 
     const activeTier = tiers.get(active.key)
     const tierColorClass = isMaterial
-      ? (activeTier === 'Low' ? 'bg-[#38BDF8]' : activeTier === 'Medium' ? 'bg-[#EC4899]' : 'bg-[#7C3AED]')
-      : (activeTier === 'Low' ? 'bg-[#16A34A]' : activeTier === 'Medium' ? 'bg-[#EAB308]' : 'bg-[#DC2626]')
+      ? (activeTier === 'Low' ? 'bg-[#0369A1]' : activeTier === 'Medium' ? 'bg-[#BE185D]' : 'bg-[#7C3AED]')
+      : (activeTier === 'Low' ? 'bg-[#16A34A]' : activeTier === 'Medium' ? 'bg-[#B45309]' : 'bg-[#DC2626]')
 
     if (active.future) {
       tooltipValue = 'ยังไม่ถึงช่วงเวลา'
@@ -199,38 +198,43 @@ export function DashboardAcquisitionPlot({
       tooltipUnit = 'รายการ'
       tooltipItems = [
         ...(active.knownValue > 0 ? [{ label: 'มูลค่ารวม', value: number.format(active.knownValue), unit: 'บาท' }] : []),
-        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: activeTier, colorClass: tierColorClass }] : []),
+        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: tierLabels[activeTier], colorClass: tierColorClass }] : []),
       ]
     } else if (active.recordCount > 0 && active.missingPriceCount === active.recordCount) {
       tooltipValue = 'ไม่ระบุราคา'
       tooltipItems = [
         { label: 'จำนวน', value: number.format(active.recordCount), unit: 'รายการ' },
-        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: activeTier, colorClass: tierColorClass }] : []),
+        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: tierLabels[activeTier], colorClass: tierColorClass }] : []),
       ]
     } else {
       tooltipValue = number.format(active.knownValue)
       tooltipUnit = 'บาท'
       tooltipItems = [
         { label: 'จำนวนรายการ', value: number.format(active.recordCount), unit: 'รายการ' },
-        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: activeTier, colorClass: tierColorClass }] : []),
+        ...(activeTier ? [{ label: 'ระดับมูลค่า', value: tierLabels[activeTier], colorClass: tierColorClass }] : []),
       ]
       if (active.missingPriceCount > 0) {
         tooltipNote = `ไม่ระบุราคา ${number.format(active.missingPriceCount)} รายการ`
       }
     }
+    return <DashboardChartTooltip title={tooltipTitle} value={tooltipValue} unit={tooltipUnit}
+      badge={tooltipBadge} items={tooltipItems} note={tooltipNote} />
   }
 
   return (
-    <div>
-      <div className="mb-1 text-[11px] text-muted-foreground">{metric === 'count' ? 'จำนวนรายการทะเบียน' : 'มูลค่าตามทะเบียน (บาท)'}</div>
-      <div ref={containerRef} className="relative w-full overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={`กราฟ${isBar ? 'แท่ง' : 'เส้น'}${title}`}>
-        <svg role="group" aria-label={`กราฟ${isBar ? 'แท่ง' : ''}${title}ตาม${dateBasis}`} viewBox={`0 0 ${width} 174`} width="100%" height={174} className="block w-full text-muted-foreground">
+    <div className="flex min-w-0 flex-1 flex-col lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
+      <div className="mb-1 flex flex-wrap justify-between gap-x-3 text-xs text-muted-foreground">
+        <span>{metric === 'count' ? 'จำนวนรายการทะเบียน' : 'มูลค่าตามทะเบียน (บาท)'}</span>
+        {width > containerWidth && <span>เลื่อนด้านข้างเพื่อดูทุกช่วง</span>}
+      </div>
+      <div ref={containerRef} className="relative w-full overflow-x-auto rounded focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={`กราฟ${isBar ? 'แท่ง' : 'เส้น'}${title}`}>
+        <svg role="group" aria-label={`กราฟ${isBar ? 'แท่ง' : ''}${title}ตาม${dateBasis}`} viewBox={`0 0 ${width} 174`} width={width} height={174} className="block max-w-none text-muted-foreground">
           {[0, 1, 2, 3, 4].map(index => {
             const y = 12 + plotHeight - (index * plotHeight) / 4
             return (
               <g key={index} aria-hidden="true">
-                <line x1={left} x2={width - right} y1={y} y2={y} className="stroke-border/50 dark:stroke-border/40" strokeDasharray={index ? '3 5' : undefined} />
-                <text x={left - 10} y={y + 4} textAnchor="end" fill="currentColor" fontSize="11">{compact.format(step * index)}</text>
+                <line x1={left} x2={width - right} y1={y} y2={y} className="stroke-border/50" strokeDasharray={index ? '3 5' : undefined} />
+                <text x={left - 10} y={y + 4} textAnchor="end" fill="currentColor" fontSize="12">{compact.format(step * index)}</text>
               </g>
             )
           })}
@@ -258,12 +262,12 @@ export function DashboardAcquisitionPlot({
                   />
                 )
               })}
-              {forecastPath && <path d={forecastPath} fill="none" strokeWidth={1.5} strokeDasharray="4 4" className="stroke-blue-500/60 dark:stroke-blue-400/50" aria-hidden="true" />}
+              {forecastPath && <path d={forecastPath} fill="none" strokeWidth={1.5} strokeDasharray="4 4" className="stroke-blue-500/60" aria-hidden="true" />}
             </>
           )}
 
           {/* YoY Badges between periods */}
-          {periods.slice(1).map((period, i) => {
+          {slot >= 56 && periods.slice(1).map((period, i) => {
             const index = i + 1
             const prev = periods[index - 1]
             if (isBar ? (!prev || prev.recordCount === 0 || period.recordCount === 0) : (!hasValue(prev) || !hasValue(period))) return null
@@ -281,8 +285,8 @@ export function DashboardAcquisitionPlot({
                 x={midX}
                 y={textY}
                 textAnchor="middle"
-                fontSize={isBar ? '9' : '10'}
-                className={badge.type === 'up' ? 'fill-emerald-600 dark:fill-emerald-400 font-semibold' : badge.type === 'down' ? 'fill-rose-600 dark:fill-rose-400 font-semibold' : 'fill-muted-foreground font-medium'}
+                fontSize="12"
+                className={badge.type === 'up' ? 'fill-success-ink font-semibold' : badge.type === 'down' ? 'fill-destructive font-semibold' : 'fill-muted-foreground font-medium'}
                 aria-hidden="true"
               >
                 {badge.text}
@@ -352,6 +356,7 @@ export function DashboardAcquisitionPlot({
                 )}
 
                 {/* Hit target */}
+                <Tooltip touch content={tooltipContent(index)}>
                 <rect
                   x={left + index * slot + (isBar ? 1 : 2)}
                   y={4}
@@ -363,20 +368,22 @@ export function DashboardAcquisitionPlot({
                   aria-label={label}
                   className={cn(
                     'fill-transparent outline-none cursor-pointer focus-visible:stroke-ring focus-visible:stroke-2',
-                    isBar && activeKey === period.key && 'fill-muted/40 dark:fill-muted/20'
+                    isBar && activeKey === period.key && 'fill-muted/40'
                   )}
                   onFocus={() => setActiveKey(period.key)}
                   onBlur={() => setActiveKey(null)}
+                  onPointerUp={event => { if (event.pointerType !== 'mouse') setActiveKey(period.key) }}
                   onMouseEnter={() => setActiveKey(period.key)}
                   onMouseLeave={() => setActiveKey(null)}
                 />
+                </Tooltip>
 
                 <text
                   x={centerX}
                   y={163}
                   textAnchor="middle"
                   fill="currentColor"
-                  fontSize="11"
+                  fontSize="12"
                   className="font-normal text-muted-foreground"
                   aria-hidden="true"
                 >
@@ -391,23 +398,10 @@ export function DashboardAcquisitionPlot({
           })}
         </svg>
 
-        {active && (
-          <DashboardChartTooltip
-            title={tooltipTitle}
-            value={tooltipValue}
-            unit={tooltipUnit}
-            badge={tooltipBadge}
-            items={tooltipItems}
-            note={tooltipNote}
-            x={activeX}
-            y={activeY}
-            containerWidth={width}
-            containerHeight={174}
-          />
-        )}
+
       </div>
 
-      <p className="min-h-4 text-[11px] leading-4 text-muted-foreground" aria-live="polite" aria-atomic="true">
+      <p className="min-h-4 text-xs leading-4 text-muted-foreground" aria-live="polite" aria-atomic="true">
         {isBar ? (
           active ? (
             active.future
@@ -426,24 +420,24 @@ export function DashboardAcquisitionPlot({
       </p>
 
       {/* Legend แสดงความหมายสีแยกตามกราฟ */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+      <div className="mt-auto flex flex-wrap items-start justify-between gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-medium text-foreground text-[10.5px]">ระดับมูลค่า:</span>
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: isMaterial ? MATERIAL_COLORS.low : ASSET_COLORS.low }} />
-            <span>Low (0–33%)</span>
+            <span>ต่ำ (0–33%)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: isMaterial ? MATERIAL_COLORS.medium : ASSET_COLORS.medium }} />
-            <span>Medium (33–67%)</span>
+            <span>ปานกลาง (33–67%)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: isMaterial ? MATERIAL_COLORS.peak : ASSET_COLORS.peak }} />
-            <span>Peak (67–100%)</span>
+            <span>สูง (67–100%)</span>
           </div>
         </div>
         {!isBar && (
-          <span className="text-[10px] text-muted-foreground/80">
+          <span className="text-xs text-muted-foreground">
             * สีช่วงเส้นอิงตามระดับของจุดปลายทาง
           </span>
         )}

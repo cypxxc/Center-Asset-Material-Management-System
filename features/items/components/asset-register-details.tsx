@@ -11,7 +11,7 @@ export function AssetRegisterDetails({ item }: { item: Partial<AssetRegisterData
     [ASSET_REGISTER_LABELS.register_book_value, money(item.register_book_value)],
     [ASSET_REGISTER_LABELS.register_as_of, item.register_as_of ? formatDateThaiBE(item.register_as_of) : 'ไม่ระบุ'],
   ]
-  return <section aria-label="ข้อมูลทะเบียนและยอดบัญชี" className="rounded-xl border border-border bg-card p-4">
+  return <section aria-label="ข้อมูลทะเบียนและยอดบัญชี" className="rounded border border-border bg-card p-4">
     <h4 className="text-sm font-semibold text-card-foreground">ข้อมูลทะเบียนและยอดบัญชี</h4>
     <p className="mt-1 text-xs text-muted-foreground">ยอดที่บันทึกจากทะเบียน ณ วันที่อ้างอิง</p>
     <dl className="mt-3 space-y-3">

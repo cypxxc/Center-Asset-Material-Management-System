@@ -14,9 +14,9 @@ const money = (value: number) =>
 
 export function DepreciationReport({ items, totals }: Props) {
  return (
- <section className="mt-8 rounded-2xl border border-border/80 bg-card p-6 shadow-2xs print:break-before-page">
+ <section className="mt-8 rounded border border-border/80 bg-card p-6 shadow-2xs print:break-before-page">
  <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/80">
- <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+ <div className="w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
  <TrendingDown className="w-4 h-4" />
  </div>
  <div>
@@ -34,10 +34,10 @@ export function DepreciationReport({ items, totals }: Props) {
  ยังไม่มีครุภัณฑ์ที่กำหนดข้อมูลค่าเสื่อมราคา
  </div>
  ) : (
- <div className="rounded-xl border border-border/80 overflow-hidden">
+ <div className="rounded border border-border/80 overflow-hidden">
  <DataTable>
  <DataTableHeader>
- <DataTableRow className="border-b border-border/80 bg-muted/30 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+ <DataTableRow className="border-b border-border/80 bg-muted/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
  <DataTableHead className="py-3 px-4">ครุภัณฑ์</DataTableHead>
  <DataTableHead className="py-3 px-4">วันเริ่ม</DataTableHead>
  <DataTableHead className="py-3 px-4 text-right">มูลค่าพร้อมใช้งาน</DataTableHead>
@@ -53,7 +53,7 @@ export function DepreciationReport({ items, totals }: Props) {
  >
  <DataTableCell className="py-3 px-4">
  <div className="font-semibold text-xs text-foreground">{item.item_name}</div>
- <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
+ <div className="text-xs text-muted-foreground font-mono mt-0.5">
  {item.asset_no || '-'}
  </div>
  </DataTableCell>
@@ -78,24 +78,24 @@ export function DepreciationReport({ items, totals }: Props) {
 
  {items.length > 0 && (
  <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
- <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
- <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider block">
+ <div className="p-3.5 rounded border border-border/60 bg-muted/20">
+ <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider block">
  มูลค่าพร้อมใช้งานรวม:
  </span>
  <strong className="text-base font-extrabold font-mono text-foreground mt-1 block">
  {money(totals.cost)}
  </strong>
  </div>
- <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
- <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider block">
+ <div className="p-3.5 rounded border border-border/60 bg-muted/20">
+ <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider block">
  ค่าเสื่อมสะสมรวม:
  </span>
  <strong className="text-base font-extrabold font-mono text-amber-600 mt-1 block">
  {money(totals.accumulated)}
  </strong>
  </div>
- <div className="p-3.5 rounded-xl border border-primary/20 bg-primary/5">
- <span className="text-[11px] font-medium text-primary uppercase tracking-wider block">
+ <div className="p-3.5 rounded border border-primary/20 bg-primary/5">
+ <span className="text-xs font-medium text-primary uppercase tracking-wider block">
  มูลค่าสุทธิรวม:
  </span>
  <strong className="text-base font-extrabold font-mono text-primary mt-1 block">

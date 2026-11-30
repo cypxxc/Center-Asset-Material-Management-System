@@ -11,7 +11,6 @@ import { getCurrentProfile } from '@/features/auth/queries'
 import { AlertCircle } from 'lucide-react'
 import { SettingsNavigation } from '@/features/settings/components/settings-navigation'
 import Link from 'next/link'
-
 import { PageHeader } from '@/components/ui/page-header'
 
 interface SettingsPageProps {
@@ -42,27 +41,23 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
  return (
  <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background text-foreground">
  <div className="shrink-0">
- <div className="flex h-14 shrink-0 items-center border-b border-border px-4 sm:px-6">
- <PageHeader
- title="ตั้งค่าระบบ"
- />
- </div>
+ <PageHeader title="ตั้งค่าระบบ" />
 
  {params.message && (
- <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 animate-in fade-in duration-200">
+ <div className="rounded border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 animate-in fade-in duration-200">
  {params.message}
  </div>
  )}
 
  {params.error && (
- <div role="alert" className="flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-semibold text-destructive animate-in fade-in duration-200">
+ <div role="alert" className="flex items-center justify-between gap-3 rounded border border-destructive/30 bg-destructive/10 p-3.5 text-xs font-semibold text-destructive animate-in fade-in duration-200">
  <div className="flex items-center gap-2.5 min-w-0">
  <AlertCircle className="size-4 shrink-0 text-destructive" />
  <span>{params.error}</span>
  </div>
  <Link
  href={`/settings?tab=${activeTab}`}
- className="shrink-0 px-2.5 py-1 rounded-md bg-destructive/15 hover:bg-destructive/25 text-destructive font-bold transition-colors"
+ className="shrink-0 px-2.5 py-1 rounded bg-destructive/15 hover:bg-destructive/25 text-destructive font-bold transition-colors"
  >
  ปิด
  </Link>

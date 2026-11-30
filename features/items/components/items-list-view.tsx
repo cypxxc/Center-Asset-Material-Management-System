@@ -1,5 +1,6 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import React, { useRef, useEffect, useState } from 'react'
 import { ArrowUp, ArrowDown, ArrowUpDown, Package } from 'lucide-react'
 import {
@@ -104,14 +105,13 @@ export function ItemsList({
  const alignClass = align === 'center' ? 'justify-center w-full' : align === 'right' ? 'justify-end w-full' : 'justify-start w-full'
 
  return (
- <button
+ <Tooltip content={ariaLabel}><button
  type="button"
  onClick={() => onToggleSort(field)}
  aria-label={ariaLabel}
- title={ariaLabel}
  className={cn(
  "flex items-center gap-1 text-foreground hover:text-foreground transition-colors font-semibold uppercase cursor-pointer select-none",
- "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 rounded-sm",
+ "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 rounded",
  alignClass
  )}
  >
@@ -125,7 +125,7 @@ export function ItemsList({
  ) : (
  <ArrowUpDown className="w-3 h-3 text-muted-foreground/50 shrink-0" aria-hidden="true" />
  )}
- </button>
+ </button></Tooltip>
  )
  }
 
@@ -144,9 +144,9 @@ export function ItemsList({
  <h3 className="font-bold text-sm text-foreground">
  ทะเบียนคุมสินทรัพย์
  </h3>
- <p className="text-muted-foreground text-[11px] mt-0.5">บัญชีแสดงรายการวัสดุคงเหลือ (ครุภัณฑ์ตามเกณฑ์)</p>
+ <p className="text-muted-foreground text-xs mt-0.5">บัญชีแสดงรายการวัสดุคงเหลือ (ครุภัณฑ์ตามเกณฑ์)</p>
  </div>
- <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-[11px] mt-1">
+ <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-xs mt-1">
  <span><strong className="text-foreground">หน่วยงาน:</strong> สำนักงานเขตสุขภาพที่ 7</span>
  <span><strong className="text-foreground">หมวด:</strong> {params.category_id ? 'ตามตัวกรอง' : 'ครุภัณฑ์ทั้งหมด'}</span>
  </div>
@@ -183,7 +183,7 @@ export function ItemsList({
  <col style={{ width: '128px' }} />
  </colgroup>
  )}
- <DataTableHeader className="bg-muted/75 backdrop-blur-xs border-b border-border/80 sticky top-0 z-10 [&_th]:text-center [&_th>button]:w-full [&_th>button]:justify-center">
+ <DataTableHeader className="bg-muted border-b border-border/80 sticky top-0 z-10 [&_th]:text-center [&_th>button]:w-full [&_th>button]:justify-center">
  {isLedger ? (
  <>
  <tr>
@@ -199,26 +199,26 @@ export function ItemsList({
  />
  </DataTableHead>
 )}
- <DataTableHead className="w-12 px-2 text-center align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300">ลำดับ</DataTableHead>
- <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3 align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300" aria-sort={getSortAria('item_name')}>
+ <DataTableHead className="w-12 px-2 text-center align-middle font-bold text-muted-foreground">ลำดับ</DataTableHead>
+ <DataTableHead className="w-[300px] min-w-[280px] max-w-[320px] px-3 align-middle font-bold text-muted-foreground" aria-sort={getSortAria('item_name')}>
  {renderSortHeader('item_name', 'รายการครุภัณฑ์')}
  </DataTableHead>
- <DataTableHead className="w-28 px-2 text-center align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300" aria-sort={getSortAria('acquired_date')}>
+ <DataTableHead className="w-28 px-2 text-center align-middle font-bold text-muted-foreground" aria-sort={getSortAria('acquired_date')}>
  {renderSortHeader('acquired_date', 'วัน เดือน ปีที่รับ', 'center')}
  </DataTableHead>
- <DataTableHead className="w-56 px-2.5 align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300">ยี่ห้อ/รุ่น</DataTableHead>
- <DataTableHead className="w-24 px-2.5 text-right align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300" aria-sort={getSortAria('unit_price')}>
+ <DataTableHead className="w-56 px-2.5 align-middle font-bold text-muted-foreground">ยี่ห้อ/รุ่น</DataTableHead>
+ <DataTableHead className="w-24 px-2.5 text-right align-middle font-bold text-muted-foreground" aria-sort={getSortAria('unit_price')}>
  {renderSortHeader('unit_price', 'ราคา', 'right')}
  </DataTableHead>
- <DataTableHead className="w-16 px-2 text-center align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300">หน่วย</DataTableHead>
- <DataTableHead className="w-44 px-2.5 align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300" aria-sort={getSortAria('asset_no')}>
+ <DataTableHead className="w-16 px-2 text-center align-middle font-bold text-muted-foreground">หน่วย</DataTableHead>
+ <DataTableHead className="w-44 px-2.5 align-middle font-bold text-muted-foreground" aria-sort={getSortAria('asset_no')}>
  {renderSortHeader('asset_no', 'เลขครุภัณฑ์')}
  </DataTableHead>
- <DataTableHead className="w-36 px-2.5 align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300" aria-sort={getSortAria('responsible_person')}>
+ <DataTableHead className="w-36 px-2.5 align-middle font-bold text-muted-foreground" aria-sort={getSortAria('responsible_person')}>
  {renderSortHeader('responsible_person', 'ผู้ครอบครอง')}
  </DataTableHead>
- <DataTableHead className="w-36 px-2.5 align-middle font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300">ใช้งานที่</DataTableHead>
- <DataTableHead className="w-32 px-2.5 text-center font-bold text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300">สภาพวัสดุ</DataTableHead>
+ <DataTableHead className="w-36 px-2.5 align-middle font-bold text-muted-foreground">ใช้งานที่</DataTableHead>
+ <DataTableHead className="w-32 px-2.5 text-center font-bold text-muted-foreground">สภาพวัสดุ</DataTableHead>
  </tr>
  </>
  ) : (
@@ -324,6 +324,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  const handleKeyDown = (event: React.KeyboardEvent<HTMLTableRowElement>) => {
  if (event.target !== event.currentTarget) return
  if (event.key === 'Enter') {
+ event.preventDefault()
  onSelect(item)
  } else if (event.key === 'ArrowDown') {
  event.preventDefault()
@@ -342,7 +343,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  onKeyDown={handleKeyDown}
  onClick={() => onSelect(item)}
  className={cn(
- 'group cursor-pointer transition-colors outline-none focus-visible:bg-muted/70 focus-visible:ring-1 focus-visible:ring-primary/50',
+ 'group cursor-pointer transition-colors outline-none focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
  isCompact
  ? 'h-[42px] max-h-[42px] [&>td]:h-[42px] [&>td]:max-w-0 [&>td]:truncate [&>td]:py-0'
  : 'h-[64px] max-h-[64px] [&>td]:h-[64px] [&>td]:max-w-0 [&>td]:truncate [&>td]:py-0',
@@ -398,7 +399,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  <TruncatedTextTooltip
  text={`s/n: ${item.serial_no}`}
  as="span"
- className="truncate font-mono text-[10px] text-muted-foreground block leading-tight"
+ className="truncate font-mono text-xs text-muted-foreground block leading-tight"
  />
  </div>
  )}
@@ -427,7 +428,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  <TruncatedTextTooltip
  text={`s/n: ${item.serial_no}`}
  as="span"
- className="text-[11px] font-mono text-muted-foreground/80 block truncate"
+ className="text-xs font-mono text-muted-foreground block truncate"
  />
  )}
  </div>
@@ -452,21 +453,16 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  </DataTableCell>
 
  {/* เลขครุภัณฑ์ */}
- <DataTableCell className="w-44 px-2.5 font-mono text-xs text-foreground truncate" title={item.asset_no || undefined}>
+ <DataTableCell className="w-44 px-2.5 font-mono text-xs text-foreground truncate">
  {item.asset_no ? (
- <button
+ <Tooltip content={`คัดลอก ${item.asset_no}`}><button
  type="button"
  onClick={handleCopy}
- title={`คัดลอก ${item.asset_no}`}
  aria-label={`คัดลอก ${item.asset_no}`}
  className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer group/badge truncate max-w-full data-[copied=true]:border-primary data-[copied=true]:text-primary" data-copied={copied}
  >
- <TruncatedTextTooltip
- text={item.asset_no}
- as="span"
- className="truncate"
- />
- </button>
+ <span className="truncate">{item.asset_no}</span>
+ </button></Tooltip>
  ) : (
  <span className="text-muted-foreground/40 italic">-</span>
  )}
@@ -518,7 +514,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  itemName={item.item_name}
  itemType={item.item_type}
  size="sm"
- className={isCompact ? "h-7 w-7 rounded-md" : undefined}
+ className={isCompact ? "h-7 w-7 rounded" : undefined}
  showZoom={!isCompact}
  />
  </DataTableCell>
@@ -536,19 +532,18 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  />
  </div>
  {/* Keep Serial Number and identifiers when available */}
- <div className="mt-0.5 flex items-center gap-1.5 min-w-0 text-[11px] leading-none">
+ <div className="mt-0.5 flex items-center gap-1.5 min-w-0 text-xs leading-none">
  {item.asset_no ? (
- <button
+ <Tooltip content={`คัดลอก ${item.asset_no}`}><button
  type="button"
  onClick={handleCopy}
- title={`คัดลอก ${item.asset_no}`}
  aria-label={`คัดลอก ${item.asset_no}`}
- className="inline-flex items-center gap-1 rounded bg-muted/80 hover:bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground/90 border border-border/70 shrink-0 transition-colors cursor-pointer group/badge data-[copied=true]:border-primary data-[copied=true]:text-primary" data-copied={copied}
+ className="inline-flex items-center gap-1 rounded bg-muted/80 hover:bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/90 border border-border/70 shrink-0 transition-colors cursor-pointer group/badge data-[copied=true]:border-primary data-[copied=true]:text-primary" data-copied={copied}
  >
  <span className="truncate max-w-[120px]">{item.asset_no}</span>
- </button>
+ </button></Tooltip>
  ) : (
- <span className="text-[10px] text-muted-foreground/50 italic shrink-0">
+ <span className="text-xs text-muted-foreground/50 italic shrink-0">
  ไม่มีเลขครุภัณฑ์
  </span>
  )}
@@ -584,17 +579,16 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  {/* Keep Serial Number and identifiers when available */}
  <div className="mt-1 flex items-center gap-2 min-w-0 text-xs leading-none">
  {item.asset_no ? (
- <button
+ <Tooltip content={`คัดลอก ${item.asset_no}`}><button
  type="button"
  onClick={handleCopy}
- title={`คัดลอก ${item.asset_no}`}
  aria-label={`คัดลอก ${item.asset_no}`}
- className="inline-flex items-center gap-1 rounded bg-muted/80 hover:bg-muted px-1.5 py-0.5 font-mono text-[11px] font-medium text-foreground/90 border border-border/70 shrink-0 max-w-full transition-colors cursor-pointer group/badge data-[copied=true]:border-primary data-[copied=true]:text-primary" data-copied={copied}
+ className="inline-flex items-center gap-1 rounded bg-muted/80 hover:bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/90 border border-border/70 shrink-0 max-w-full transition-colors cursor-pointer group/badge data-[copied=true]:border-primary data-[copied=true]:text-primary" data-copied={copied}
  >
  <span className="truncate">{item.asset_no}</span>
- </button>
+ </button></Tooltip>
  ) : (
- <span className="text-[11px] font-medium text-muted-foreground/60 italic shrink-0">
+ <span className="text-xs font-medium text-muted-foreground italic shrink-0">
  ไม่มีเลขครุภัณฑ์
  </span>
  )}
@@ -603,7 +597,7 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  <TruncatedTextTooltip
  text={`s/n: ${item.serial_no}`}
  as="span"
- className="truncate font-mono text-muted-foreground text-[11px] shrink-0"
+ className="truncate font-mono text-muted-foreground text-xs shrink-0"
  />
  )}
 
@@ -651,7 +645,6 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  "w-28 xl:w-32 px-2.5 text-xs font-medium text-muted-foreground truncate",
  isInspectorOpen ? "hidden xl:table-cell" : "hidden sm:table-cell"
  )}
- title={item.location?.name || undefined}
  >
  {item.location?.name ? (
  <TruncatedTextTooltip
@@ -670,7 +663,6 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  "hidden w-28 xl:w-32 px-2.5 text-xs font-medium text-muted-foreground truncate",
  isInspectorOpen ? "2xl:table-cell" : "xl:table-cell"
  )}
- title={item.responsible_person || undefined}
  >
  {item.responsible_person ? (
  <TruncatedTextTooltip
@@ -689,12 +681,12 @@ export const ItemTableRow = React.memo(function ItemTableRow({
  <StatusBadge status={item.status} size="sm" showDot className="shrink-0" />
  {item.is_central && (
  <span className={cn(
- "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border whitespace-nowrap",
+ "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium border whitespace-nowrap",
  item.is_borrowed
- ? "bg-amber-500/10 text-amber-700 border-amber-500/25"
- : "bg-emerald-500/10 text-emerald-700 border-emerald-500/25"
+ ? "bg-warning-surface text-warning-ink border-warning-border"
+ : "bg-success-surface text-success-ink border-success-border"
  )}>
- <span className={cn("size-1 rounded-full", item.is_borrowed ? "bg-amber-500" : "bg-emerald-500")} />
+ <span className={cn("size-1 rounded-full", item.is_borrowed ? "bg-warning-ink" : "bg-success-ink")} />
  {item.is_borrowed ? "ถูกยืม" : "พร้อมยืม"}
  </span>
  )}

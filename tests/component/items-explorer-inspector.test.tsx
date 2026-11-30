@@ -336,7 +336,7 @@ test('ItemsExplorerClient: table contracts width class when inspector is opened'
   const { container } = renderComponent()
 
   // Main area should have min-w-0 and NOT force w-full next to flex inspector
-  const main = container.querySelector('main')
+  const main = container.querySelector('section[aria-labelledby="items-explorer-title"]')
   assert.ok(main?.classList.contains('min-w-0'))
   assert.equal(main?.classList.contains('w-full'), false)
 

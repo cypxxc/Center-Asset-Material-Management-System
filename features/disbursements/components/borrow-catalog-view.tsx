@@ -1,8 +1,10 @@
 'use client'
 
+import { Tooltip } from '@/components/ui/tooltip'
+import { DropdownChevron } from '@/components/ui/dropdown-chevron'
 import { useState, useMemo, useTransition, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { Dialog, DropdownMenu, Tooltip } from 'radix-ui'
+import { Dialog, DropdownMenu } from 'radix-ui'
 import {
   ShoppingCart,
   Check,
@@ -69,6 +71,7 @@ export function BorrowCatalogView({
   const { triggerFlight, cartFlightOverlay } = useCartFlight()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [detailItem, setDetailItem] = useState<CentralAvailableItem | null>(null)
+  const detailOpener = useRef<HTMLElement | null>(null)
   const isBorrow = items.some(item => selectedIds.has(item.id) && item.item_type !== 'material' && (itemActions[item.id] ?? 'borrow') === 'borrow')
 
 
@@ -291,14 +294,14 @@ export function BorrowCatalogView({
       <div
         key={item.id}
         className={cn(
-          'group relative flex items-start gap-2.5 rounded-lg border p-2 sm:p-2.5 shadow-2xs transition-colors',
+          'group relative flex items-start gap-2.5 rounded border p-2 sm:p-2.5 shadow-2xs transition-colors',
           item.unavailable_reason
             ? 'border-destructive/30 bg-destructive/5'
             : 'border-border/70 bg-card hover:border-border'
         )}
       >
         {/* Thumbnail or Fallback Icon */}
-        <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/50 bg-muted/40">
+        <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center overflow-hidden rounded border border-border/50 bg-muted/40">
           {item.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -308,7 +311,7 @@ export function BorrowCatalogView({
               loading="lazy"
             />
           ) : (
-            <Layers className="size-4 text-muted-foreground/60 stroke-1" />
+            <Layers className="size-4 text-muted-foreground stroke-1" />
           )}
         </div>
 
@@ -338,7 +341,7 @@ export function BorrowCatalogView({
           </div>
 
           {/* Secondary Text: Code, Brand/Model, Location */}
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground min-w-0">
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
             {isMaterial ? (
               <span className="font-mono text-foreground/80 font-medium shrink-0">วัสดุ</span>
             ) : item.asset_no ? (
@@ -352,7 +355,7 @@ export function BorrowCatalogView({
                   <TruncatedTextTooltip
                     text={`S/N: ${item.serial_no}`}
                     as="span"
-                    className="font-mono text-muted-foreground/80 truncate max-w-[110px] shrink-0"
+                    className="font-mono text-muted-foreground truncate max-w-[110px] shrink-0"
                   />
                 )}
               </>
@@ -369,14 +372,14 @@ export function BorrowCatalogView({
               <TruncatedTextTooltip
                 text={`• ${brandModel}`}
                 as="span"
-                className="truncate text-muted-foreground/80 max-w-[130px]"
+                className="truncate text-muted-foreground max-w-[130px]"
               />
             )}
             {item.location_name && (
               <TruncatedTextTooltip
                 text={`• ${item.location_name}`}
                 as="span"
-                className="hidden md:inline truncate text-muted-foreground/60 max-w-[120px]"
+                className="hidden md:inline truncate text-muted-foreground max-w-[120px]"
               />
             )}
           </div>
@@ -385,7 +388,7 @@ export function BorrowCatalogView({
             <TruncatedTextTooltip
               text={item.unavailable_reason}
               as="p"
-              className="text-[11px] font-medium text-destructive truncate max-w-full"
+              className="text-xs font-medium text-destructive truncate max-w-full"
             />
           )}
 
@@ -394,12 +397,12 @@ export function BorrowCatalogView({
             {isMaterial ? (
               <>
                 <span className="sr-only">การทำรายการ: เบิกวัสดุ</span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   คงเหลือ {item.quantity} {item.unit_name || 'หน่วย'}
                 </span>
 
                 <label className="flex items-center gap-1.5 text-xs text-foreground font-medium">
-                  <span className="text-muted-foreground font-normal text-[11px]">จำนวน:</span>
+                  <span className="text-muted-foreground font-normal text-xs">จำนวน:</span>
                   <input
                     aria-label={`จำนวนขอเบิก ${item.item_name}`}
                     type="number"
@@ -416,7 +419,7 @@ export function BorrowCatalogView({
                     }
                     className="h-6 w-14 rounded border border-input bg-background px-1.5 text-right tabular-nums text-xs font-semibold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   />
-                  <span className="text-muted-foreground text-[11px] font-normal">{item.unit_name || 'หน่วย'}</span>
+                  <span className="text-muted-foreground text-xs font-normal">{item.unit_name || 'หน่วย'}</span>
                 </label>
               </>
             ) : (
@@ -429,20 +432,21 @@ export function BorrowCatalogView({
                         aria-label={`การทำรายการ ${item.item_name}`}
                         disabled={isPending || !!item.unavailable_reason}
                         className={cn(
-                          'group inline-flex h-5.5 items-center gap-1 rounded px-1.5 text-[11px] font-semibold border transition-colors outline-none cursor-pointer disabled:opacity-50',
+                          'group inline-flex h-5.5 items-center gap-1 rounded px-1.5 text-xs font-semibold border transition-colors outline-none cursor-pointer disabled:opacity-50',
                           action === 'borrow'
-                            ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/15'
-                            : 'border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/15'
+                            ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 hover:bg-amber-500/15'
+                            : 'border-blue-500/25 bg-blue-500/10 text-blue-700 hover:bg-blue-500/15'
                         )}
                       >
                         <span>{action === 'borrow' ? 'ยืม' : 'เบิก'}</span>
+                        <DropdownChevron className="size-3" />
                       </button>
                     </DropdownMenu.Trigger>
                     <DropdownMenu.Portal>
                       <DropdownMenu.Content
                         align="start"
                         sideOffset={4}
-                        className="z-[70] min-w-[120px] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none"
+                        className="z-[70] min-w-[120px] rounded border border-border bg-popover p-1 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none"
                       >
                         <DropdownMenu.RadioGroup
                           value={action}
@@ -475,7 +479,7 @@ export function BorrowCatalogView({
                   </DropdownMenu.Root>
                 </div>
 
-                <span className="text-[11px] text-muted-foreground font-mono">
+                <span className="text-xs text-muted-foreground font-mono">
                   1 {item.unit_name || 'รายการ'}
                 </span>
               </>
@@ -507,7 +511,7 @@ export function BorrowCatalogView({
       <div ref={cardsViewport} className="min-h-0 flex-1 overflow-auto bg-background p-4 sm:p-6">
         {/* Grid of items */}
         {filteredItems.length === 0 ? (
-          <div className="flex min-h-[250px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card p-4 text-center shadow-xs sm:p-6">
+          <div className="flex min-h-[250px] flex-col items-center justify-center rounded border border-dashed border-border bg-card p-4 text-center shadow-xs sm:p-6">
             <div className="mb-3 rounded-full bg-muted p-4 text-muted-foreground">
               <PackageCheck className="h-8 w-8 stroke-1" />
             </div>
@@ -519,7 +523,6 @@ export function BorrowCatalogView({
             </p>
           </div>
         ) : (
-          <Tooltip.Provider delayDuration={150} skipDelayDuration={100}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4">
               {pageItems.map((item) => {
                 const isSelected = selectedIds.has(item.id)
@@ -530,7 +533,7 @@ export function BorrowCatalogView({
                     data-cart-card
                     onClick={() => setDetailItem(item)}
                     className={cn(
-                      'group relative flex min-w-0 flex-col justify-between rounded-xl border bg-card p-3 shadow-xs transition duration-150 select-none cursor-pointer',
+                      'group relative flex min-w-0 flex-col justify-between rounded border bg-card p-3 shadow-xs transition duration-150 select-none cursor-pointer',
                       isSelected
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/50 hover:shadow-md'
@@ -538,13 +541,13 @@ export function BorrowCatalogView({
                   >
                     <div>
                       {/* Top status & Material Stock Badge */}
-                      <div className="mb-2 flex items-center justify-between gap-1.5 min-w-0">
+                      <div className="mb-2 flex min-w-0 flex-wrap items-center gap-1.5">
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium leading-none shrink-0',
+                            'inline-flex min-w-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium',
                             item.unavailable_reason
                               ? 'bg-muted text-muted-foreground'
-                              : 'bg-emerald-50 text-emerald-700'
+                              : 'bg-success-surface text-success-ink'
                           )}
                         >
                           <span
@@ -563,11 +566,11 @@ export function BorrowCatalogView({
 
                         {item.item_type === 'material' && (
                           item.quantity > 0 ? (
-                            <span className="inline-flex items-center rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground/80 border border-border/50 shrink-0 leading-none">
+                            <span className="max-w-full break-words rounded border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">
                               คงเหลือ {item.quantity} {item.unit_name || 'หน่วย'}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-md bg-rose-50 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700 border border-rose-200/60 shrink-0 leading-none">
+                            <span className="rounded border border-destructive/30 bg-destructive/10 px-1.5 py-0.5 text-xs font-semibold text-destructive">
                               หมด
                             </span>
                           )
@@ -575,7 +578,7 @@ export function BorrowCatalogView({
                       </div>
 
                       {/* Item Image Preview or Icon */}
-                      <div data-cart-preview className="mb-2.5 flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/40 p-1">
+                      <div data-cart-preview className="mb-2.5 flex h-28 w-full items-center justify-center overflow-hidden rounded bg-muted/40 p-1">
                         {item.image_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -587,27 +590,28 @@ export function BorrowCatalogView({
                         ) : (
                           <div className="flex flex-col items-center justify-center text-muted-foreground">
                             <Layers className="h-8 w-8 stroke-1" />
-                            <span className="mt-1 text-[10px]">ไม่มีรูปภาพ</span>
+                            <span className="mt-1 text-xs">ไม่มีรูปภาพ</span>
                           </div>
                         )}
                       </div>
 
                       {/* Title & Brand */}
-                      <TruncatedTextTooltip
-                        text={item.item_name}
-                        as="h4"
-                        className="font-medium text-foreground group-hover:text-primary truncate text-xs leading-snug cursor-pointer block w-full"
-                      />
+                      <h3 className="min-w-0">
+                        <Tooltip content={item.item_name}><button type="button" onClick={(event) => {
+                          event.stopPropagation()
+                          setDetailItem(item)
+                        }} className="block min-h-6 w-full truncate rounded text-left text-sm font-medium text-foreground hover:text-primary hover:underline">
+                          {item.item_name}
+                        </button></Tooltip>
+                      </h3>
                       {item.item_type !== 'material' && brandModel ? (
                         <TruncatedTextTooltip
                           text={brandModel}
                           as="p"
-                          className="mt-0.5 truncate text-[11px] text-muted-foreground cursor-pointer block w-full"
+                          className="mt-0.5 block w-full truncate text-xs text-muted-foreground"
                         />
                       ) : (
-                        <p className="mt-0.5 text-[11px] text-transparent select-none leading-normal" aria-hidden="true">
-                          &nbsp;
-                        </p>
+                        <div className="mt-0.5 h-4" aria-hidden="true" />
                       )}
                     </div>
 
@@ -633,7 +637,7 @@ export function BorrowCatalogView({
                           handleToggleSelect(item, e.currentTarget)
                         }}
                         className={cn(
-                          'flex w-full items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition cursor-pointer',
+                          'flex min-h-10 w-full items-center justify-center gap-1.5 rounded px-2 py-1.5 text-sm font-medium transition-colors',
                           isSelected
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90'
                             : 'border border-primary bg-background text-primary hover:bg-primary/10'
@@ -654,7 +658,6 @@ export function BorrowCatalogView({
                 )
               })}
             </div>
-          </Tooltip.Provider>
         )}
       </div>
 
@@ -674,7 +677,7 @@ export function BorrowCatalogView({
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <span
             aria-live="polite"
-            className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0"
+            className="rounded border border-border bg-muted px-2.5 py-1 text-xs font-bold text-card-foreground shrink-0"
           >
             {filteredItems.length
               ? `แสดง ${(currentPage - 1) * pageSize + 1}–${Math.min(
@@ -715,7 +718,7 @@ export function BorrowCatalogView({
                   aria-current={pageItem === currentPage ? 'page' : undefined}
                   aria-label={`หน้า ${pageItem}`}
                   className={cn(
-                    'flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
+                    'flex h-8 min-w-8 items-center justify-center rounded border px-2 text-xs font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring',
                     pageItem === currentPage
                       ? 'border-primary/40 bg-primary/10 text-primary shadow-xs font-bold'
                       : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -743,16 +746,16 @@ export function BorrowCatalogView({
       {/* Both panels share one focus and dismissal scope. */}
       <Dialog.Root open={isModalOpen} onOpenChange={(open) => { if (!isPending) setIsModalOpen(open) }}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs animate-in fade-in-0 duration-150" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 animate-in fade-in-0 duration-150" />
           <Dialog.Content
             aria-describedby="cart-modal-description"
             onCloseAutoFocus={(event) => { event.preventDefault(); cartButtonRef.current?.focus() }}
-            className="fixed left-1/2 top-1/2 z-50 flex flex-col max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-xl lg:max-w-5xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl focus:outline-none lg:h-[min(42rem,calc(100dvh-3rem))] animate-in fade-in-0 zoom-in-95 duration-150"
+            className="fixed left-1/2 top-1/2 z-50 flex flex-col max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-xl lg:max-w-5xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded border border-border bg-card text-card-foreground shadow-2xl focus:outline-none lg:h-[min(42rem,calc(100dvh-3rem))] animate-in fade-in-0 zoom-in-95 duration-150"
           >
             {/* Main Header */}
             <header className="flex shrink-0 items-center justify-between border-b border-border bg-card px-4 py-3 sm:px-6">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
                   <ShoppingCart className="size-4" />
                 </div>
                 <div className="min-w-0">
@@ -771,7 +774,7 @@ export function BorrowCatalogView({
                   size="icon"
                   disabled={isPending}
                   aria-label="ปิดตะกร้า"
-                  className="size-8 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
+                  className="size-8 rounded text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
                 >
                   <X className="size-4" />
                 </Button>
@@ -798,7 +801,7 @@ export function BorrowCatalogView({
                         <ShoppingCart className="size-5 stroke-1" />
                       </div>
                       <p className="text-xs font-medium text-foreground">ยังไม่มีรายการในตะกร้า</p>
-                      <p className="mt-1 text-[11px] text-muted-foreground">ปิดหน้าต่างเพื่อเลือกสิ่งของก่อนส่งคำขอ</p>
+                      <p className="mt-1 text-xs text-muted-foreground">ปิดหน้าต่างเพื่อเลือกสิ่งของก่อนส่งคำขอ</p>
                     </div>
                   ) : (
                     <>
@@ -864,7 +867,7 @@ export function BorrowCatalogView({
                   {submitError && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive animate-in fade-in"
+                      className="flex items-start gap-2 rounded border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive animate-in fade-in"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <div className="flex-1 font-medium leading-relaxed">{submitError}</div>
@@ -888,7 +891,7 @@ export function BorrowCatalogView({
                           text="กำหนดส่งคืนครุภัณฑ์ตามระเบียบพัสดุ (ห้ามเลือกวันที่ย้อนหลัง)"
                           alwaysShow
                           as="span"
-                          className="cursor-help text-muted-foreground/70 hover:text-foreground inline-flex items-center"
+                          className="cursor-help text-muted-foreground hover:text-foreground inline-flex items-center"
                         >
                           <Info className="h-3.5 w-3.5" />
                         </TruncatedTextTooltip>
@@ -903,7 +906,7 @@ export function BorrowCatalogView({
                           setSubmitError(null)
                         }}
                         disabled={isPending}
-                        className="h-9 w-full rounded-lg border border-input bg-background px-3 text-xs sm:text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                        className="h-9 w-full rounded border border-input bg-background px-3 text-xs sm:text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
                         required
                       />
                     </div>
@@ -927,7 +930,7 @@ export function BorrowCatalogView({
                       }}
                       placeholder="ระบุวัตถุประสงค์การใช้งาน..."
                       disabled={isPending}
-                      className="h-20 sm:h-24 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                      className="h-20 sm:h-24 w-full resize-y rounded border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
                       required
                     />
                   </div>
@@ -961,7 +964,7 @@ export function BorrowCatalogView({
                   size="sm"
                   onClick={() => setIsModalOpen(false)}
                   disabled={isPending}
-                  className="h-9 flex-1 sm:flex-none sm:px-4 rounded-lg text-xs font-medium cursor-pointer"
+                  className="h-9 flex-1 sm:flex-none sm:px-4 rounded text-xs font-medium cursor-pointer"
                 >
                   ยกเลิก
                 </Button>
@@ -970,7 +973,7 @@ export function BorrowCatalogView({
                   size="sm"
                   onClick={handleSubmitBorrow}
                   disabled={isPending || selectedItemsList.length === 0}
-                  className="h-9 flex-1 sm:flex-none sm:px-5 rounded-lg text-xs cursor-pointer shadow-xs"
+                  className="h-9 flex-1 sm:flex-none sm:px-5 rounded text-xs cursor-pointer shadow-xs"
                 >
                   {isPending ? (
                     <>
@@ -989,11 +992,23 @@ export function BorrowCatalogView({
       {/* Item Detail Modal */}
       <Dialog.Root open={Boolean(detailItem)} onOpenChange={(open) => { if (!open) setDetailItem(null) }}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs animate-in fade-in-0 duration-150" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 animate-in fade-in-0 duration-150" />
           <Dialog.Content
             data-cart-card
             aria-describedby={undefined}
-            className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150"
+            onOpenAutoFocus={() => {
+              detailOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault()
+              const opener = detailOpener.current
+              if (opener?.isConnected && opener !== document.body) {
+                opener.focus()
+              } else {
+                cartButtonRef.current?.focus()
+              }
+            }}
+            className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded border border-border bg-card text-card-foreground shadow-2xl focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150"
           >
             {/* Header with Title & Close (X) button */}
             <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-3.5">
@@ -1004,7 +1019,7 @@ export function BorrowCatalogView({
                 <button
                   type="button"
                   aria-label="ปิดหน้าต่าง"
-                  className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  className="flex size-8 items-center justify-center rounded text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                 >
                   <X className="size-4" />
                 </button>
@@ -1015,7 +1030,7 @@ export function BorrowCatalogView({
               <>
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
                   {/* Large Image View */}
-                  <div data-cart-preview className="flex h-56 sm:h-64 w-full items-center justify-center overflow-hidden rounded-xl bg-muted/30 border border-border/50 p-2">
+                  <div data-cart-preview className="flex h-56 sm:h-64 w-full items-center justify-center overflow-hidden rounded bg-muted/30 border border-border/50 p-2">
                     {detailItem.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -1037,10 +1052,10 @@ export function BorrowCatalogView({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium',
+                          'inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium',
                           detailItem.unavailable_reason
                             ? 'bg-muted text-muted-foreground'
-                            : 'bg-emerald-50 text-emerald-700'
+                            : 'bg-success-surface text-success-ink'
                         )}
                       >
                         <span
@@ -1052,11 +1067,11 @@ export function BorrowCatalogView({
                         />
                         {detailItem.unavailable_reason || 'พร้อมเบิก/ยืม'}
                       </span>
-                      <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                      <span className="inline-flex items-center rounded bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                         {detailItem.item_type === 'material' ? 'วัสดุ' : 'ครุภัณฑ์'}
                       </span>
                       {detailItem.category?.name && (
-                        <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                        <span className="inline-flex items-center rounded bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                           {detailItem.category.name}
                         </span>
                       )}
@@ -1067,7 +1082,7 @@ export function BorrowCatalogView({
                   </div>
 
                   {/* Details Data List (Filter out empty/null/undefined rows) */}
-                  <div className="divide-y divide-border rounded-xl border border-border bg-muted/20 text-xs">
+                  <div className="divide-y divide-border rounded border border-border bg-muted/20 text-xs">
                     {detailItem.asset_no && (
                       <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
                         <span className="text-muted-foreground shrink-0">รหัสครุภัณฑ์</span>
@@ -1141,7 +1156,7 @@ export function BorrowCatalogView({
                     variant="outline"
                     size="sm"
                     onClick={() => setDetailItem(null)}
-                    className="h-9 rounded-lg text-xs cursor-pointer"
+                    className="h-9 rounded text-xs cursor-pointer"
                   >
                     ปิด
                   </Button>
@@ -1162,7 +1177,7 @@ export function BorrowCatalogView({
                           handleToggleSelect(detailItem, e.currentTarget)
                         }}
                         className={cn(
-                          'h-9 rounded-lg text-xs gap-1.5 cursor-pointer',
+                          'h-9 rounded text-xs gap-1.5 cursor-pointer',
                           isDetailSelected
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90'
                             : 'border-primary bg-background text-primary hover:bg-primary/10'
