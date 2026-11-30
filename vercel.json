@@ -3,7 +3,8 @@
   "regions": ["sin1"],
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": false,
+      "creative": false
     }
   }
 }
