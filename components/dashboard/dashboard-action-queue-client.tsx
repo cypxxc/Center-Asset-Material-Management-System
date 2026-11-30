@@ -53,7 +53,7 @@ export function DashboardActionQueueClient({
  <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-border/60 bg-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
  <div className="space-y-0.5">
  <h2 className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-2">
- <span className="size-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+ <span className="size-1.5 rounded-full bg-blue-600" aria-hidden="true" />
  คิวงานและรายการที่ต้องดำเนินการ
  </h2>
  <p className="text-xs text-muted-foreground">
@@ -63,12 +63,12 @@ export function DashboardActionQueueClient({
 
  <div>
  {totalUrgent === 0 ? (
- <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+ <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
  <CheckCircle2 className="size-3.5 text-emerald-500" />
  <span>คิวงานเรียบร้อย</span>
  </div>
  ) : (
- <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20">
+ <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-700 border border-rose-500/20">
  <AlertTriangle className="size-3.5 text-rose-500" />
  <span className="tabular-nums tracking-tight">ต้องดำเนินการ {totalUrgent} รายการ</span>
  </div>
@@ -101,7 +101,7 @@ export function DashboardActionQueueClient({
  <span
  className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold tabular-nums tracking-tight ${
  damagedItems.length > 0
- ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20'
+ ? 'bg-rose-500/10 text-rose-700 border border-rose-500/20'
  : 'bg-muted text-muted-foreground'
  }`}
  >
@@ -126,7 +126,7 @@ export function DashboardActionQueueClient({
  <span
  className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold tabular-nums tracking-tight ${
  lowStockItems.length > 0
- ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20'
+ ? 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
  : 'bg-muted text-muted-foreground'
  }`}
  >
@@ -286,7 +286,7 @@ export function DashboardActionQueueClient({
  <p className="text-xs sm:text-sm font-bold text-foreground tabular-nums tracking-tight font-mono">
  {item.quantity} {item.unit_name || 'ชิ้น'}
  </p>
- <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 mt-0.5">
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-700 border border-amber-500/20 mt-0.5">
  <AlertTriangle className="size-2.5" />
  <span>ต่ำกว่าเกณฑ์</span>
  </span>

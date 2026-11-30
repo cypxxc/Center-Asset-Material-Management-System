@@ -602,7 +602,7 @@ function ItemsExplorerSession({
                       ? 'รายการทะเบียนครุภัณฑ์'
                       : 'รายการคลัง'}
                 </h1>
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 border border-primary/20 shrink-0">
+                <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-primary/20 shrink-0">
                   {total.toLocaleString()} รายการ
                 </span>
               </div>
@@ -790,7 +790,7 @@ function ItemsExplorerSession({
                   : 'แสดง 0 จาก 0 รายการ'}
               </span>
               {selectedItemIds.length > 0 && (
-                <span className="text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 bg-primary/10 px-2.5 py-1 rounded-md border border-primary/20 font-bold text-xs shrink-0 select-none">
+                <span className="text-blue-700 bg-primary/10 px-2.5 py-1 rounded-md border border-primary/20 font-bold text-xs shrink-0 select-none">
                   เลือกอยู่ {selectedItemIds.length} รายการ
                 </span>
               )}
@@ -806,8 +806,8 @@ function ItemsExplorerSession({
                   className={cn(
                     "flex h-8 px-2.5 items-center gap-1 rounded-md text-xs transition-all cursor-pointer border font-semibold shadow-2xs",
                     isAtLeft
-                      ? "border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs"
-                      : "border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-card hover:text-foreground"
+                      ? "border-primary/40 bg-primary/10 text-blue-700 shadow-xs"
+                      : "border-transparent text-slate-600 hover:bg-card hover:text-foreground"
                   )}
                   title="คอลัมน์ฝั่งซ้าย (คลิกเพื่อเลื่อนกลับไปทางซ้าย)"
                   aria-label="คอลัมน์ฝั่งซ้าย"
@@ -820,8 +820,8 @@ function ItemsExplorerSession({
                   className={cn(
                     "flex h-8 px-2.5 items-center gap-1 rounded-md text-xs transition-all cursor-pointer border font-semibold shadow-2xs",
                     !isAtLeft
-                      ? "border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs"
-                      : "border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-card hover:text-foreground"
+                      ? "border-primary/40 bg-primary/10 text-blue-700 shadow-xs"
+                      : "border-transparent text-slate-600 hover:bg-card hover:text-foreground"
                   )}
                   title="คอลัมน์ฝั่งขวา (คลิกเพื่อเลื่อนไปดูคอลัมน์ทางขวา)"
                   aria-label="คอลัมน์ฝั่งขวา"
@@ -866,8 +866,8 @@ function ItemsExplorerSession({
                         className={cn(
                           'flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer select-none',
                           isCurrent
-                            ? 'border-primary/40 bg-primary/10 text-blue-700 [:is(.dark,[data-theme=dark])_&]:text-blue-300 dark:text-blue-300 shadow-xs font-bold'
-                            : 'border-transparent text-slate-600 [:is(.dark,[data-theme=dark])_&]:text-slate-300 dark:text-slate-300 hover:bg-muted hover:text-foreground'
+                            ? 'border-primary/40 bg-primary/10 text-blue-700 shadow-xs font-bold'
+                            : 'border-transparent text-slate-600 hover:bg-muted hover:text-foreground'
                         )}
                       >
                         {item}

@@ -229,7 +229,7 @@ export function DashboardAcquisitionPlot({
             const y = 12 + plotHeight - (index * plotHeight) / 4
             return (
               <g key={index} aria-hidden="true">
-                <line x1={left} x2={width - right} y1={y} y2={y} className="stroke-border/50 dark:stroke-border/40" strokeDasharray={index ? '3 5' : undefined} />
+                <line x1={left} x2={width - right} y1={y} y2={y} className="stroke-border/50" strokeDasharray={index ? '3 5' : undefined} />
                 <text x={left - 10} y={y + 4} textAnchor="end" fill="currentColor" fontSize="11">{compact.format(step * index)}</text>
               </g>
             )
@@ -258,7 +258,7 @@ export function DashboardAcquisitionPlot({
                   />
                 )
               })}
-              {forecastPath && <path d={forecastPath} fill="none" strokeWidth={1.5} strokeDasharray="4 4" className="stroke-blue-500/60 dark:stroke-blue-400/50" aria-hidden="true" />}
+              {forecastPath && <path d={forecastPath} fill="none" strokeWidth={1.5} strokeDasharray="4 4" className="stroke-blue-500/60" aria-hidden="true" />}
             </>
           )}
 
@@ -282,7 +282,7 @@ export function DashboardAcquisitionPlot({
                 y={textY}
                 textAnchor="middle"
                 fontSize={isBar ? '9' : '10'}
-                className={badge.type === 'up' ? 'fill-emerald-600 dark:fill-emerald-400 font-semibold' : badge.type === 'down' ? 'fill-rose-600 dark:fill-rose-400 font-semibold' : 'fill-muted-foreground font-medium'}
+                className={badge.type === 'up' ? 'fill-emerald-600 font-semibold' : badge.type === 'down' ? 'fill-rose-600 font-semibold' : 'fill-muted-foreground font-medium'}
                 aria-hidden="true"
               >
                 {badge.text}
@@ -363,7 +363,7 @@ export function DashboardAcquisitionPlot({
                   aria-label={label}
                   className={cn(
                     'fill-transparent outline-none cursor-pointer focus-visible:stroke-ring focus-visible:stroke-2',
-                    isBar && activeKey === period.key && 'fill-muted/40 dark:fill-muted/20'
+                    isBar && activeKey === period.key && 'fill-muted/40'
                   )}
                   onFocus={() => setActiveKey(period.key)}
                   onBlur={() => setActiveKey(null)}

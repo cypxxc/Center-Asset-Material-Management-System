@@ -81,12 +81,12 @@ export async function DashboardMetricsGrid(props: DashboardMetricsGridProps = {}
  className="w-full h-1.5 bg-muted rounded-full overflow-hidden flex"
  >
  <div
- className="bg-blue-600 dark:bg-blue-500 h-full transition-all duration-500"
+ className="bg-blue-600 h-full transition-all duration-500"
  style={{ width: `${assetRatio}%` }}
  title={`ครุภัณฑ์ ${assetRatio.toFixed(1)}%`}
  />
  <div
- className="bg-violet-600 dark:bg-violet-500 h-full transition-all duration-500"
+ className="bg-violet-600 h-full transition-all duration-500"
  style={{ width: `${materialRatio}%` }}
  title={`วัสดุ ${materialRatio.toFixed(1)}%`}
  />
@@ -107,7 +107,7 @@ export async function DashboardMetricsGrid(props: DashboardMetricsGridProps = {}
  <CheckCircle2 className="size-3.5 text-emerald-500" />
  ความพร้อมใช้งานของวัสดุ
  </h2>
- <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+ <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
  พร้อมใช้
  </span>
@@ -133,12 +133,12 @@ export async function DashboardMetricsGrid(props: DashboardMetricsGridProps = {}
  <AlertTriangle className="size-3.5 text-rose-500" />
  รายการเร่งด่วน
  </h2>
- <span className="text-[11px] text-rose-700 dark:text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
+ <span className="text-[11px] text-rose-700 font-semibold bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
  ต้องดำเนินการ
  </span>
  </div>
  <div className="mt-3">
- <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-rose-600 dark:text-rose-500 leading-none">
+ <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-rose-600 leading-none">
  {urgentCount.toLocaleString('th-TH')} รายการ
  </p>
  </div>
@@ -152,7 +152,7 @@ export async function DashboardMetricsGrid(props: DashboardMetricsGridProps = {}
  <a
  href="#action-queue"
  aria-label="ตรวจสอบรายการเร่งด่วนทันที ไปยังคิวงาน"
- className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 shrink-0"
+ className="text-xs font-semibold text-rose-600 hover:underline flex items-center gap-1 shrink-0"
  >
  <span>ตรวจสอบทันที</span>
  <span aria-hidden="true"> ➔</span>

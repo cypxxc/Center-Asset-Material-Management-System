@@ -431,8 +431,8 @@ export function BorrowCatalogView({
                         className={cn(
                           'group inline-flex h-5.5 items-center gap-1 rounded px-1.5 text-[11px] font-semibold border transition-colors outline-none cursor-pointer disabled:opacity-50',
                           action === 'borrow'
-                            ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/15'
-                            : 'border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/15'
+                            ? 'border-amber-500/25 bg-amber-500/10 text-amber-800 hover:bg-amber-500/15'
+                            : 'border-blue-500/25 bg-blue-500/10 text-blue-700 hover:bg-blue-500/15'
                         )}
                       >
                         <span>{action === 'borrow' ? 'ยืม' : 'เบิก'}</span>

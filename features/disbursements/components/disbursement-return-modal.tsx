@@ -181,7 +181,7 @@ function ReturnForm({
                               <Loader2 className="size-3 animate-spin" /> ตรวจสอบต้นทาง...
                             </span>
                           ) : loc ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
                               <MapPin className="size-3" /> {loc.name}
                             </span>
                           ) : (
@@ -262,7 +262,7 @@ function ReturnForm({
                     className={cn(
                       'flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'normal'
-                        ? 'border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-semibold'
+                        ? 'border-emerald-600 text-emerald-600 font-semibold'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
@@ -277,7 +277,7 @@ function ReturnForm({
                     className={cn(
                       'flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'damaged'
-                        ? 'border-amber-600 dark:border-amber-500 text-amber-600 dark:text-amber-400 font-semibold'
+                        ? 'border-amber-600 text-amber-600 font-semibold'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >

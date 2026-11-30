@@ -19,7 +19,7 @@ export function DashboardDisbursementChartClient({ summary }: { summary: Complet
   return <section aria-labelledby={`${id}-title`} className="w-full min-w-0 rounded-xl border border-border bg-card text-card-foreground shadow-2xs overflow-hidden">
     <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-3 sm:px-5 border-b border-border/60 bg-card">
       <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
-        <ChartNoAxesCombined className="size-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />{disbursementChartTitle}
+        <ChartNoAxesCombined className="size-4 text-blue-600" aria-hidden="true" />{disbursementChartTitle}
       </h2>
       <span
         title={`ยอด${annual ? 'รายปี' : 'รายเดือน'} (${series.rangeLabel}) · ความสูงของแท่งแสดงยอดรวม ส่วนในแท่งแยกยืมและเบิก`}
@@ -57,11 +57,11 @@ export function DashboardDisbursementChartClient({ summary }: { summary: Complet
               <span className="text-sm font-normal font-sans text-muted-foreground">ครั้ง</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span aria-hidden="true" className="size-2 rounded-xs bg-blue-600 dark:bg-blue-500" />
+              <span aria-hidden="true" className="size-2 rounded-xs bg-blue-600" />
               ยืม <span className="font-semibold text-foreground font-mono">{number.format(series.totals.borrowed)}</span> ครั้ง
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span aria-hidden="true" className="size-2 rounded-xs bg-violet-600 dark:bg-violet-400" />
+              <span aria-hidden="true" className="size-2 rounded-xs bg-violet-600" />
               เบิก <span className="font-semibold text-foreground font-mono">{number.format(series.totals.issued)}</span> ครั้ง
             </span>
           </div>

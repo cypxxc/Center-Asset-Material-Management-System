@@ -75,8 +75,8 @@ export function DashboardChartTooltip({
           <span
             className={cn(
               "inline-flex items-center px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums tracking-tight shrink-0",
-              badge.type === 'up' && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20",
-              badge.type === 'down' && "bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20",
+              badge.type === 'up' && "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20",
+              badge.type === 'down' && "bg-rose-500/10 text-rose-700 border border-rose-500/20",
               (badge.type === 'flat' || badge.type === 'neutral') && "bg-muted text-muted-foreground border border-border/60"
             )}
           >

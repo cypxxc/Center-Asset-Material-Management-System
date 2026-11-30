@@ -98,7 +98,7 @@ export function DashboardAcquisitionChartClient({
         <div>
           <h2 id={`${id}-title`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <ChartNoAxesCombined
-              className={cn("size-4", itemType === 'material' ? "text-violet-600 dark:text-violet-400" : "text-blue-600 dark:text-blue-400")}
+              className={cn("size-4", itemType === 'material' ? "text-violet-600" : "text-blue-600")}
               aria-hidden="true"
             />
             {title}

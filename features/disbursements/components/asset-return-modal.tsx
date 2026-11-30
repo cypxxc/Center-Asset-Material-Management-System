@@ -169,14 +169,14 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                     className={cn(
                       'flex items-center justify-center gap-2 rounded-xl border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'normal'
-                        ? 'border-emerald-600 dark:border-emerald-500'
+                        ? 'border-emerald-600'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
                     <span
                       className={cn(
                         'text-xs font-semibold',
-                        condition === 'normal' ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'
+                        condition === 'normal' ? 'text-emerald-600' : 'text-foreground'
                       )}
                     >
                       ปกติ
@@ -190,14 +190,14 @@ export function AssetReturnModal({ item, onClose, onSuccess }: AssetReturnModalP
                     className={cn(
                       'flex items-center justify-center gap-2 rounded-xl border-2 py-2 px-3 transition-colors cursor-pointer bg-background',
                       condition === 'damaged'
-                        ? 'border-amber-600 dark:border-amber-500'
+                        ? 'border-amber-600'
                         : 'border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                     )}
                   >
                     <span
                       className={cn(
                         'text-xs font-semibold',
-                        condition === 'damaged' ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'
+                        condition === 'damaged' ? 'text-amber-600' : 'text-foreground'
                       )}
                     >
                       ชำรุด

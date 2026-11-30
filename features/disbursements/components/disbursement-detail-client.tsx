@@ -539,22 +539,22 @@ export function DisbursementDetailClient({ doc, canMutate, canRequest, canWithdr
  ทั้งหมด {doc.items.length}
  </span>
  {doc.items.some(i => i.status === 'issued' || i.status === 'returned' || i.status === 'partially_returned') && (
- <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 font-mono">
+ <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-mono">
  อนุมัติแล้ว {doc.items.filter(i => i.status === 'issued' || i.status === 'returned' || i.status === 'partially_returned').length}
  </span>
  )}
  {doc.items.some(i => i.status === 'reversed') && (
- <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 font-mono">
+ <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono">
  ปฏิเสธ {doc.items.filter(i => i.status === 'reversed').length}
  </span>
  )}
  {doc.items.some(i => i.status === 'pending') && (
- <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 font-mono">
+ <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-mono">
  รออนุมัติ {doc.items.filter(i => i.status === 'pending').length}
  </span>
  )}
  {isBorrow && (
- <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 font-mono">
+ <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-mono">
  ค้างคืน {outstandingBorrowCount}
  </span>
  )}
